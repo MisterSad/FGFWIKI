@@ -596,7 +596,7 @@ export default function GuildTool() {
             </section>
 
             {/* ── 7. 100% FREE PLATFORM & VOLUNTARY COMMUNITY SUPPORT ── */}
-            <section className="gt-section gt-section-alt">
+            <section className="gt-section gt-section-alt" id="free-access">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.pricing_tag')}</SectionLabel>
                     <SectionTitle
@@ -604,68 +604,81 @@ export default function GuildTool() {
                         subtitleKey="guild_tool.pricing_subtitle"
                     />
 
-                    {/* 100% Free Highlight Card */}
-                    <div className="gt-free-month-card">
-                        <div className="gt-free-month-badge">
-                            <Gift size={15} />
-                            <span>{t('guild_tool.pricing_free_badge')}</span>
-                        </div>
-                        <h3 className="gt-free-month-title">{t('guild_tool.pricing_free_title')}</h3>
-                        <p className="gt-free-month-desc">{t('guild_tool.pricing_free_desc')}</p>
-                    </div>
+                    <div className="gt-free-showcase">
+                        {/* Main Free Platform Card */}
+                        <div className="gt-free-card">
+                            <div className="gt-free-card-head">
+                                <div className="gt-free-badge">
+                                    <Gift size={16} />
+                                    <span>{t('guild_tool.pricing_free_badge')}</span>
+                                </div>
+                                <h3 className="gt-free-card-title">{t('guild_tool.pricing_free_title')}</h3>
+                                <p className="gt-free-card-desc">{t('guild_tool.pricing_free_desc')}</p>
+                            </div>
 
-                    {/* Included Features Checklist */}
-                    <div className="gt-included-box">
-                        <h4 className="gt-included-title">{t('guild_tool.pricing_included_title')}</h4>
-                        <div className="gt-included-grid">
-                            <div className="gt-included-item">
-                                <CheckCircle2 size={16} className="gt-icon-green" />
-                                <span>{t('guild_tool.pricing_inc_1')}</span>
+                            <div className="gt-free-grid">
+                                <div className="gt-free-item">
+                                    <CheckCircle2 size={16} className="gt-icon-green" />
+                                    <span>{t('guild_tool.pricing_inc_1')}</span>
+                                </div>
+                                <div className="gt-free-item">
+                                    <CheckCircle2 size={16} className="gt-icon-green" />
+                                    <span>{t('guild_tool.pricing_inc_2')}</span>
+                                </div>
+                                <div className="gt-free-item">
+                                    <CheckCircle2 size={16} className="gt-icon-green" />
+                                    <span>{t('guild_tool.pricing_inc_3')}</span>
+                                </div>
+                                <div className="gt-free-item">
+                                    <CheckCircle2 size={16} className="gt-icon-green" />
+                                    <span>{t('guild_tool.pricing_inc_4')}</span>
+                                </div>
+                                <div className="gt-free-item">
+                                    <CheckCircle2 size={16} className="gt-icon-green" />
+                                    <span>{t('guild_tool.pricing_inc_5')}</span>
+                                </div>
+                                <div className="gt-free-item">
+                                    <CheckCircle2 size={16} className="gt-icon-green" />
+                                    <span>{t('guild_tool.pricing_inc_6')}</span>
+                                </div>
                             </div>
-                            <div className="gt-included-item">
-                                <CheckCircle2 size={16} className="gt-icon-green" />
-                                <span>{t('guild_tool.pricing_inc_2')}</span>
-                            </div>
-                            <div className="gt-included-item">
-                                <CheckCircle2 size={16} className="gt-icon-green" />
-                                <span>{t('guild_tool.pricing_inc_3')}</span>
-                            </div>
-                            <div className="gt-included-item">
-                                <CheckCircle2 size={16} className="gt-icon-green" />
-                                <span>{t('guild_tool.pricing_inc_4')}</span>
-                            </div>
-                            <div className="gt-included-item">
-                                <CheckCircle2 size={16} className="gt-icon-green" />
-                                <span>{t('guild_tool.pricing_inc_5')}</span>
-                            </div>
-                            <div className="gt-included-item">
-                                <CheckCircle2 size={16} className="gt-icon-green" />
-                                <span>{t('guild_tool.pricing_inc_6')}</span>
+
+                            {/* Discord Fast Activation Banner */}
+                            <div className="gt-free-discord-banner">
+                                <div className="gt-free-discord-text">
+                                    <MessageCircle size={22} className="gt-icon-discord" />
+                                    <div>
+                                        <strong>{t('guild_tool.pricing_how_title')}</strong>
+                                        <p>{t('guild_tool.pricing_how_desc')}</p>
+                                    </div>
+                                </div>
+                                <a className="gt-btn gt-btn-discord" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                                    <MessageCircle size={18} />
+                                    <span>{t('guild_tool.pricing_cta')}</span>
+                                </a>
                             </div>
                         </div>
-                    </div>
 
-                    {/* "Buy Me a Coffee" & Cost Transparency Card */}
-                    <div className="gt-coffee-card">
-                        <div className="gt-coffee-header">
-                            <div className="gt-coffee-badge">
-                                <Coffee size={16} />
-                                <span>{t('guild_tool.donation_badge')}</span>
+                        {/* "Buy Me a Coffee" & Cost Transparency Card */}
+                        <div className="gt-coffee-card">
+                            <div className="gt-coffee-head">
+                                <div className="gt-coffee-badge">
+                                    <Coffee size={16} />
+                                    <span>{t('guild_tool.donation_badge')}</span>
+                                </div>
+                                <h3 className="gt-coffee-title">{t('guild_tool.donation_title')}</h3>
+                                <p className="gt-coffee-subtitle">{t('guild_tool.donation_subtitle')}</p>
                             </div>
-                            <h3 className="gt-coffee-title">{t('guild_tool.donation_title')}</h3>
-                            <p className="gt-coffee-subtitle">{t('guild_tool.donation_subtitle')}</p>
-                        </div>
 
-                        <div className="gt-coffee-body">
-                            <div className="gt-coffee-highlights">
-                                <div className="gt-coffee-hl-item">
+                            <div className="gt-coffee-pillars">
+                                <div className="gt-coffee-pillar">
                                     <Heart size={18} className="gt-icon-gold" />
                                     <div>
                                         <strong>{t('guild_tool.donation_hl1_title')}</strong>
                                         <p>{t('guild_tool.donation_hl1_desc')}</p>
                                     </div>
                                 </div>
-                                <div className="gt-coffee-hl-item">
+                                <div className="gt-coffee-pillar">
                                     <Sparkles size={18} className="gt-icon-cyan" />
                                     <div>
                                         <strong>{t('guild_tool.donation_hl2_title')}</strong>
@@ -674,62 +687,49 @@ export default function GuildTool() {
                                 </div>
                             </div>
 
-                            {/* Cost Transparency Breakdown */}
-                            <div className="gt-costs-section">
-                                <h4 className="gt-costs-title">{t('guild_tool.costs_title')}</h4>
+                            {/* Cost Transparency Breakdown in 2x2 Grid */}
+                            <div className="gt-costs-container">
+                                <h4 className="gt-costs-heading">{t('guild_tool.costs_title')}</h4>
                                 <div className="gt-costs-grid">
                                     <div className="gt-cost-card">
                                         <div className="gt-cost-icon"><Server size={18} /></div>
-                                        <div>
-                                            <h5 className="gt-cost-name">{t('guild_tool.cost_hosting_title')}</h5>
-                                            <p className="gt-cost-desc">{t('guild_tool.cost_hosting_desc')}</p>
+                                        <div className="gt-cost-content">
+                                            <h5 className="gt-cost-title">{t('guild_tool.cost_hosting_title')}</h5>
+                                            <p className="gt-cost-text">{t('guild_tool.cost_hosting_desc')}</p>
                                         </div>
                                     </div>
                                     <div className="gt-cost-card">
                                         <div className="gt-cost-icon"><BrainCircuit size={18} /></div>
-                                        <div>
-                                            <h5 className="gt-cost-name">{t('guild_tool.cost_ai_title')}</h5>
-                                            <p className="gt-cost-desc">{t('guild_tool.cost_ai_desc')}</p>
+                                        <div className="gt-cost-content">
+                                            <h5 className="gt-cost-title">{t('guild_tool.cost_ai_title')}</h5>
+                                            <p className="gt-cost-text">{t('guild_tool.cost_ai_desc')}</p>
                                         </div>
                                     </div>
                                     <div className="gt-cost-card">
                                         <div className="gt-cost-icon"><Clock size={18} /></div>
-                                        <div>
-                                            <h5 className="gt-cost-name">{t('guild_tool.cost_dev_title')}</h5>
-                                            <p className="gt-cost-desc">{t('guild_tool.cost_dev_desc')}</p>
+                                        <div className="gt-cost-content">
+                                            <h5 className="gt-cost-title">{t('guild_tool.cost_dev_title')}</h5>
+                                            <p className="gt-cost-text">{t('guild_tool.cost_dev_desc')}</p>
                                         </div>
                                     </div>
                                     <div className="gt-cost-card">
                                         <div className="gt-cost-icon"><Landmark size={18} /></div>
-                                        <div>
-                                            <h5 className="gt-cost-name">{t('guild_tool.cost_taxes_title')}</h5>
-                                            <p className="gt-cost-desc">{t('guild_tool.cost_taxes_desc')}</p>
+                                        <div className="gt-cost-content">
+                                            <h5 className="gt-cost-title">{t('guild_tool.cost_taxes_title')}</h5>
+                                            <p className="gt-cost-text">{t('guild_tool.cost_taxes_desc')}</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Security & Stripe Info */}
-                            <div className="gt-coffee-footer">
-                                <div className="gt-stripe-box">
-                                    <CreditCard size={18} className="gt-icon-gold" />
+                            <div className="gt-stripe-footer">
+                                <div className="gt-stripe-pill">
+                                    <CreditCard size={16} className="gt-icon-gold" />
                                     <span>{t('guild_tool.donation_security_desc')}</span>
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    {/* Discord Tenant Request Action */}
-                    <div className="gt-tenant-card">
-                        <div className="gt-tenant-icon"><MessageCircle size={22} /></div>
-                        <div className="gt-tenant-text">
-                            <h3 className="gt-tenant-title">{t('guild_tool.pricing_how_title')}</h3>
-                            <p className="gt-tenant-desc">{t('guild_tool.pricing_how_desc')}</p>
-                        </div>
-                        <a className="gt-btn gt-btn-discord" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-                            <MessageCircle size={18} />
-                            <span>{t('guild_tool.pricing_cta')}</span>
-                        </a>
                     </div>
                 </div>
             </section>
