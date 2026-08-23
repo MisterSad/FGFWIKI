@@ -13,10 +13,15 @@ export default defineConfig({
             dropDebugger: true,
           },
         },
-        codeSplitting: {
-          groups: [
-            { name: 'firebase', test: /node_modules[\\/](@firebase|firebase)/ },
-          ],
+        manualChunks(id) {
+          if (/node_modules[\\/](@firebase|firebase)[\\/]/.test(id)) {
+            // Split the Firebase SDK so no single chunk crosses the 500 kB
+            // warning threshold: Firestore is the heaviest part, and App Check
+            // (loaded on demand) stays out of the critical auth chunk.
+            if (id.includes('app-check')) return 'firebase-appcheck';
+            if (id.includes('firestore') || id.includes('webchannel')) return 'firebase-firestore';
+            return 'firebase';
+          }
         },
       },
     },

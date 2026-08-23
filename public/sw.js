@@ -1,4 +1,4 @@
-const CACHE = 'fgf-wiki-v2';
+const CACHE = 'fgf-wiki-v3';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -33,16 +33,34 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    // Hashed build assets are immutable: cache-first is safe and fastest.
+    if (url.pathname.startsWith('/assets/')) {
+        event.respondWith(
+            caches.match(request).then((cached) => {
+                if (cached) return cached;
+                return fetch(request).then((res) => {
+                    if (res.ok) {
+                        const copy = res.clone();
+                        caches.open(CACHE).then((c) => c.put(request, copy));
+                    }
+                    return res;
+                });
+            })
+        );
+        return;
+    }
+
+    // Everything else (locales, manifests, txt files...) is mutable content:
+    // always revalidate on the network and only fall back to cache when offline.
     event.respondWith(
-        caches.match(request).then((cached) => {
-            if (cached) return cached;
-            return fetch(request).then((res) => {
+        fetch(request)
+            .then((res) => {
                 if (res.ok) {
                     const copy = res.clone();
                     caches.open(CACHE).then((c) => c.put(request, copy));
                 }
                 return res;
-            });
-        })
+            })
+            .catch(() => caches.match(request))
     );
 });

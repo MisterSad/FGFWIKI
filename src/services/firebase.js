@@ -20,6 +20,24 @@ if (firebaseConfig.apiKey) {
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
+
+        // App Check hardens Firestore/Auth against scripted abuse (spam, scraping).
+        // It requires a reCAPTCHA v3 site key registered in the Firebase console.
+        // Loaded dynamically so the heavy app-check bundle stays out of the
+        // critical firebase chunk.
+        const recaptchaSiteKey = import.meta.env.VITE_FIREBASE_RECAPTCHA_SITE_KEY;
+        if (recaptchaSiteKey) {
+            import("firebase/app-check")
+                .then(({ initializeAppCheck, ReCaptchaV3Provider }) => {
+                    initializeAppCheck(app, {
+                        provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+                        isTokenAutoRefreshEnabled: true,
+                    });
+                })
+                .catch((appCheckErr) => {
+                    console.warn('Firebase App Check initialization failed:', appCheckErr.message);
+                });
+        }
     } catch (err) {
         console.warn('Firebase initialization failed:', err.message);
     }

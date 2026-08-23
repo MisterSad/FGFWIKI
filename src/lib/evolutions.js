@@ -1,4 +1,14 @@
 import { Flame, Star, Zap, Lightbulb } from 'lucide-react';
+import { CATEGORIES } from '../data/evolutionCategories';
+
+/**
+ * Resolve the display label of an evolution category id.
+ * Falls back to the generic "General" label for unknown categories.
+ */
+export function getCategoryLabel(catId) {
+    const found = CATEGORIES.find(c => c.id === catId);
+    return found ? found.label : 'General';
+}
 
 /**
  * Calculate dynamic composite engagement score for a proposal.

@@ -85,11 +85,14 @@ export async function translateText(text, targetLocale) {
     // 2. Call Google Cloud Translation API if API Key is available
     if (API_KEY) {
         try {
-            const url = `https://translation.googleapis.com/language/translate/v2?key=${API_KEY}`;
+            // Key is sent as a header (not in the URL) so it never leaks
+            // into referrer headers, proxy logs or browser history.
+            const url = 'https://translation.googleapis.com/language/translate/v2';
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'x-goog-api-key': API_KEY,
                 },
                 body: JSON.stringify({
                     q: cleanText,
