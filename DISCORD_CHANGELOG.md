@@ -1,43 +1,32 @@
-# 🛠️ Patch Notes — Guild Tool Page Fixed for Everyone + Major Under-the-Hood Upgrade
+# 📢 Our Creator Program Statement, Republished — Same Facts, More Constructive Tone
 
 Hey commanders! @everyone
 
-A few of you reported that the Guild Management Tool page was still showing the **old subscription layout** from time to time, even after forcing a refresh. We hunted the bug down: an overly aggressive caching layer was silently serving outdated page content to returning visitors.
+A few days ago I published a statement explaining why FGF WIKI is leaving the official content creator program. After reading your feedback, I decided to rework it.
 
-That is now **fixed for good**, and we used the opportunity to ship a full quality pass on the entire wiki.
-
----
-
-### ⚡ WHAT CHANGED IN THIS UPDATE
-
-🧠 **Cache bug squashed**
-> The "old pricing page" ghost is gone. A smarter caching system now guarantees you always load the freshest version of every page — including the 100% free Guild Tool showcase. One normal refresh is enough now, no more cache gymnastics.
-
-🔒 **Security hardening across the board**
-> Stricter database validation rules, stronger browser security headers, an API key moved out of visible URLs, and anti-abuse protection wired in. Your accounts, votes, and comments are safer than ever.
-
-🚀 **Faster, leaner site**
-> All site dependencies updated to their latest versions with zero known vulnerabilities, and the Game Evolutions page was fully rebuilt under the hood — same experience, much cleaner foundations, fewer bugs in the future.
+The facts haven't changed, but the tone needed to. So the article has been rewritten — calmer, fairer, and focused on what actually matters: **what content creators need to keep this game alive.**
 
 ---
 
-### 🎁 REMINDER: THE GUILD MANAGEMENT TOOL IS 100% FREE
+### 🧭 WHAT THE STATEMENT SAYS (AND STILL SAYS)
 
-Every single tool is completely unlocked for every guild, officer, and player:
+🤝 **Our Community Managers are allies**
+> The people on the ground listened, negotiated and fought for us within the means they were given. The limits we hit are structural, not personal — and the rewritten statement makes that crystal clear.
 
-- 📸 16 AI Vision OCR Scanners
-- 🛰️ 7D Military Power Matrix
-- 🌍 24/7 Timezone Coverage Heatmap
-- 📊 Autonomous Player Portal
-- 🔔 Automated Discord War Alerts
+🛠️ **Creators lack the means to build real tools**
+> A wiki serving 10,000+ monthly players runs on data: upgrade costs, research trees, timers, multipliers. We never asked for money — only basic, non-confidential working resources. Those requests simply never got an answer. Not out of ill will, but because the means were never allocated.
 
-**No subscriptions. No paywalls. No catch.**
+🚪 **The door stays open**
+> FGF WIKI goes fully independent, and every tool remains 100% free. And if the studio ever chooses to invest real resources into its creators, the community will be the first to benefit.
 
-1️⃣ Test the live sandbox demo:
-👉 **https://fgfwiki.com/en/guild-tool**
+---
 
-2️⃣ Claim your free guild workspace on Discord:
-👉 **https://discord.gg/HH3ds7FpY5**
+### 📖 READ THE FULL STATEMENT
 
-See you among the stars, commanders ⚔️🌌
+👉 **https://fgfwiki.com/en/news/creator-program-departure**
+(available in all 23 languages on the wiki)
+
+Same honesty, less heat. This community deserves a conversation, not a brawl.
+
+Thank you for standing with us. This wiki is yours. ⚔️🌌
 — HawkTuah

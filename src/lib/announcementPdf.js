@@ -121,14 +121,14 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
     y += 6;
 
     // --- 2. MAIN COMMUNIQUÉ TITLE ---
-    const badgeText = t('announcement_modal.badge', 'Official community statement').toUpperCase();
+    const badgeText = t('announcement_modal.badge', 'Community announcement').toUpperCase();
     doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(180, 83, 9);
     doc.text('[ ' + badgeText + ' ]', margin, y);
     y += 5;
 
-    const mainTitle = t('announcement_modal.title', 'Why FGF WIKI is leaving the official program: defending the community, exposing the silence');
+    const mainTitle = t('announcement_modal.title', 'Why FGF WIKI is leaving the official creator program — and what content creators really need');
     doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(15, 23, 42);
@@ -137,7 +137,7 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
     y += titleLines.length * 6 + 4;
 
     // --- 3. EXECUTIVE SUMMARY / OPENING CALLOUT ---
-    const introText = t('announcement_modal.intro_p1', 'I have officially terminated my Content Creator Agreement with FunPlus for Foundation: Galactic Frontier. This decision is not a retreat - it is an act of clarity. I want to lay out the plain truth for the entire community, without corporate sugarcoating.');
+    const introText = t('announcement_modal.intro_p1', 'I have officially ended my Content Creator Agreement with FunPlus for Foundation: Galactic Frontier. This is neither a rupture nor a protest: it is a considered decision, and I want to explain it to the community with complete transparency. It is also an opportunity to open an honest conversation about what content creators need to keep this game alive and thriving.');
     const introLines = doc.splitTextToSize(introText, contentWidth - 10);
     const introBoxHeight = introLines.length * 4.6 + 8;
 
@@ -158,22 +158,22 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
     y += introBoxHeight + 5;
 
     // --- 4. SECTION 1 ---
-    drawSectionTitle('1', t('announcement_modal.sec1_title', 'The real allies: unconditional respect for the community team'));
-    drawParagraph(t('announcement_modal.sec1_p1', 'Before addressing the core failure, I want to draw a crystal-clear line: the Community Managers in charge of creators are genuine, dedicated allies.'));
+    drawSectionTitle('1', t('announcement_modal.sec1_title', 'First and foremost: sincere thanks to the community team'));
+    drawParagraph(t('announcement_modal.sec1_p1', 'Before anything else, I want to say it clearly: the Community Managers in charge of creators have been genuine, dedicated allies.'));
     y += 1.5;
-    drawParagraph(t('announcement_modal.sec1_p2', 'They work relentlessly, caught between an ambitious community and a rigid corporate machine. They listened, they negotiated, and they fought internally to find workarounds to support FGF WIKI. I have immense respect for their daily battles. They are trying to build bridges with their hands tied behind their backs, and it is impossible not to empathize with the position they are put in by their leadership.'));
+    drawParagraph(t('announcement_modal.sec1_p2', 'They listened, they negotiated, and they did their very best to find ways to support FGF WIKI within the framework they were given. They are professionals doing their utmost with the means available to them, and I have immense respect for their daily work.'));
     y += 1.5;
-    drawParagraph(t('announcement_modal.sec1_p3', 'The failure does not lie with community management. It lies entirely at the feet of the studio and the development leadership.'), 9.5, [15, 23, 42], 4.8, true);
+    drawParagraph(t('announcement_modal.sec1_p3', 'The limits I experienced are structural, not personal. Nothing in this decision reflects on them.'), 9.5, [15, 23, 42], 4.8, true);
 
     y += 4;
 
     // --- 5. SECTION 2 ---
-    drawSectionTitle('2', t('announcement_modal.sec2_title', "The studio's failure: refusing to support the very engine of player retention"));
-    drawParagraph(t('announcement_modal.sec2_p1', 'Every seasoned strategy player knows an undeniable reality: complex games do not survive on lore or marketing trailers; they survive on data, theorycrafting, and precision tools.'));
+    drawSectionTitle('2', t('announcement_modal.sec2_title', 'The real issue: creators lack the means to support the game'));
+    drawParagraph(t('announcement_modal.sec2_p1', 'Every seasoned strategy player knows it: complex games do not live on lore and trailers alone. They live on data, theorycrafting, and the precision tools built by their community.'));
     y += 1.5;
-    drawParagraph(t('announcement_modal.sec2_p2', "When FGF WIKI serves over 10,000 to 11,000 monthly active players and exceeds 40,000 page views, it is doing the studio's job. It is calculating building costs, mapping progression curves, and keeping players invested and spending wisely. I build, code, and maintain this platform alone - investing 10 to 15 hours every week on top of my 45-hour full-time job, while covering 100% of the infrastructure costs out of my own pocket."));
+    drawParagraph(t('announcement_modal.sec2_p2', 'FGF WIKI serves 10,000 to 11,000 monthly active players and more than 40,000 page views. It complements the official experience: calculating building costs, mapping progression curves, helping players invest wisely. I build, code and maintain this platform alone - 10 to 15 hours a week on top of a full-time job - while covering 100% of the infrastructure costs out of pocket.'));
     y += 1.5;
-    drawParagraph(t('announcement_modal.sec2_p3', 'What was asked from the studio in return? Not money. Not recognition. Only raw data.'), 9.5, [15, 23, 42], 4.8, true);
+    drawParagraph(t('announcement_modal.sec2_p3', 'In return, I never asked for money or recognition. Only basic working resources:'), 9.5, [15, 23, 42], 4.8, true);
     y += 1;
 
     // Bullet points
@@ -186,50 +186,50 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
     doc.text(b1Lines, margin + 4, y);
     y += b1Lines.length * 4.4;
 
-    const b2 = '• ' + t('announcement_modal.sec2_bullet2', 'Standard assets that take a developer minutes to export, but save hundreds of community hours.');
+    const b2 = '• ' + t('announcement_modal.sec2_bullet2', 'Standard assets that take minutes to export, but save the community hundreds of hours.');
     const b2Lines = doc.splitTextToSize(b2, contentWidth - 6);
     checkPageBreak(b2Lines.length * 4.4);
     doc.text(b2Lines, margin + 4, y);
     y += b2Lines.length * 4.4 + 1.5;
 
-    drawParagraph(t('announcement_modal.sec2_p4', "The developers' response? Persistent, total silence."), 9.5, [220, 38, 38], 4.8, true);
+    drawParagraph(t('announcement_modal.sec2_p4', 'These requests remained unanswered. This appears to be less a matter of ill will than of means and priority simply never allocated to the creators who build tools for the player base.'), 9.5, [15, 23, 42], 4.8, true);
 
     y += 4;
 
     // --- 6. SECTION 3 ---
-    drawSectionTitle('3', t('announcement_modal.sec3_title', 'The double standard: respecting the rules vs. indifference'));
-    drawParagraph(t('announcement_modal.sec3_intro', 'Consider the stark contrast in ethics and commitment:'));
+    drawSectionTitle('3', t('announcement_modal.sec3_title', 'A gap between the program and tool-based creators'));
+    drawParagraph(t('announcement_modal.sec3_intro', 'The current creator program is designed for content formats that do not match the needs of tool builders:'));
     y += 2;
 
     drawCard(
-        t('announcement_modal.sec3_bullet1_title', 'Respecting the game'),
-        t('announcement_modal.sec3_bullet1_desc', 'As a developer myself, I strictly refused to datamine, reverse-engineer, or breach terms of service out of professional integrity and respect for the studio. I chose the honest path: asking through official channels.')
+        t('announcement_modal.sec3_bullet1_title', 'Playing by the rules'),
+        t('announcement_modal.sec3_bullet1_desc', 'As a developer myself, I chose to never datamine, reverse-engineer, or bypass the terms of service. I took the honest path: asking for data through the official channels.')
     );
     drawCard(
-        t('announcement_modal.sec3_bullet2_title', "The studio's apathy"),
-        t('announcement_modal.sec3_bullet2_desc', 'Instead of providing non-confidential numbers to validate community calculators, the studio treated a database powering tens of thousands of players as if it were a casual creative blog, demanding 600-word fan-fiction pieces in exchange for capped in-game credits.')
+        t('announcement_modal.sec3_bullet2_title', 'Program rewards vs. creator needs'),
+        t('announcement_modal.sec3_bullet2_desc', 'The program rewards volume-based content with capped in-game credits. Tool builders, however, primarily need technical resources: structured data, official assets, and creator codes. None of these were made available.')
     );
     drawCard(
-        t('announcement_modal.sec3_bullet3_title', 'The missed win-win'),
-        t('announcement_modal.sec3_bullet3_desc', "Refusing Creator Codes and withholding data hurts no one more than the studio itself. Accurate tools drive player confidence, engagement, and purchases. Withholding public gameplay statistics from the people building tools for your players is an incomprehensible barrier to the game's own growth.")
+        t('announcement_modal.sec3_bullet3_title', 'The untapped win-win'),
+        t('announcement_modal.sec3_bullet3_desc', 'Sharing non-confidential data with trusted creators would strengthen player confidence, engagement and retention. It remains an open opportunity - and one that would benefit the game itself first.')
     );
 
     y += 3;
 
     // --- 7. SECTION 4 ---
-    drawSectionTitle('4', t('announcement_modal.sec4_title', 'Regaining full sovereignty'));
-    drawParagraph(t('announcement_modal.sec4_p1', 'Operating under a contract that imposes exclusivity and legal liabilities, while the studio refuses to provide the bare minimum technical data to support the player base, is an unacceptable compromise.'));
+    drawSectionTitle('4', t('announcement_modal.sec4_title', 'What changes now: full independence, same commitment'));
+    drawParagraph(t('announcement_modal.sec4_p1', 'A contract built on exclusivity and legal obligations only makes sense when both sides are able to support each other. Without access to the minimum technical resources, that balance no longer existed.'));
     y += 1.5;
-    drawParagraph(t('announcement_modal.sec4_p2', 'FGF WIKI was built for the players, not corporate metrics.'), 10, [180, 83, 9], 5, true);
+    drawParagraph(t('announcement_modal.sec4_p2', 'FGF WIKI was built for the players, and it will stay that way.'), 10, [180, 83, 9], 5, true);
     y += 1.5;
-    drawParagraph(t('announcement_modal.sec4_p3', 'By terminating this contract, FGF WIKI regains complete operational freedom. I will continue to code, host, and evolve the platform on my own terms. The tools will remain free, accessible, and community-driven.'));
+    drawParagraph(t('announcement_modal.sec4_p3', 'Going forward, FGF WIKI regains complete operational freedom. I will continue to code, host and evolve the platform. The tools will remain free, accessible, and community-driven.'));
 
     y += 3;
 
     // Closing box with direct messages
-    const cmMsg = t('announcement_modal.sec4_cm', 'To our Community Managers: thank you for trying.');
-    const studioMsg = t('announcement_modal.sec4_studio', 'To the studio leadership: players remember who builds the tools, and who withholds the numbers.');
-    const thanksMsg = t('announcement_modal.sec4_thanks', 'Thank you to everyone in the community for your unwavering support.');
+    const cmMsg = t('announcement_modal.sec4_cm', 'To the Community Managers: thank you for your professionalism and your support.');
+    const studioMsg = t('announcement_modal.sec4_studio', 'To FunPlus: the door remains open. The day the studio chooses to allocate real resources to content creators, the community will be the first to benefit.');
+    const thanksMsg = t('announcement_modal.sec4_thanks', 'Thank you to everyone in the community for your continued support. This wiki is yours.');
 
     const closeBoxHeight = 24;
     checkPageBreak(closeBoxHeight + 4);
@@ -262,7 +262,7 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
         doc.setFontSize(7.5);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(148, 163, 184);
-        doc.text('FGF WIKI • https://fgfwiki.com • Official Community Statement', margin, pageHeight - 9);
+        doc.text('FGF WIKI • https://fgfwiki.com • Community Announcement', margin, pageHeight - 9);
         doc.text('Page ' + p + ' of ' + totalPages, pageWidth - margin, pageHeight - 9, { align: 'right' });
     }
 
