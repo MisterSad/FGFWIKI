@@ -1797,7 +1797,7 @@
         "cost_ai_title": "KI-OCR-Vision-API",
         "cost_ai_desc": "Jeder analysierte Screenshot ruft eine kostenpflichtige KI-Modell-API auf, die mit der Nutzung skaliert.",
         "cost_dev_title": "Entwicklung & Pflege",
-        "cost_dev_desc": "Hunderte Stunden Entwicklung und Feinabstimmung an Abenden und Wochenenden.",
+        "cost_dev_desc": "Dutzende Stunden Entwicklung und Feinabstimmung an Abenden und Wochenenden.",
         "cost_taxes_title": "Steuern & Abgaben",
         "cost_taxes_desc": "Die französischen Steuerbehörden behalten 27,2% jeder erhaltenen Spende ein.",
         "donation_security_desc": "Sichere Zahlungen über Stripe Hosted Checkout (Kreditkarten, Apple Pay, Google Pay). Es werden keine Bankdaten gespeichert."

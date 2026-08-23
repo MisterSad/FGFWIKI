@@ -1797,7 +1797,7 @@
         "cost_ai_title": "AI OCR 視覺模型 API",
         "cost_ai_desc": "每次分析截圖均調用付費AI視覺大模型API，費用隨使用量線性增長。",
         "cost_dev_title": "開發與維護調試",
-        "cost_dev_desc": "利用業餘時間和週末投入數百小時開發、更新並微調各項功能。",
+        "cost_dev_desc": "利用業餘時間和週末投入數十小時開發、更新並微調各項功能。",
         "cost_taxes_title": "稅費與扣除",
         "cost_taxes_desc": "法國稅務部門對收到的每筆贊助扣除 27.2% 的稅款。",
         "donation_security_desc": "透過 Stripe Hosted Checkout 安全處理支付（信用卡、Apple Pay、Google Pay）。絕不儲存任何銀行卡資訊。"

@@ -1797,7 +1797,7 @@
         "cost_ai_title": "Yapay Zeka OCR Vision API",
         "cost_ai_desc": "Analiz edilen her ekran görüntüsü ücretli bir yapay zeka API'si çağırır ve kullanıma göre maliyeti artar.",
         "cost_dev_title": "Geliştirme ve Güncellemeler",
-        "cost_dev_desc": "Akşamları ve hafta sonları özellikleri geliştirmek ve ayarlamak için harcanan yüzlerce saat.",
+        "cost_dev_desc": "Akşamları ve hafta sonları özellikleri geliştirmek ve ayarlamak için harcanan onlarca saat.",
         "cost_taxes_title": "Vergiler ve Kesintiler",
         "cost_taxes_desc": "Fransız vergi dairesi alınan her bağıştan %27,2 vergi kesintisi yapmaktadır.",
         "donation_security_desc": "Stripe Hosted Checkout (Kredi Kartları, Apple Pay, Google Pay) ile güvenli ödemeler. Kart bilgileri asla saklanmaz."

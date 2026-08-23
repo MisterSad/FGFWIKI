@@ -1797,7 +1797,7 @@
         "cost_ai_title": "API Visi AI OCR",
         "cost_ai_desc": "Setiap tangkapan layar yang dianalisis memanggil API model visi berbayar, meningkat sesuai penggunaan.",
         "cost_dev_title": "Pengembangan & Pemeliharaan",
-        "cost_dev_desc": "Ratusan jam dihabiskan untuk membangun dan memperbarui fitur di malam hari dan akhir pekan.",
+        "cost_dev_desc": "Puluhan jam dihabiskan untuk membangun dan memperbarui fitur di malam hari dan akhir pekan.",
         "cost_taxes_title": "Pajak & Potongan",
         "cost_taxes_desc": "Otoritas pajak Prancis memotong 27,2% dari setiap donasi sukarela yang diterima.",
         "donation_security_desc": "Pembayaran aman diproses melalui Stripe Hosted Checkout (Kartu Kredit, Apple Pay, Google Pay)."

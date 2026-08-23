@@ -1797,7 +1797,7 @@
         "cost_ai_title": "AI OCR Vision API",
         "cost_ai_desc": "Varje analyserad skärmdump anropar ett betalt AI-vision-API, vilket skalar med användningen.",
         "cost_dev_title": "Utveckling & Underhåll",
-        "cost_dev_desc": "Hundratals timmar investerade i att bygga och finjustera verktyg på kvällar och helger.",
+        "cost_dev_desc": "Dussintals timmar investerade i att bygga och finjustera verktyg på kvällar och helger.",
         "cost_taxes_title": "Skatter & Avgifter",
         "cost_taxes_desc": "Den franska skattemyndigheten drar 27,2% i skatt på varje mottagen donation.",
         "donation_security_desc": "Säkra betalningar via Stripe Hosted Checkout (Kort, Apple Pay, Google Pay). Inga kortuppgifter sparas."

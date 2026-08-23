@@ -1797,7 +1797,7 @@
         "cost_ai_title": "Tekoäly OCR Vision API",
         "cost_ai_desc": "Jokainen analysoitu kuvakaappaus kutsuu maksullista tekoälyn näkömallia, skaalautuen käytön mukaan.",
         "cost_dev_title": "Kehitys & Ylläpito",
-        "cost_dev_desc": "Satoja tunteja käytetty työkalujen rakentamiseen ja hiomiseen iltaisin ja viikonloppuisin.",
+        "cost_dev_desc": "Kymmeniä tunteja käytetty työkalujen rakentamiseen ja hiomiseen iltaisin ja viikonloppuisin.",
         "cost_taxes_title": "Verot & Vähennykset",
         "cost_taxes_desc": "Ranskan veroviranomainen pidättää 27,2 % veroa jokaisesta lahjoituksesta.",
         "donation_security_desc": "Turvalliset maksut Stripe Hosted Checkoutin kautta (Kortit, Apple Pay, Google Pay). Korttitietoja ei tallenneta."

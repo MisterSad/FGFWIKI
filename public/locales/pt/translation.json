@@ -1797,7 +1797,7 @@
         "cost_ai_title": "API de Visão IA OCR",
         "cost_ai_desc": "Cada captura analisada chama uma API de modelo de visão paga, escalando com o uso.",
         "cost_dev_title": "Desenvolvimento e Ajustes",
-        "cost_dev_desc": "Centenas de horas dedicadas a construir e atualizar recursos à noite e aos finais de semana.",
+        "cost_dev_desc": "Dezenas de horas dedicadas a construir e atualizar recursos à noite e aos finais de semana.",
         "cost_taxes_title": "Impostos e Deduções",
         "cost_taxes_desc": "A autoridade fiscal francesa retém 27,2% em cada doação voluntária recebida.",
         "donation_security_desc": "Pagamentos seguros processados via Stripe Hosted Checkout (Cartões, Apple Pay, Google Pay). Nenhum dado bancário é armazenado."

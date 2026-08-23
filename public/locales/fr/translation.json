@@ -1795,7 +1795,7 @@
         "cost_ai_title": "API Vision OCR IA",
         "cost_ai_desc": "Chaque capture d'écran analysée appelle une API de modèle de vision payante, dont le coût augmente avec l'usage.",
         "cost_dev_title": "Développement & Mises à Jour",
-        "cost_dev_desc": "Des centaines d'heures consacrées à créer, optimiser et ajuster les outils soirs et week-ends.",
+        "cost_dev_desc": "Des dizaines d'heures consacrées à créer, optimiser et ajuster les outils soirs et week-ends.",
         "cost_taxes_title": "Cotisations & Fiscalité",
         "cost_taxes_desc": "L'administration fiscale prélève 27,2% sur chaque don reçu.",
         "donation_security_desc": "Paiements sécurisés traités par Stripe Hosted Checkout (Cartes bancaires, Apple Pay, Google Pay). Aucune coordonnée bancaire n'est conservée."

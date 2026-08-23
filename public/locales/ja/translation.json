@@ -1797,7 +1797,7 @@
         "cost_ai_title": "AI OCR ビジョン API",
         "cost_ai_desc": "スクリーンショット解析ごとに有料のAIモデルAPIが呼び出され、使用量に応じて増加します。",
         "cost_dev_title": "開発＆メンテナンス",
-        "cost_dev_desc": "平日の夜や週末に何百時間も費やして機能の構築・アップデートを行っています。",
+        "cost_dev_desc": "平日の夜や週末に数十時間費やして機能の構築・アップデートを行っています。",
         "cost_taxes_title": "税金＆控除",
         "cost_taxes_desc": "受け取った寄付ごとにフランス税務当局により27.2%の税金が課されます。",
         "donation_security_desc": "Stripe Hosted Checkout（各種クレジットカード、Apple Pay、Google Pay）による安全な決済。カード情報は一切保存されません。"

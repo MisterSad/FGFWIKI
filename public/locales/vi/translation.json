@@ -1797,7 +1797,7 @@
         "cost_ai_title": "API Thị giác AI OCR",
         "cost_ai_desc": "Mỗi ảnh chụp màn hình phân tích sẽ gọi API thị giác AI có trả phí theo mức sử dụng.",
         "cost_dev_title": "Phát triển & Tinh chỉnh",
-        "cost_dev_desc": "Hàng trăm giờ phát triển và cập nhật tính năng trong các buổi tối và cuối tuần.",
+        "cost_dev_desc": "Hàng chục giờ phát triển và cập nhật tính năng trong các buổi tối và cuối tuần.",
         "cost_taxes_title": "Thuế & Khấu trừ",
         "cost_taxes_desc": "Cơ quan thuế Pháp khấu trừ 27,2% trên mỗi khoản ủng hộ nhận được.",
         "donation_security_desc": "Thanh toán an toàn qua Stripe Hosted Checkout (Thẻ quốc tế, Apple Pay, Google Pay)."

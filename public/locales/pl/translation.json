@@ -1797,7 +1797,7 @@
         "cost_ai_title": "API Modeli Wizyjnych AI OCR",
         "cost_ai_desc": "Każdy zrzut ekranu wywołuje płatne API wizyjne AI, skalując się wraz z użyciem.",
         "cost_dev_title": "Rozwój & Aktualizacje",
-        "cost_dev_desc": "Setki godzin pracy włożone w rozwój i ulepszanie narzędzi wieczorami i w weekendy.",
+        "cost_dev_desc": "Dziesiątki godzin pracy włożone w rozwój i ulepszanie narzędzi wieczorami i w weekendy.",
         "cost_taxes_title": "Podatki & Odliczenia",
         "cost_taxes_desc": "Francuski urząd skarbowy potrąca 27,2% od każdej otrzymanej darowizny.",
         "donation_security_desc": "Bezpieczne płatności przez Stripe Hosted Checkout (Karty, Apple Pay, Google Pay). Dane kart nie są zapisywane."

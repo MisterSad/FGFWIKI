@@ -1795,7 +1795,7 @@
         "cost_ai_title": "AI OCR Vision API",
         "cost_ai_desc": "Each roster or event screenshot analyzed calls a paid AI vision API, scaling directly with usage.",
         "cost_dev_title": "Development & Tuning",
-        "cost_dev_desc": "Hundreds of hours invested building and updating features during evenings and weekends.",
+        "cost_dev_desc": "Dozens of hours invested building and updating features during evenings and weekends.",
         "cost_taxes_title": "Taxes & Deductions",
         "cost_taxes_desc": "French tax authorities (IRS) take 27.2% on every voluntary donation received.",
         "donation_security_desc": "Secure payments processed via Stripe Hosted Checkout (Credit Cards, Apple Pay, Google Pay). No card details are ever stored."
