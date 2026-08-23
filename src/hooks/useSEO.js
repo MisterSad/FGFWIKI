@@ -536,7 +536,7 @@ export default function useSEO() {
                     "jobTitle": "Content Creator & Strategy Analyst",
                     "sameAs": [
                         "https://www.youtube.com/@mirandusplaysmobile",
-                        "https://discord.gg/6NNe6zUbt6"
+                        "https://discord.gg/HH3ds7FpY5"
                     ]
                 }
             });

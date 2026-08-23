@@ -12,7 +12,7 @@ import {
 import './GuildTool.css';
 
 const TOOL_URL = 'https://guildmanagement.vercel.app/';
-const DISCORD_URL = 'https://discord.gg/6NNe6zUbt6';
+const DISCORD_URL = 'https://discord.gg/HH3ds7FpY5';
 
 const DEMO_ACCOUNTS = [
     {
