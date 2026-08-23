@@ -31,8 +31,10 @@ dist-ssr
 firebase-debug.log*
 firebase.json.log*
 
-# Generated at build time
+# Generated at build time (SEO/GEO pipeline — see scripts/generate-*.js)
 public/sitemap.xml
+public/llms.txt
+public/llms-full.txt
 
 # Vercel
 .vercel

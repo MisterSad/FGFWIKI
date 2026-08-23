@@ -110,6 +110,7 @@ Les modifications d'infrastructure suivent des protocoles stricts, appris des in
   ```
 - **Service Worker** : `public/sw.js` applique la stratégie v3 (cache-first uniquement pour `/assets/*` hashés, network-first pour tout le reste). En cas de changement de stratégie ou de correction de cache, **bump le nom de cache `fgf-wiki-vN`** pour purger les anciens caches chez tous les visiteurs. Ne jamais remettre de cache-first sur du contenu mutable (locales, HTML, txt).
 - **Headers de sécurité** : `vercel.json` porte la CSP, HSTS, X-Frame-Options, Permissions-Policy. Ne jamais affaiblir ces headers (pas de `'unsafe-inline'` dans `script-src`, pas d'élargissement de `connect-src` sans justification).
+- **SEO & GEO générés au build (interdit d'éditer à la main)** : `public/sitemap.xml`, `public/llms.txt`, `public/llms-full.txt` et les 1 196 pages HTML pré-rendues (`dist/{lang}/{route}.html`) sont régénérés automatiquement par le pipeline `npm run build` depuis une source de vérité unique (`src/data/gameData.js` + traductions + `src/lib/seoMeta.js` + `scripts/lib/seoRoutes.js`). **Toute évolution de contenu met donc automatiquement à jour le SEO/GEO.** Ne jamais modifier ces artefacts à la main ; pour changer le comportement SEO, modifier `src/lib/seoMeta.js` (cerveau partagé entre le runtime `useSEO.js` et les générateurs statiques) ou les scripts `scripts/generate-*.js`, puis vérifier les tests `tests/seo.test.js`.
 
 ---
 
@@ -124,6 +125,7 @@ Les modifications d'infrastructure suivent des protocoles stricts, appris des in
 - [ ] Ai-je déployé règles/index Firestore (`firebase deploy --only firestore:rules,firestore:indexes`) si impactés ?
 - [ ] Toute nouvelle requête `where + orderBy` a-t-elle son index composite ?
 - [ ] Ai-je recalculé le hash CSP si le JSON-LD de `index.html` a changé ?
+- [ ] Ai-je laissé le pipeline SEO/GEO (sitemap, llms.txt, pages pré-rendues) généré au build sans éditer ses artefacts à la main ?
 - [ ] Le fichier `DISCORD_CHANGELOG.md` a-t-il été actualisé en anglais humain et prêt pour Discord ?
 - [ ] La commande `npm test` passe-t-elle avec 100% de succès ?
 - [ ] La commande `npm run lint` affiche-t-elle 0 erreur et 0 warning ?
