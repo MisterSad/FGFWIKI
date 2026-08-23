@@ -2,11 +2,11 @@
 
 Ce document constitue la **charte opérationnelle obligatoire** pour tout agent d'intelligence artificielle (Antigravity, Claude, Cursor, Copilot, etc.) ou développeur travaillant en mode *Vibecoding* sur le projet **FGF WIKI**.
 
-Toute intervention sur ce dépôt doit se conformer strictement aux 10 règles fondamentales ci-dessous.
+Toute intervention sur ce dépôt doit se conformer strictement aux **13 commandements fondamentaux** ci-dessous.
 
 ---
 
-## ⚡ Les 11 Commandements du Vibecoding sur FGF WIKI
+## ⚡ Les 13 Commandements du Vibecoding sur FGF WIKI
 
 ```mermaid
 flowchart TD
@@ -14,8 +14,10 @@ flowchart TD
     Step2 --> Step3[3. Attente du Code 3112]
     Step3 --> Step4[4. Implémentation Respectueuse de l'Architecture]
     Step4 --> Step5[5. Validation : Tests + Lint + Build]
-    Step5 --> Step6[6. Mise à Jour DISCORD_CHANGELOG.md]
-    Step6 --> Step7[7. Commit Sémantique & Push sur origin/main]
+    Step5 --> Step6[6. Déploiement Infrastructure si impacté : règles/index Firestore]
+    Step6 --> Step7[7. Mise à Jour DISCORD_CHANGELOG.md]
+    Step7 --> Step8[8. Commit Sémantique & Push sur origin/main]
+    Step8 --> Step9[9. Vérification Production Post-Déploiement]
 ```
 
 ### 1. 🧠 Toujours Brainstormer d'Abord (Ne Rien Coder Immédiatement)
@@ -60,12 +62,13 @@ Tout nouveau fichier doit être placé dans le bon sous-dossier selon sa respons
 ### 7. 🔒 Sécurité Firestore & Authentification Admin
 - **Compte Administrateur Officiel** : Les emails administrateurs stricts sont **`fgfwiki@gmail.com`**, **`fgfwiki@google.com`**, **`fgfwiwi@gmail.com`**, et **`vieira.andre@proton.me`**.
 - Ne jamais utiliser le pseudonyme (`displayName`) pour octroyer des privilèges administrateur (faille d'usurpation).
-- Toute modification des structures de données Firestore doit s'accompagner de la mise à jour des règles dans `firestore.rules`.
+- Toute modification des structures de données Firestore doit s'accompagner de la mise à jour des règles dans `firestore.rules` (whitelists de champs `hasOnly`, bornes de taille, immutabilité des commentaires).
 
 ### 8. 🌐 Parité Absolue des 23 Langues (i18n)
 - Toute nouvelle clé de traduction ajoutée dans `public/locales/en/translation.json` **DOIT être obligatoirement propagée dans les 22 autres langues** :
   `ar`, `de`, `es`, `fi`, `fr`, `id`, `it`, `ja`, `ko`, `ms`, `nb`, `nl`, `pl`, `pt`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh`, `zh-tw`.
-- Le test `npm test` vérifie cette complétude automatiquement.
+- Le test `npm test` vérifie cette complétude automatiquement (`tests/seo.test.js`).
+- **⚠️ Cache-Buster Obligatoire** : Toute modification du **contenu** d'un ou plusieurs fichiers `translation.json` (pas seulement l'ajout de clés) impose de bump le paramètre `?v=YYYYMMDD-N` du `loadPath` dans `src/i18n.js`. Sans cela, le Service Worker et les caches HTTP continuent de servir les anciennes traductions de façon invisible (incident Guild Tool du 23/08/2026).
 
 ### 9. 🎨 Accessibilité (WCAG 2.2 AA) & Design System
 - Utiliser systématiquement les variables du thème Asimov-Gold (`--gold`, `--text-primary`, `--text-secondary`, `--text-dim: #5E5B50`, `--bg-void`, `--bg-surface`, `--bg-elevated`).
@@ -77,14 +80,36 @@ Aucun commit ni push ne peut être effectué si l'une des trois commandes suivan
 ```bash
 npm test          # 1. Tous les tests Vitest doivent passer (100%)
 npm run lint      # 2. 0 erreur et 0 warning ESLint
-npm run build     # 3. Compilation Vite propre sans erreur d'import
+npm run build     # 3. Compilation Vite propre sans erreur ni warning
 ```
 
 ### 11. 📢 Maintenance Systématique du `DISCORD_CHANGELOG.md`
-- Toute mise à jour ou évolution du site doit **obligatoirement s'accompagner de la réécriture intégrale du fichier [`DISCORD_CHANGELOG.md`](file:///Users/andrevieira/Documents/GitHub/FGF%20WIKI/DISCORD_CHANGELOG.md)**.
+- Toute mise à jour ou évolution du site doit **obligatoirement s'accompagner de la réécriture intégrale du fichier `DISCORD_CHANGELOG.md`**.
 - **Règle de Remplacement Exclusif (Zéro Accumulation d'Historique)** : L'ancien changelog doit être **systématiquement effacé** lors de chaque nouvelle mise à jour. Le fichier ne doit contenir **que l'annonce unique la plus récente**, afin de permettre à l'utilisateur de faire un simple `Cmd+A` ➔ `Cmd+C` ➔ `Cmd+V` dans ses salons Discord d'annonces.
 - **Langue & Ton** : Anglais naturel, humain et authentique (style développeur/joueur passionné, sans aucun biais d'écriture ou tournure robotique d'IA).
 - **Formatage Discord Prêt au Partage** : Structure pensée pour un simple copier/coller dans Discord (titres `##`, listes à puces claires, emojis pertinents, mise en avant immédiate des bénéfices pour les joueurs).
+
+### 12. 🧬 Zéro Régression à Chaque Mise à Jour
+Chaque changement livré doit garantir qu'aucune fonctionnalité existante ne casse :
+- **Tout fix de bug doit s'accompagner d'un garde-fou durable** : test unitaire si la logique est pure (`src/lib/`), correction de la cause racine (jamais de contournement symptomatique), et/ou règle structurelle (index, header, règle Firestore).
+- **Périmètre minimal** : Ne toucher que les fichiers nécessaires à la tâche validée. Vérifier `git status`/`git diff` avant commit et ne jamais commiter de fichiers parasites (`.DS_Store`, artefacts de build, fichiers temporaires).
+- **Compatibilité des données** : Toute évolution des règles Firestore ou des structures de données doit rester compatible avec les documents déjà en production (pas de champ requis rétroactivement, pas de whitelist qui rejette des documents existants légitimes).
+- **Vérification post-déploiement** : Après chaque push, vérifier que le changement est réellement actif en production (nouveau bundle servi, contenu attendu visible sur `fgfwiki.com`). Un déploiement non vérifié n'est pas terminé.
+- **Secrets** : Aucun secret ne doit être commité. Les clés passent exclusivement par les variables d'environnement (`VITE_*`, documentées dans `.env.example`). Les clés `VITE_*` sont publiques par conception : la sécurité réelle repose sur `firestore.rules` + App Check.
+
+### 13. 🏗️ Infrastructure & Déploiements (Firestore, CSP, Service Worker)
+Les modifications d'infrastructure suivent des protocoles stricts, appris des incidents de production :
+- **Règles & Index Firestore** : `firestore.rules` et `firestore.indexes.json` sont versionnés dans le dépôt mais **ne sont pas déployés automatiquement par Vercel**. Après toute modification de l'un des deux, exécuter :
+  ```bash
+  firebase deploy --only firestore:rules,firestore:indexes
+  ```
+- **Requêtes composées** : Toute nouvelle requête Firestore combinant `where()` + `orderBy()` (ou plusieurs `where()`) **exige un index composite** dans `firestore.indexes.json`, sans quoi le listener échoue silencieusement (incident commentaires du 24/08/2026).
+- **Content Security Policy** : Le bloc JSON-LD inline de `index.html` est autorisé via son hash SHA-256 dans `vercel.json` (`script-src 'sha256-...'`). **Toute modification du bloc JSON-LD impose de recalculer le hash** :
+  ```bash
+  node -e "const fs=require('fs'),c=require('crypto');const m=fs.readFileSync('index.html','utf8').match(/<script type=\"application\/ld\+json\">([\s\S]*?)<\/script>/);console.log('sha256-'+c.createHash('sha256').update(m[1],'utf8').digest('base64'))"
+  ```
+- **Service Worker** : `public/sw.js` applique la stratégie v3 (cache-first uniquement pour `/assets/*` hashés, network-first pour tout le reste). En cas de changement de stratégie ou de correction de cache, **bump le nom de cache `fgf-wiki-vN`** pour purger les anciens caches chez tous les visiteurs. Ne jamais remettre de cache-first sur du contenu mutable (locales, HTML, txt).
+- **Headers de sécurité** : `vercel.json` porte la CSP, HSTS, X-Frame-Options, Permissions-Policy. Ne jamais affaiblir ces headers (pas de `'unsafe-inline'` dans `script-src`, pas d'élargissement de `connect-src` sans justification).
 
 ---
 
@@ -94,9 +119,14 @@ npm run build     # 3. Compilation Vite propre sans erreur d'import
 - [ ] Mes fichiers sont-ils rangés dans les sous-dossiers adéquats (`pages/`, `layout/`, `modals/`, `tools/`, `common/`, `lib/`, `services/`) ?
 - [ ] Les fonctions pures sont-elles dans `src/lib/` sans violer Fast Refresh ?
 - [ ] Toutes les nouvelles clés de traduction sont-elles présentes dans les 23 fichiers de langue ?
+- [ ] Ai-je bump le cache-buster `?v=` de `src/i18n.js` si le contenu des traductions a changé ?
 - [ ] Les règles Firestore sont-elles à jour et sécurisées pour `fgfwiwi@gmail.com` ?
+- [ ] Ai-je déployé règles/index Firestore (`firebase deploy --only firestore:rules,firestore:indexes`) si impactés ?
+- [ ] Toute nouvelle requête `where + orderBy` a-t-elle son index composite ?
+- [ ] Ai-je recalculé le hash CSP si le JSON-LD de `index.html` a changé ?
 - [ ] Le fichier `DISCORD_CHANGELOG.md` a-t-il été actualisé en anglais humain et prêt pour Discord ?
 - [ ] La commande `npm test` passe-t-elle avec 100% de succès ?
 - [ ] La commande `npm run lint` affiche-t-elle 0 erreur et 0 warning ?
 - [ ] La commande `npm run build` compile-t-elle sans warning ?
-- [ ] Le push sur `origin/main` a-t-il été effectué ?
+- [ ] Aucun secret commité, aucun fichier parasite dans le diff ?
+- [ ] Le push sur `origin/main` a-t-il été effectué **et vérifié en production** ?

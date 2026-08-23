@@ -60,6 +60,17 @@ npm install
 npm run dev
 ```
 
+### Environment setup (optional)
+
+Firebase features (login, comments, evolutions, saved tools) require environment variables. Without them the site still runs, with those features gracefully disabled:
+
+```bash
+cp .env.example .env
+# then fill in your Firebase web app config
+```
+
+See [.env.example](.env.example) for the full list of `VITE_*` variables. Never commit real keys — `.env` is git-ignored.
+
 Other useful commands:
 
 ```bash

@@ -2,7 +2,7 @@
 
 Bienvenue dans le document de référence d'architecture de **FGF WIKI** (`fgfwiki.com`), la plateforme communautaire et base de connaissances encyclopédique de référence mondiale pour le jeu *Foundation: Galactic Frontier*.
 
-Ce document détaille l'organisation structurelle, le modèle de données, les flux d'authentification, la sécurité Firestore, le système d'internationalisation (23 langues) et les exigences de performance Web Vitals.
+Ce document détaille l'organisation structurelle, le modèle de données, les flux d'authentification, la sécurité Firestore, le système d'internationalisation (23 langues), la stratégie de cache et les exigences de performance Web Vitals.
 
 ---
 
@@ -15,7 +15,8 @@ Ce document détaille l'organisation structurelle, le modèle de données, les f
 6. [Système d'Internationalisation (i18n — 23 Langues)](#6-système-dinternationalisation-i18n--23-langues)
 7. [Design System "Asimov-Gold" & Accessibilité (WCAG 2.2 AA)](#7-design-system-asimov-gold--accessibilité-wcag-22-aa)
 8. [SEO, GEO & Découvrabilité par les Agents IA](#8-seo-geo--découvrabilité-par-les-agents-ia)
-9. [Pipeline de Build & Déploiement Edge](#9-pipeline-de-build--déploiement-edge)
+9. [Pipeline de Build, CI/CD & Déploiement Edge](#9-pipeline-de-build-cicd--déploiement-edge)
+10. [Caching, Service Worker & PWA](#10-caching-service-worker--pwa)
 
 ---
 
@@ -28,19 +29,20 @@ graph TD
     Edge --> Static[Assets statiques / Locales / Images WebP]
     Edge --> SPA[React 19 SPA : App.jsx]
     SPA --> Auth[Firebase Auth : Google & Email]
+    SPA --> AppCheck[Firebase App Check : reCAPTCHA v3]
     SPA --> Firestore[Cloud Firestore Database]
     SPA --> Analytics[Vercel Web Analytics]
 ```
 
 ### Technologies Principales (Août 2026)
 - **Framework UI** : React 19.x (Hooks stricts, mode Concurrent, imports asynchrones `React.lazy`)
-- **Bundler & Build Tool** : Vite 8.x avec moteur Rust **Rolldown** (`codeSplitting` moderne)
-- **Routage** : React Router v7 avec support du préfixe linguistique dynamique (`/fr/guides`, `/de/news/`, etc.)
-- **Base de Données & Auth** : Firebase 12.x (Cloud Firestore temps réel + Google Authentication)
+- **Bundler & Build Tool** : Vite 8.x avec moteur Rust **Rolldown** (`manualChunks` moderne)
+- **Routage** : React Router v8 avec support du préfixe linguistique dynamique (`/fr/guides`, `/de/news/`, etc.)
+- **Base de Données & Auth** : Firebase 12.x (Cloud Firestore temps réel + Google Authentication + App Check)
 - **Internationalisation** : `i18next` + `react-i18next` avec **23 langues supportées à 100% de parité**
 - **Iconographie** : `lucide-react`
 - **Hébergement & CDN** : Vercel Edge Network avec middleware Edge natif
-- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (5 suites de tests automatisés)
+- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (4 suites, 21 tests automatisés) + GitHub Actions
 
 ---
 
@@ -49,32 +51,41 @@ graph TD
 ```text
 FGF WIKI/
 ├── architecture.md           # 📘 Ce document (bible technique)
-├── agents.md                 # 🤖 Directives opérationnelles pour les agents IA & vibecoders
-├── firestore.rules           # 🛡️ Règles de sécurité Firestore en production
-├── vercel.json               # 🌐 Configuration de réécriture Vercel
-├── middleware.js             # ⚡ Middleware Edge pour la validation des routes
-├── vite.config.js            # ⚙️ Configuration de compilation Vite & Rolldown
+├── agents.md                 # 🤖 Charte opérationnelle (13 commandements vibecoding)
+├── DISCORD_CHANGELOG.md      # 📢 Annonce Discord unique (réécrite à chaque release)
+├── firestore.rules           # 🛡️ Règles de sécurité Firestore (déployées via Firebase CLI)
+├── firestore.indexes.json    # 🗂️ Index composites Firestore obligatoires (requêtes composées)
+├── firebase.json             # 🔥 Point d'entrée Firebase CLI (rules + indexes)
+├── vercel.json               # 🌐 Réécritures, headers de sécurité (CSP/HSTS) & cache
+├── middleware.js             # ⚡ Middleware Edge pour la validation des routes & 404 stricts
+├── vite.config.js            # ⚙️ Compilation Vite/Rolldown & découpage des chunks
 ├── eslint.config.js          # 🧹 Configuration ESLint 10 Flat Config
+├── .env.example              # 🔑 Modèle documenté des variables d'environnement VITE_*
+├── .nvmrc                    # 📌 Version Node.js requise (20.x)
 ├── package.json
+│
+├── .github/workflows/        # 🤖 Pipeline CI GitHub Actions
+│   ├── ci.yml                # lint + test + build sur chaque push/PR
+│   └── update-videos.yml     # Rafraîchissement automatisé des vidéos Mirandus
 │
 ├── public/                   # 📦 Assets publics statiques distribués tels quels
 │   ├── locales/              # 🌐 23 répertoires de langues (en, fr, de, es, zh, etc.)
 │   ├── images/               # 🖼️ Images WebP optimisées (héros, vaisseaux, skins)
 │   ├── assets/               # 🌌 Image hero LCP et icônes PWA
 │   ├── robots.txt            # 🤖 Directives IA (GPTBot, ClaudeBot, PerplexityBot...)
-│   ├── llms.txt / llms-full  # 📑 Documentation contextuelle standardisée pour LLMs
-│   ├── sitemap.xml           # 🗺️ 1173 URLs indexées multi-langues
-│   ├── sw.js                 # ⚡ Service Worker offline/cache PWA
+│   ├── llms.txt / llms-full.txt # 📑 Base de connaissances standardisée pour LLMs
+│   ├── sitemap.xml           # 🗺️ Sitemap multilingue (généré au build, git-ignoré)
+│   ├── sw.js                 # ⚡ Service Worker v3 (voir section 10)
 │   └── manifest.webmanifest  # 📱 Configuration Progressive Web App
 │
 ├── src/
-│   ├── main.jsx              # Point d'entrée React, StrictMode & ErrorBoundary
-│   ├── App.jsx               # Routage React Router, Suspense & Modales globales
+│   ├── main.jsx              # Point d'entrée React, StrictMode & enregistrement du SW
+│   ├── App.jsx               # Routage React Router, Suspense, lazyWithRetry & Modales globales
 │   ├── index.css             # Thème sombre Asimov-Gold, tokens CSS & typographie
-│   ├── i18n.js               # Initialisation i18next & détection de langue
+│   ├── i18n.js               # Initialisation i18next, détection de langue & cache-buster
 │   │
 │   ├── context/              # Contextes React partagés
-│   │   └── AuthContext.jsx   # État d'authentification Firebase & profils Traders
+│   │   └── AuthContext.jsx   # État d'authentification Firebase & profils joueurs
 │   │
 │   ├── components/           # Composants d'interface classés par responsabilité
 │   │   ├── layout/           # Squelette, navigation et structure globale
@@ -86,16 +97,22 @@ FGF WIKI/
 │   │   │
 │   │   ├── pages/            # Vues complètes (Routes applicatives)
 │   │   │   ├── Hero.jsx             # Page d'accueil & présentation
-│   │   │   ├── GameEvolutions.jsx   # Espace de propositions & timeline communautaire
-│   │   │   ├── News.jsx             # Actualités officielles & roadmap des développeurs
+│   │   │   ├── GameEvolutions.jsx   # Orchestrateur de l'espace propositions communautaires
+│   │   │   ├── evolutions/          # Sous-composants des Game Evolutions
+│   │   │   │   ├── DemandTimeline.jsx       # Frise de demande évolutive dynamique
+│   │   │   │   ├── EvolutionCard.jsx        # Carte d'une proposition dans la liste
+│   │   │   │   ├── CreateEvolutionModal.jsx # Formulaire de soumission accessible
+│   │   │   │   └── EvolutionDetailModal.jsx # Détail d'un fil & commentaires temps réel
+│   │   │   ├── News.jsx             # Actualités officielles & annonces
 │   │   │   ├── Guides.jsx           # Guides stratégiques (débutant, combat, économie)
 │   │   │   ├── HeroTierList.jsx     # Tier list des champions & compositions au sol
 │   │   │   ├── FlagshipGuide.jsx    # Guide des vaisseaux amiraux & decks méta
 │   │   │   ├── EventGuide.jsx       # Calendrier et guides des événements
 │   │   │   ├── CreatorsCorner.jsx   # Espace créateurs de contenu & vidéos
 │   │   │   ├── GiftCodes.jsx        # Codes cadeaux actifs & archivés
-│   │   │   ├── GuildTool.jsx        # Outil de gestion de guilde
+│   │   │   ├── GuildTool.jsx        # Vitrine de l'outil de gestion de guilde (100% gratuit)
 │   │   │   ├── Builder.jsx          # Portail des calculateurs du jeu
+│   │   │   ├── Terms.jsx            # Conditions d'utilisation
 │   │   │   └── NotFound.jsx         # Page d'erreur 404 spatiale
 │   │   │
 │   │   ├── tools/            # Calculateurs de jeu modulaires
@@ -117,10 +134,11 @@ FGF WIKI/
 │   │       ├── TeamDisplay.jsx      # Affichage graphique d'une escouade de héros
 │   │       ├── CommentSection.jsx   # Espace commentaires temps réel Firestore
 │   │       ├── TranslatableText.jsx # Composant de traduction automatique (Google Cloud)
+│   │       ├── InstantGamingBanner.jsx # Bannière partenaire dynamique
 │   │       └── AmbientSignal.jsx    # Effet sonore d'ambiance et signal radio
 │   │
 │   ├── services/             # Couche d'accès aux données & API
-│   │   ├── firebase.js       # Initialisation des instances Firebase App, Auth & Firestore
+│   │   ├── firebase.js       # Initialisation Firebase (App, Auth, Firestore, App Check lazy)
 │   │   ├── firebaseUtils.js  # Requêtes Firestore optimisées & abonnements temps réel
 │   │   └── translate.js      # Service de traduction Google Cloud avec cache local
 │   │
@@ -130,26 +148,29 @@ FGF WIKI/
 │   │   └── useAmbientSignal.js # Gestion de l'audio synthétisé
 │   │
 │   ├── lib/                  # Logique pure de calcul (sans JSX ni dépendance DOM)
-│   │   ├── evolutions.js     # Algorithme de scoring d'engagement & tiers de priorité
+│   │   ├── evolutions.js     # Algorithme de scoring d'engagement, tiers & labels catégories
 │   │   ├── championCost.js   # Tables et formules d'expérience des champions
-│   │   └── pdfExport.js      # Générateur de rapport PDF paysage A4 exécutif avec synthèse IA
+│   │   ├── partnerUtils.js   # Logique partenaire Instant Gaming
+│   │   ├── pdfExport.js      # Générateur de rapport PDF paysage A4 exécutif (Evolutions)
+│   │   └── announcementPdf.js# Générateur du PDF officiel des annonces communautaires
 │   │
 │   └── data/                 # Données statiques encyclopédiques
 │       ├── gameData.js       # Données des guides, actualités, tiers et decks
 │       ├── builderData.js    # Données des bâtiments et modificateurs de vitesse
 │       ├── nexusData.js      # Données des nœuds d'énergie du Nexus
+│       ├── evolutionCategories.js # Métadonnées des catégories d'évolutions
 │       └── mirandusVideos.json # Liste statique des vidéos YouTube de référence
 │
-├── tests/                    # Suites de tests automatisés Vitest
+├── tests/                    # Suites de tests automatisés Vitest (4 suites, 21 tests)
 │   ├── calculators.test.js   # Validation des formules mathématiques des outils
 │   ├── championCost.test.js  # Validation des paliers de coût des héros
 │   ├── evolutions.test.js    # Validation de l'algorithme de scoring communautaire
-│   └── seo.test.js           # Validation de la parité 100% des 23 langues & SEO
+│   └── seo.test.js           # Parité 100% des 23 langues, SEO & intégrité des métadonnées
 │
 └── scripts/                  # Scripts de maintenance & pipelines de build
     ├── generate-sitemap.js       # Générateur automatique de sitemap.xml
-    ├── optimize-images.js        # Script de conversion et compression WebP
-    ├── sync-all-translations.js  # Outil de synchronisation et propagation des clés i18n
+    ├── optimize-images.js        # Script de conversion et compression WebP (sharp)
+    ├── sync-all-translations.js  # Outil historique de propagation des clés i18n
     └── update-videos.js          # Synchronisation des dernières vidéos de créateurs
 ```
 
@@ -161,11 +182,12 @@ FGF WIKI/
 1. **Séparation Stricte JSX / Fonctions Pures** :
    - Aucun export de fonctions utilitaires ou de calcul hors d'un composant dans un fichier `.jsx` (pour garantir le fonctionnement de Fast Refresh).
    - Toute fonction pure doit résider dans `src/lib/`.
-2. **Effets et Immutabilité (`react-hooks/set-state-in-effect`)** :
+2. **Effets et Immutabilité** :
    - Aucun appel `setState` synchrone dans le corps direct d'un `useEffect`.
    - L'état de chargement asynchrone doit être déclenché soit via les gestionnaires d'événements, soit à l'intérieur des callbacks de promesses avec un guard d'annulation (`isSubscribed = false`).
-3. **Chargement Différé (`React.lazy`)** :
-   - Toutes les pages de l'application sont chargées à la demande via `React.lazy()` afin de maintenir le bundle initial sous la barre des 105 KB compressés.
+3. **Chargement Différé (`React.lazy` + `lazyWithRetry`)** :
+   - Toutes les pages sont chargées à la demande via un wrapper `lazyWithRetry` qui recharge automatiquement la page si un chunk a été invalidé par un nouveau déploiement.
+   - Budget : le bundle initial reste sous ~110 KB gzip ; les chunks lourds (Firebase, Firestore, jspdf, html2canvas) sont isolés par `manualChunks` ou import dynamique.
 
 ---
 
@@ -174,40 +196,60 @@ FGF WIKI/
 Cloud Firestore est utilisé en mode temps réel (avec listeners `onSnapshot`).
 
 ### Collections Firestore
-| Collection | Description | Permissions d'Écriture |
+| Collection | Description | Règles d'Écriture |
 | :--- | :--- | :--- |
-| `/users/{uid}` | Profil du joueur (`displayName`, `serverNumber`, sauvegardes des outils) | Propriétaire du document uniquement (`request.auth.uid == uid`) |
-| `/comments/{commentId}` | Commentaires sur les guides et actualités | Utilisateur authentifié (`authorUid == auth.uid`) ; suppression par l'auteur |
-| `/evolutions/{evolutionId}` | Suggestions communautaires de fonctionnalités | Création : Authentifié ; Update : Votes seuls (ou Admin) ; Suppression : Auteur ou Admin |
-| `/evolution_comments/{commentId}` | Commentaires sur les propositions d'évolution | Création : Authentifié ; Suppression : Auteur ou Admin |
+| `/users/{uid}` | Profil du joueur (`displayName`, `serverNumber`, sauvegardes des outils) | Propriétaire uniquement ; whitelist stricte des champs (`hasOnly`), bornes de taille |
+| `/comments/{commentId}` | Commentaires sur les guides, actualités et événements | Authentifié ; whitelist des champs, `content ≤ 2000`, `createdAt == request.time`, immuables (`update: false`) |
+| `/evolutions/{evolutionId}` | Suggestions communautaires de fonctionnalités | Création : authentifié, whitelist, tailles bornées, `status = pending` (sauf admin) ; Update : votes uniquement avec cohérence `votesCount == votes.size()` et delta max ±1 (ou Admin) ; Suppression : Auteur ou Admin |
+| `/evolution_comments/{commentId}` | Commentaires sur les propositions d'évolution | Création : authentifié, whitelist, `content ≤ 2000`, `createdAt == request.time` ; immuables ; Suppression : Auteur ou Admin |
+
+Tout le reste est **interdit par défaut** (`match /{document=**} { allow read, write: if false; }`).
+
+### Index Composites (critique)
+Toute requête combinant `where()` + `orderBy()` exige un index composite déclaré dans `firestore.indexes.json` :
+- `comments` : `(type, itemId, createdAt)`
+- `evolution_comments` : `(threadId, createdAt)`
+
+Sans index déclaré, le listener `onSnapshot` échoue silencieusement et la section concernée affiche une liste vide. Règles et index se déploient ensemble :
+```bash
+firebase deploy --only firestore:rules,firestore:indexes
+```
 
 ---
 
 ## 5. Système de Sécurité & Rôles
 
 ### Rôle Administrateur Strict
-- Le compte administrateur officiel est le compte Google : **`fgfwiki@gmail.com`** / **`fgfwiki@google.com`** (avec `fgfwiwi@gmail.com` et `vieira.andre@proton.me` en liste blanche).
-- **Règles Firestore** : La fonction serveur `isAdmin()` valide strictement l'email du token d'authentification (`request.auth.token.email`).
-- **Client React** : La variable `isAdmin` dans `GameEvolutions.jsx` et `Header.jsx` se base exclusivement sur l'adresse email vérifiée. Aucune vérification par nom d'affichage (`displayName`) n'est autorisée.
+- Les comptes administrateurs officiels sont : **`fgfwiki@gmail.com`**, **`fgfwiki@google.com`**, **`fgfwiwi@gmail.com`**, **`vieira.andre@proton.me`**.
+- **Règles Firestore** : La fonction serveur `isAdmin()` valide strictement l'email du token d'authentification (`request.auth.token.email`). C'est la seule source d'autorité.
+- **Client React** : La variable `isAdmin` dans `GameEvolutions.jsx` et `Header.jsx` est purement cosmétique (affichage des outils de modération). Aucune vérification par nom d'affichage (`displayName`) n'est autorisée.
+
+### Défense en Profondeur
+- **Firebase App Check (reCAPTCHA v3)** : initialisé dans `src/services/firebase.js` derrière la variable `VITE_FIREBASE_RECAPTCHA_SITE_KEY`, chargé par import dynamique pour ne pas alourdir le chunk critique. Protège Firestore et Auth contre les abus scriptés.
+- **Content Security Policy** : définie dans `vercel.json` — `script-src` sans `'unsafe-inline'` (le bloc JSON-LD de `index.html` est autorisé par son hash SHA-256), `object-src 'none'`, `frame-ancestors 'none'`, `connect-src` restreint aux domaines nécessaires.
+- **Headers de sécurité** : HSTS (`preload`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` restrictive.
+- **Clés API** : aucune clé en dur dans le dépôt. La clé Google Translation est transmise via le header `x-goog-api-key` (jamais dans l'URL, pour éviter les fuites par referer/logs) et doit être restreinte par referrer dans la console Google Cloud.
+- **Variables d'environnement** : exclusivement des `VITE_*` (documentées dans `.env.example`), publiques par conception — la sécurité réelle repose sur `firestore.rules` + App Check, pas sur le secret des clés web.
 
 ---
 
 ## 6. Système d'Internationalisation (i18n — 23 Langues)
 
-FGF WIKI propose une expérience traduite dans 23 langues avec **100% de complétude** sur l'intégralité des **1 820 clés** :
+FGF WIKI propose une expérience traduite dans 23 langues avec **100% de complétude** sur l'intégralité des **1 865 clés** :
 `en` (référence), `ar`, `de`, `es`, `fi`, `fr`, `id`, `it`, `ja`, `ko`, `ms`, `nb`, `nl`, `pl`, `pt`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh`, `zh-tw`.
 
 ### Principes Directeurs
 1. **Fichier Unique par Langue** : `public/locales/{lang}/translation.json`.
 2. **Routage Linguistique** : L'URL peut être préfixée (ex: `/es/news`, `/ja/guides`). Si aucun préfixe n'est présent, la langue mémorisée dans `localStorage` ou la langue du navigateur est utilisée.
-3. **Parité Garantie par Tests** : Le test unitaire `tests/seo.test.js` valide à chaque commit qu'aucune clé ne manque dans aucune des 23 langues.
+3. **Parité Garantie par Tests** : Le test unitaire `tests/seo.test.js` valide à chaque commit (et en CI) qu'aucune clé ne manque dans aucune des 23 langues.
+4. **Cache-Buster Obligatoire** : Le `loadPath` i18next porte un paramètre `?v=YYYYMMDD-N` (`src/i18n.js`). **Toute modification du contenu d'un fichier de traduction impose de bump ce paramètre**, sinon le Service Worker et les caches HTTP servent indéfiniment les anciens textes (incident Guild Tool du 23/08/2026).
 
 ---
 
 ## 7. Design System "Asimov-Gold" & Accessibilité (WCAG 2.2 AA)
 
 ### Palette de Couleurs Sémantiques (`src/index.css`)
-- `--bg-void: #060709` : Fond cosmique profond
+- `--bg-void: #060710` : Fond cosmique profond
 - `--bg-surface: #0E1015` : Surface principale
 - `--bg-elevated: #151821` : Cartes et conteneurs surélevés
 - `--gold: #C9A84C` : Or impérial (accentuation principale)
@@ -216,7 +258,7 @@ FGF WIKI propose une expérience traduite dans 23 langues avec **100% de complé
 - `--text-dim: #5E5B50` : Texte tertiaire et métadonnées discrètes
 
 ### Normes d'Accessibilité
-- Toutes les modales comportent `role="dialog"`, `aria-modal="true"` et s'échappent via la touche `Escape`.
+- Toutes les modales comportent `role="dialog"`, `aria-modal="true"`, `aria-labelledby` et s'échappent via la touche `Escape`.
 - Les cartes interactives disposent de `role="button"`, `tabIndex={0}` et d'écouteurs clavier `Enter` / `Space`.
 - L'image hero principale au-dessus de la ligne de flottaison est configurée en `loading="eager"` et `fetchPriority="high"` pour optimiser le LCP.
 
@@ -225,26 +267,46 @@ FGF WIKI propose une expérience traduite dans 23 langues avec **100% de complé
 ## 8. SEO, GEO & Découvrabilité par les Agents IA
 
 1. **Métadonnées Dynamiques (`useSEO.js`)** : Titre canonique, description OpenGraph, image de partage (`og-image.png`) et balises Twitter Card générées par route et par langue.
-2. **Données Structurées JSON-LD** : Injection automatique des schémas `WebApplication`, `BreadcrumbList`, `Article` et `FAQPage`.
+2. **Données Structurées JSON-LD** : Graph multi-entités statique dans `index.html` (`WebSite`, `Organization`, `VideoGame`) + schémas dynamiques par page. ⚠️ Toute modification du bloc statique impose le recalcul du hash CSP (voir agents.md §13).
 3. **Crawlers IA & GEO (Generative Engine Optimization)** :
    - `public/robots.txt` autorise explicitement les robots d'indexation IA (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot`).
    - `public/llms.txt` et `public/llms-full.txt` fournissent un résumé synthétique et exhaustif pour l'ingestion par les modèles de langage.
-   - `public/sitemap.xml` indexe **1 173 URLs uniques**.
+   - `public/sitemap.xml` multilingue, régénéré automatiquement à chaque build (`scripts/generate-sitemap.js`).
 
 ---
 
-## 9. Pipeline de Build & Déploiement Edge
+## 9. Pipeline de Build, CI/CD & Déploiement Edge
 
 ```bash
-# 1. Validation de la qualité du code
-npm run lint
-
-# 2. Exécution de la suite de tests automatisés
-npm test
-
-# 3. Génération du sitemap et compilation optimisée
-npm run build
+# Triade de validation locale (obligatoire avant tout commit)
+npm run lint      # ESLint : 0 erreur, 0 warning
+npm test          # Vitest : 21 tests, 100% de succès
+npm run build     # Génération du sitemap + compilation Vite/Rolldown propre
 ```
 
-- **Déploiement Continu** : Tout push sur la branche `main` déclenche le déploiement immédiat sur Vercel Edge.
-- **Middleware Vercel (`middleware.js`)** : Intercepte les requêtes pour exclure les assets statiques et renvoyer un véritable code HTTP 404 sur les URLs inexistantes.
+- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → lint → test → build sur Node 20. Aucune fusion ne passe si l'une des trois étapes échoue (garantie zéro régression côté qualité).
+- **Déploiement Continu** : Tout push sur `main` déclenche le déploiement automatique sur Vercel Edge. Le middleware (`middleware.js`) intercepte les requêtes pour exclure les assets statiques et renvoyer un véritable code HTTP 404 sur les URLs inexistantes.
+- **Déploiement Firestore (manuel)** : Les modifications de `firestore.rules` et `firestore.indexes.json` ne sont **pas** déployées par Vercel :
+  ```bash
+  firebase deploy --only firestore:rules,firestore:indexes
+  ```
+- **Vérification post-déploiement** : Après chaque mise en production, confirmer que le nouveau bundle est servi (hash de chunk, cache-buster i18n) sur `fgfwiki.com`.
+
+---
+
+## 10. Caching, Service Worker & PWA
+
+### Stratégie Service Worker v3 (`public/sw.js`)
+Apprise de l'incident de cache du 23/08/2026, la stratégie est strictement séparée :
+- **Navigations** : network-first avec fallback sur le cache (page hors-ligne).
+- **`/assets/*`** : cache-first — ces fichiers sont hashés et immuables (`Cache-Control: immutable, 1 an` posé par `vercel.json`).
+- **Tout le reste (locales, manifests, txt…)** : **network-first systématique** avec fallback cache — le contenu mutable n'est jamais servi périmé en ligne.
+- Le nom de cache (`fgf-wiki-vN`) est bumpé à chaque changement de stratégie, purgeant les anciens caches à l'activation chez tous les visiteurs.
+
+### Headers de Cache (`vercel.json`)
+- `/assets/*` : `public, max-age=31536000, immutable`
+- `/sw.js` : `no-cache, no-store, must-revalidate` (détection immédiate des mises à jour du worker)
+- `/locales/*` : `no-cache` (revalidation systématique des traductions)
+
+### PWA
+`manifest.webmanifest` + icônes dédiées : le wiki est installable sur mobile et desktop avec expérience plein écran.
