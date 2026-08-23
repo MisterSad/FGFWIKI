@@ -952,14 +952,14 @@
     margin: 1rem 0 0;
 }
 
-/* ── 7. PRICING & TENANT REGISTRATION ── */
+/* ── 7. 100% FREE PLATFORM & VOLUNTARY COMMUNITY SUPPORT ── */
 .gt-free-month-card {
     background: var(--bg-surface);
     border: 1px solid rgba(201, 168, 76, 0.45);
     border-radius: 8px;
     padding: 1.8rem 2rem;
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     box-shadow: var(--imperial-shadow);
 }
 
@@ -994,181 +994,199 @@
     font-size: 0.95rem;
     max-width: 680px;
     margin: 0 auto;
+    line-height: 1.55;
 }
 
-.gt-plans {
+/* "Buy Me a Coffee" & Cost Transparency Card */
+.gt-coffee-card {
+    background: var(--bg-surface);
+    border: 1px solid rgba(201, 168, 76, 0.35);
+    border-radius: 8px;
+    padding: 2rem 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--imperial-shadow);
+    transition: border-color 0.2s ease;
+}
+
+.gt-coffee-card:hover {
+    border-color: rgba(201, 168, 76, 0.55);
+}
+
+.gt-coffee-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.gt-coffee-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.35);
+    color: var(--gold-bright);
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.75rem;
+}
+
+.gt-coffee-title {
+    font-family: var(--font-hero);
+    font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gold-bright);
+    margin: 0 0 0.5rem;
+}
+
+.gt-coffee-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.55;
+}
+
+.gt-coffee-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+@media (max-width: 720px) {
+    .gt-coffee-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gt-coffee-hl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.gt-coffee-hl-item strong {
+    display: block;
+    font-family: var(--font-hero);
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.gt-coffee-hl-item p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Cost Transparency Breakdown */
+.gt-costs-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.gt-costs-title {
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.gt-costs-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    margin-bottom: 2rem;
 }
 
-@media (max-width: 900px) {
-    .gt-plans {
+@media (max-width: 960px) {
+    .gt-costs-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 520px) {
-    .gt-plans {
+    .gt-costs-grid {
         grid-template-columns: 1fr;
     }
 }
 
-.gt-plan {
+.gt-cost-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1.5rem 1.25rem;
+    align-items: center;
+    text-align: center;
+    padding: 1rem 0.75rem;
     background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    gap: 0.6rem;
 }
 
-.gt-plan:hover {
-    border-color: rgba(201, 168, 76, 0.5);
-    box-shadow: var(--imperial-shadow);
-    transform: translateY(-2px);
-}
-
-.gt-plan.popular {
-    border-color: var(--gold);
-}
-
-.gt-plan-popular-tag {
-    position: absolute;
-    top: -10px;
-    right: 12px;
-    background: var(--gold);
-    color: #151004;
-    font-family: var(--font-label);
-    font-size: 0.62rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 0.2rem 0.55rem;
-    border-radius: 4px;
-}
-
-.gt-plan-name {
-    font-family: var(--font-label);
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-secondary);
-    font-weight: 700;
-}
-
-.gt-plan-price {
-    font-family: var(--font-hero);
-    font-weight: 800;
-    font-size: clamp(1.4rem, 2.8vw, 1.8rem);
-    color: var(--gold-bright);
-    line-height: 1;
-}
-
-.gt-plan-currency {
-    font-size: 0.6em;
-    font-weight: 600;
-    color: var(--text-secondary);
-    letter-spacing: 1px;
-}
-
-.gt-plan-check {
-    color: var(--accent-teal);
-    display: flex;
-}
-
-/* Included Features Checklist */
-.gt-included-box {
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.6rem 1.8rem;
-    margin-bottom: 1.5rem;
-}
-
-.gt-included-title {
-    font-family: var(--font-hero);
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--gold-bright);
-    margin: 0 0 1.1rem;
-}
-
-.gt-included-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.85rem 1.5rem;
-}
-
-@media (max-width: 720px) {
-    .gt-included-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.gt-included-item {
+.gt-cost-icon {
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-}
-
-.gt-icon-green {
-    color: #22c55e;
-    flex-shrink: 0;
-}
-
-.gt-icon-gold {
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--gt-gold-soft);
     color: var(--gold-bright);
     flex-shrink: 0;
 }
 
-.gt-icon-cyan {
-    color: var(--accent-teal);
-    flex-shrink: 0;
-}
-
-.gt-icon-purple {
-    color: #a855f7;
-    flex-shrink: 0;
-}
-
-.gt-icon-discord {
-    color: var(--gt-discord);
-    flex-shrink: 0;
-}
-
-.gt-pricing-note {
-    text-align: center;
-    padding: 1.2rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.gt-pricing-note p {
-    margin: 0 0 0.5rem;
-    color: var(--text-primary);
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.gt-payments {
-    color: var(--text-secondary);
-    font-family: var(--font-label);
-    font-size: 0.75rem;
-    letter-spacing: 1px;
+.gt-cost-name {
+    font-family: var(--font-hero);
+    font-size: 0.82rem;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem;
 }
 
-.gt-payments-label {
-    color: var(--gold);
+.gt-cost-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.gt-coffee-footer {
+    display: flex;
+    justify-content: center;
+}
+
+.gt-stripe-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 1.25rem;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    text-align: center;
 }
 
 .gt-tenant-card {

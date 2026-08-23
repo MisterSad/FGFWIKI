@@ -495,7 +495,7 @@ export default function useSEO() {
                     "@type": "Offer",
                     "price": "0",
                     "priceCurrency": "EUR",
-                    "description": "1st Month Free Trial"
+                    "description": "100% Free - Voluntary Donations Supported"
                 }
             });
             graphEntities.push({

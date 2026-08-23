@@ -48,7 +48,7 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
         const requiredKeys = Object.keys(enData.guild_tool || {});
 
         expect(langs.length).toBeGreaterThanOrEqual(23);
-        expect(requiredKeys.length).toBe(188);
+        expect(requiredKeys.length).toBe(192);
 
         langs.forEach(lang => {
             const file = path.join(localesDir, lang, 'translation.json');
@@ -57,7 +57,7 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
                 expect(data.guild_tool).toBeDefined();
                 const missing = requiredKeys.filter(k => !data.guild_tool[k]);
                 expect(missing).toEqual([]);
-                expect(Object.keys(data.guild_tool).length).toBe(188);
+                expect(Object.keys(data.guild_tool).length).toBe(192);
             }
         });
     });
