@@ -35,7 +35,7 @@ i18n
             caches: ['localStorage']
         },
         backend: {
-            loadPath: '/locales/{{lng}}/translation.json?v=20260824-1',
+            loadPath: '/locales/{{lng}}/translation.json?v=20260824-2',
         },
         interpolation: {
             escapeValue: false, // React already safes from xss

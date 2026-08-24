@@ -77,6 +77,39 @@ export default function Guides() {
                     {/* Guide Sections */}
                     {selectedTip.sections && selectedTip.sections.map((section, idx) => (
                         <div key={idx} style={{ marginBottom: '3rem' }}>
+                            {section.callout && (
+                                <div style={{
+                                    background: 'linear-gradient(135deg, rgba(76, 217, 192, 0.08) 0%, rgba(212, 175, 55, 0.08) 100%)',
+                                    border: '1px solid var(--accent-teal)',
+                                    borderLeft: '4px solid var(--accent-teal)',
+                                    borderRadius: '6px',
+                                    padding: '1.5rem 2rem',
+                                    marginBottom: '2rem',
+                                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
+                                }}>
+                                    {section.callout.title && (
+                                        <h3 style={{
+                                            margin: '0 0 0.75rem 0',
+                                            color: 'var(--accent-teal)',
+                                            fontFamily: 'var(--font-label)',
+                                            fontSize: '1.25rem',
+                                            letterSpacing: '1px',
+                                            textTransform: 'uppercase'
+                                        }}>
+                                            {t(section.callout.title)}
+                                        </h3>
+                                    )}
+                                    <p style={{
+                                        margin: 0,
+                                        color: 'var(--text-main)',
+                                        fontSize: '1.05rem',
+                                        lineHeight: '1.7'
+                                    }}>
+                                        {t(section.callout.text)}
+                                    </p>
+                                </div>
+                            )}
+
                             {section.header && (
                                 <h3 className="label-text" style={{
                                     color: 'var(--text-primary)',
@@ -578,6 +611,342 @@ export default function Guides() {
                                             ))}
                                         </tbody>
                                     </table>
+                                </div>
+                            )}
+
+                            {section.features && (
+                                <div style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                                    gap: '1.5rem',
+                                    marginTop: '1.5rem',
+                                    marginBottom: '2rem'
+                                }}>
+                                    {section.features.map((feat, fIdx) => (
+                                        <div key={fIdx} style={{
+                                            background: 'rgba(255, 255, 255, 0.02)',
+                                            border: '1px solid var(--border)',
+                                            borderRadius: '6px',
+                                            padding: '1.5rem',
+                                            borderLeft: '3px solid var(--gold)'
+                                        }}>
+                                            <h4 style={{
+                                                margin: '0 0 0.5rem 0',
+                                                color: 'var(--gold)',
+                                                fontFamily: 'var(--font-label)',
+                                                fontSize: '1.15rem',
+                                                letterSpacing: '0.5px'
+                                            }}>
+                                                {t(feat.title)}
+                                            </h4>
+                                            <p style={{
+                                                margin: 0,
+                                                color: 'var(--text-dim)',
+                                                fontSize: '0.95rem',
+                                                lineHeight: '1.6'
+                                            }}>
+                                                {t(feat.desc)}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {section.researchTrees && (
+                                <div style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                                    gap: '1.5rem',
+                                    marginTop: '2rem',
+                                    marginBottom: '2rem'
+                                }}>
+                                    {section.researchTrees.map((tree, tIdx) => {
+                                        const isTeal = tree.badgeColor === 'teal';
+                                        const accentColor = isTeal ? 'var(--accent-teal)' : '#c084fc';
+                                        return (
+                                            <div key={tIdx} style={{
+                                                background: 'rgba(255, 255, 255, 0.02)',
+                                                border: `1px solid ${isTeal ? 'rgba(76, 217, 192, 0.3)' : 'rgba(192, 132, 252, 0.3)'}`,
+                                                borderRadius: '8px',
+                                                padding: '1.8rem',
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                justifyContent: 'space-between',
+                                                boxShadow: '0 4px 20px rgba(0,0,0,0.2)'
+                                            }}>
+                                                <div>
+                                                    <div style={{ marginBottom: '0.75rem' }}>
+                                                        <span style={{
+                                                            background: isTeal ? 'rgba(76, 217, 192, 0.15)' : 'rgba(192, 132, 252, 0.15)',
+                                                            color: accentColor,
+                                                            border: `1px solid ${accentColor}`,
+                                                            padding: '4px 10px',
+                                                            borderRadius: '4px',
+                                                            fontSize: '0.8rem',
+                                                            fontFamily: 'var(--font-mono)',
+                                                            fontWeight: 'bold',
+                                                            textTransform: 'uppercase',
+                                                            letterSpacing: '1px'
+                                                        }}>
+                                                            {t(tree.badge)}
+                                                        </span>
+                                                    </div>
+                                                    <h4 style={{
+                                                        margin: '0.5rem 0',
+                                                        fontFamily: 'var(--font-label)',
+                                                        fontSize: '1.35rem',
+                                                        color: '#FFFFFF',
+                                                        letterSpacing: '0.5px'
+                                                    }}>
+                                                        {t(tree.title)}
+                                                    </h4>
+                                                    {tree.requirement && (
+                                                        <div style={{
+                                                            fontSize: '0.9rem',
+                                                            color: 'var(--gold)',
+                                                            fontStyle: 'italic',
+                                                            marginBottom: '1.2rem',
+                                                            lineHeight: '1.5',
+                                                            paddingBottom: '0.8rem',
+                                                            borderBottom: '1px solid var(--border)'
+                                                        }}>
+                                                            {t(tree.requirement)}
+                                                        </div>
+                                                    )}
+                                                    <ul style={{
+                                                        margin: 0,
+                                                        paddingLeft: '1.2rem',
+                                                        color: 'var(--text-dim)',
+                                                        fontSize: '0.95rem',
+                                                        lineHeight: '1.7',
+                                                        display: 'flex',
+                                                        flexDirection: 'column',
+                                                        gap: '0.5rem'
+                                                    }}>
+                                                        {tree.bullets.map((bulletKey, bIdx) => (
+                                                            <li key={bIdx}>
+                                                                <span style={{ color: 'var(--text-main)' }}>{t(bulletKey)}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+
+                            {section.facilities && (
+                                <div style={{ marginTop: '2rem', marginBottom: '2.5rem', overflowX: 'auto' }}>
+                                    <table style={{
+                                        width: '100%',
+                                        borderCollapse: 'collapse',
+                                        fontFamily: 'var(--font-mono)',
+                                        fontSize: '0.95rem',
+                                        background: 'rgba(255, 255, 255, 0.01)',
+                                        border: '1px solid var(--border)',
+                                        borderRadius: '6px'
+                                    }}>
+                                        <thead>
+                                            <tr style={{ background: 'var(--bg-void)', borderBottom: '1px solid var(--border)' }}>
+                                                <th style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: '25%' }}>{t('tips.fusion_seed_tbl_col1')}</th>
+                                                <th style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: '22%' }}>{t('tips.fusion_seed_tbl_col2')}</th>
+                                                <th style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: '53%' }}>{t('tips.fusion_seed_tbl_col3')}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {section.facilities.map((fac, fIdx) => {
+                                                const isProducer = fac.roleType === 'producer';
+                                                const isCore = fac.roleType === 'core';
+                                                const badgeBg = isProducer ? 'rgba(76, 217, 192, 0.15)' : isCore ? 'rgba(56, 189, 248, 0.15)' : 'rgba(245, 158, 11, 0.15)';
+                                                const badgeColor = isProducer ? 'var(--accent-teal)' : isCore ? '#38bdf8' : '#fbbf24';
+                                                const badgeBorder = isProducer ? 'var(--accent-teal)' : isCore ? '#38bdf8' : '#fbbf24';
+                                                return (
+                                                    <tr key={fIdx} style={{
+                                                        background: fIdx % 2 === 0 ? 'rgba(255, 255, 255, 0.02)' : 'transparent',
+                                                        borderBottom: '1px solid var(--border)'
+                                                    }}>
+                                                        <td style={{ padding: '16px', color: '#FFFFFF', fontWeight: 'bold', fontFamily: 'var(--font-label)', fontSize: '1.05rem' }}>
+                                                            {t(fac.name)}
+                                                        </td>
+                                                        <td style={{ padding: '16px' }}>
+                                                            <span style={{
+                                                                background: badgeBg,
+                                                                color: badgeColor,
+                                                                border: `1px solid ${badgeBorder}`,
+                                                                padding: '4px 8px',
+                                                                borderRadius: '3px',
+                                                                fontSize: '0.75rem',
+                                                                fontWeight: 'bold',
+                                                                textTransform: 'uppercase',
+                                                                letterSpacing: '0.5px',
+                                                                whiteSpace: 'nowrap'
+                                                            }}>
+                                                                {t(fac.role)}
+                                                            </span>
+                                                        </td>
+                                                        <td style={{ padding: '16px', color: 'var(--text-dim)', lineHeight: '1.6', fontSize: '0.95rem' }}>
+                                                            {t(fac.desc)}
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+
+                            {section.milestones && (
+                                <div style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                                    gap: '1.5rem',
+                                    marginTop: '2rem',
+                                    marginBottom: '2rem'
+                                }}>
+                                    {section.milestones.map((ms, mIdx) => {
+                                        const isGreen = ms.badgeColor === 'green';
+                                        const accentColor = isGreen ? '#4ade80' : '#c084fc';
+                                        return (
+                                            <div key={mIdx} style={{
+                                                background: 'rgba(255, 255, 255, 0.02)',
+                                                border: `1px solid ${isGreen ? 'rgba(74, 222, 128, 0.3)' : 'rgba(192, 132, 252, 0.3)'}`,
+                                                borderRadius: '8px',
+                                                padding: '1.8rem',
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                justifyContent: 'space-between',
+                                                boxShadow: '0 4px 20px rgba(0,0,0,0.2)'
+                                            }}>
+                                                <div>
+                                                    <div style={{ marginBottom: '0.75rem' }}>
+                                                        <span style={{
+                                                            background: isGreen ? 'rgba(74, 222, 128, 0.15)' : 'rgba(192, 132, 252, 0.15)',
+                                                            color: accentColor,
+                                                            border: `1px solid ${accentColor}`,
+                                                            padding: '4px 10px',
+                                                            borderRadius: '4px',
+                                                            fontSize: '0.8rem',
+                                                            fontFamily: 'var(--font-mono)',
+                                                            fontWeight: 'bold',
+                                                            textTransform: 'uppercase',
+                                                            letterSpacing: '1px'
+                                                        }}>
+                                                            {t(ms.badge)}
+                                                        </span>
+                                                    </div>
+                                                    <h4 style={{
+                                                        margin: '0.5rem 0',
+                                                        fontFamily: 'var(--font-label)',
+                                                        fontSize: '1.35rem',
+                                                        color: '#FFFFFF',
+                                                        letterSpacing: '0.5px'
+                                                    }}>
+                                                        {t(ms.title)}
+                                                    </h4>
+                                                    {ms.subtitle && (
+                                                        <p style={{
+                                                            fontSize: '0.95rem',
+                                                            color: 'var(--text-secondary)',
+                                                            marginBottom: '1.2rem',
+                                                            lineHeight: '1.5',
+                                                            paddingBottom: '0.8rem',
+                                                            borderBottom: '1px solid var(--border)'
+                                                        }}>
+                                                            {t(ms.subtitle)}
+                                                        </p>
+                                                    )}
+                                                    <ul style={{
+                                                        margin: 0,
+                                                        paddingLeft: '1.2rem',
+                                                        color: 'var(--text-dim)',
+                                                        fontSize: '0.95rem',
+                                                        lineHeight: '1.7',
+                                                        display: 'flex',
+                                                        flexDirection: 'column',
+                                                        gap: '0.5rem'
+                                                    }}>
+                                                        {ms.bullets.map((bulletKey, bIdx) => (
+                                                            <li key={bIdx}>
+                                                                <span style={{ color: 'var(--text-main)' }}>{t(bulletKey)}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+
+                            {section.workflow && (
+                                <div style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '1rem',
+                                    marginTop: '2rem',
+                                    marginBottom: '2rem'
+                                }}>
+                                    {section.workflow.map((stepItem, sIdx) => (
+                                        <div key={sIdx} style={{
+                                            display: 'flex',
+                                            alignItems: 'flex-start',
+                                            gap: '1.25rem',
+                                            background: 'rgba(255, 255, 255, 0.02)',
+                                            border: '1px solid var(--border)',
+                                            borderRadius: '6px',
+                                            padding: '1.25rem 1.5rem',
+                                            transition: 'all 0.3s ease'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            e.currentTarget.style.borderColor = 'var(--gold)';
+                                            e.currentTarget.style.background = 'rgba(212, 175, 55, 0.03)';
+                                            e.currentTarget.style.transform = 'translateX(4px)';
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.currentTarget.style.borderColor = 'var(--border)';
+                                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                                            e.currentTarget.style.transform = 'none';
+                                        }}
+                                        >
+                                            <div style={{
+                                                minWidth: '36px',
+                                                height: '36px',
+                                                borderRadius: '50%',
+                                                background: 'rgba(212, 175, 55, 0.15)',
+                                                border: '1px solid var(--gold)',
+                                                color: 'var(--gold)',
+                                                fontFamily: 'var(--font-mono)',
+                                                fontWeight: 'bold',
+                                                fontSize: '1.1rem',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                flexShrink: 0
+                                            }}>
+                                                {stepItem.step}
+                                            </div>
+                                            <div>
+                                                <h4 style={{
+                                                    margin: '0 0 0.35rem 0',
+                                                    color: 'var(--gold-bright)',
+                                                    fontFamily: 'var(--font-label)',
+                                                    fontSize: '1.15rem',
+                                                    letterSpacing: '0.5px'
+                                                }}>
+                                                    {t(stepItem.title)}
+                                                </h4>
+                                                <p style={{
+                                                    margin: 0,
+                                                    color: 'var(--text-dim)',
+                                                    fontSize: '0.95rem',
+                                                    lineHeight: '1.6'
+                                                }}>
+                                                    {t(stepItem.desc)}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
                             )}
 

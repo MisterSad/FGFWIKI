@@ -11,6 +11,135 @@ export const categories = [
 ];
 
 export const tips = [
+  // Progression & Economy
+  {
+    id: 'fusion-seed-guide',
+    category: 'economy',
+    title: 'tips.fusion_seed_guide_title',
+    content: 'tips.fusion_seed_guide_desc',
+    highlight: true,
+    hasDetails: true,
+    isNew: true,
+    publishDate: '2026-08-24T12:00:00Z',
+    sections: [
+      {
+        callout: {
+          title: 'tips.fusion_seed_overview_title',
+          text: 'tips.fusion_seed_overview_txt'
+        }
+      },
+      {
+        header: 'tips.fusion_seed_sec1_hdr',
+        text: 'tips.fusion_seed_sec1_txt',
+        image: '/images/fusion_seed.jpg',
+        imageMaxWidth: '650px',
+        features: [
+          { title: 'tips.fusion_seed_feat1_title', desc: 'tips.fusion_seed_feat1_desc' },
+          { title: 'tips.fusion_seed_feat2_title', desc: 'tips.fusion_seed_feat2_desc' }
+        ]
+      },
+      {
+        header: 'tips.fusion_seed_sec2_hdr',
+        text: 'tips.fusion_seed_sec2_txt',
+        researchTrees: [
+          {
+            badge: 'tips.fusion_seed_tree1_badge',
+            badgeColor: 'teal',
+            title: 'tips.fusion_seed_tree1_title',
+            requirement: 'tips.fusion_seed_tree1_req',
+            bullets: [
+              'tips.fusion_seed_tree1_b1',
+              'tips.fusion_seed_tree1_b2',
+              'tips.fusion_seed_tree1_b3',
+              'tips.fusion_seed_tree1_b4'
+            ]
+          },
+          {
+            badge: 'tips.fusion_seed_tree2_badge',
+            badgeColor: 'purple',
+            title: 'tips.fusion_seed_tree2_title',
+            requirement: 'tips.fusion_seed_tree2_req',
+            bullets: [
+              'tips.fusion_seed_tree2_b1',
+              'tips.fusion_seed_tree2_b2',
+              'tips.fusion_seed_tree2_b3'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.fusion_seed_sec3_hdr',
+        facilities: [
+          {
+            name: 'tips.fusion_seed_bldg1_name',
+            role: 'tips.fusion_seed_bldg1_role',
+            roleType: 'producer',
+            desc: 'tips.fusion_seed_bldg1_desc'
+          },
+          {
+            name: 'tips.fusion_seed_bldg2_name',
+            role: 'tips.fusion_seed_bldg2_role',
+            roleType: 'core',
+            desc: 'tips.fusion_seed_bldg2_desc'
+          },
+          {
+            name: 'tips.fusion_seed_bldg3_name',
+            role: 'tips.fusion_seed_bldg3_role',
+            roleType: 'fleet',
+            desc: 'tips.fusion_seed_bldg3_desc'
+          },
+          {
+            name: 'tips.fusion_seed_bldg4_name',
+            role: 'tips.fusion_seed_bldg4_role',
+            roleType: 'fleet',
+            desc: 'tips.fusion_seed_bldg4_desc'
+          },
+          {
+            name: 'tips.fusion_seed_bldg5_name',
+            role: 'tips.fusion_seed_bldg5_role',
+            roleType: 'fleet',
+            desc: 'tips.fusion_seed_bldg5_desc'
+          }
+        ]
+      },
+      {
+        header: 'tips.fusion_seed_sec4_hdr',
+        milestones: [
+          {
+            badge: 'tips.fusion_seed_cap1_badge',
+            badgeColor: 'green',
+            title: 'tips.fusion_seed_cap1_title',
+            subtitle: 'tips.fusion_seed_cap1_sub',
+            bullets: [
+              'tips.fusion_seed_cap1_b1',
+              'tips.fusion_seed_cap1_b2'
+            ]
+          },
+          {
+            badge: 'tips.fusion_seed_cap2_badge',
+            badgeColor: 'purple',
+            title: 'tips.fusion_seed_cap2_title',
+            subtitle: 'tips.fusion_seed_cap2_sub',
+            bullets: [
+              'tips.fusion_seed_cap2_b1',
+              'tips.fusion_seed_cap2_b2',
+              'tips.fusion_seed_cap2_b3'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.fusion_seed_sec5_hdr',
+        workflow: [
+          { step: 1, title: 'tips.fusion_seed_step1_title', desc: 'tips.fusion_seed_step1_desc' },
+          { step: 2, title: 'tips.fusion_seed_step2_title', desc: 'tips.fusion_seed_step2_desc' },
+          { step: 3, title: 'tips.fusion_seed_step3_title', desc: 'tips.fusion_seed_step3_desc' },
+          { step: 4, title: 'tips.fusion_seed_step4_title', desc: 'tips.fusion_seed_step4_desc' },
+          { step: 5, title: 'tips.fusion_seed_step5_title', desc: 'tips.fusion_seed_step5_desc' }
+        ]
+      }
+    ]
+  },
   // Combat
   {
     id: 'fleet-power', // New detailed guide
