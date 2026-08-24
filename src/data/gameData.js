@@ -11,6 +11,147 @@ export const categories = [
 ];
 
 export const tips = [
+  // Economy & Recycling Optimization Guide
+  {
+    id: 'economy-recycling-guide',
+    category: 'economy',
+    title: 'tips.recycling_guide_title',
+    content: 'tips.recycling_guide_desc',
+    highlight: true,
+    hasDetails: true,
+    isNew: true,
+    publishDate: '2026-08-24T14:40:00Z',
+    sections: [
+      {
+        callout: {
+          title: 'tips.recycling_briefing_title',
+          text: 'tips.recycling_briefing_txt'
+        }
+      },
+      {
+        header: 'tips.recycling_sec1_hdr',
+        text: 'tips.recycling_sec1_txt',
+        image: '/images/recycl_shop.png',
+        imageMaxWidth: '650px',
+        milestones: [
+          {
+            badge: 'tips.recycling_unlock_badge',
+            badgeColor: 'teal',
+            title: 'tips.recycling_unlock_title',
+            bullets: [
+              'tips.recycling_unlock_b1',
+              'tips.recycling_unlock_b2'
+            ]
+          },
+          {
+            badge: 'tips.recycling_currency_badge',
+            badgeColor: 'purple',
+            title: 'tips.recycling_currency_title',
+            bullets: [
+              'tips.recycling_currency_b1',
+              'tips.recycling_currency_b2'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.recycling_sec2_hdr',
+        facilityHeaders: [
+          'tips.recycling_conv_tbl_c1',
+          'tips.recycling_conv_tbl_c2',
+          'tips.recycling_conv_tbl_c3'
+        ],
+        facilities: [
+          {
+            name: 'tips.recycling_item1_name',
+            role: 'tips.recycling_item1_source',
+            roleType: 'core',
+            desc: 'tips.recycling_item1_desc'
+          },
+          {
+            name: 'tips.recycling_item2_name',
+            role: 'tips.recycling_item2_source',
+            roleType: 'producer',
+            desc: 'tips.recycling_item2_desc'
+          },
+          {
+            name: 'tips.recycling_item3_name',
+            role: 'tips.recycling_item3_source',
+            roleType: 'fleet',
+            desc: 'tips.recycling_item3_desc'
+          }
+        ]
+      },
+      {
+        header: 'tips.recycling_sec3_hdr',
+        text: 'tips.recycling_sec3_txt',
+        milestones: [
+          {
+            badge: 'tips.recycling_shop_rules_badge',
+            badgeColor: 'teal',
+            title: 'tips.recycling_shop_rules_title',
+            bullets: [
+              'tips.recycling_shop_rules_b1',
+              'tips.recycling_shop_rules_b2',
+              'tips.recycling_shop_rules_b3',
+              'tips.recycling_shop_rules_b4'
+            ]
+          },
+          {
+            badge: 'tips.recycling_app_currency_badge',
+            badgeColor: 'purple',
+            title: 'tips.recycling_app_currency_title',
+            bullets: [
+              'tips.recycling_app_currency_b1',
+              'tips.recycling_app_currency_b2',
+              'tips.recycling_app_currency_b3'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.recycling_sec4_hdr',
+        grid: {
+          headers: [
+            'tips.recycling_cosmetic_tbl_c1',
+            'tips.recycling_cosmetic_tbl_c2',
+            'tips.recycling_cosmetic_tbl_c3'
+          ],
+          rows: [
+            ['Flagship Skins', 'Opportunity Dawnbringer, Demerzel Chasing the Light', 'Custom visual models; high aesthetic value and status display.'],
+            ['Kill Effects', 'Emerald Tempest, Blossom Burst, Last-Minute Goal', 'Permanent account unlock; grants passive +2% INT to all fleets.'],
+            ['Avatar Frames', "Destiny's Promise, Warm Snowy Realm, Lucky Sprout", 'Permanent account unlock; select frames grant passive +1% Defense to all fleets.'],
+            ['Chat Bubbles & Name Tags', 'Snow Wish Whispers, Springtime Limited, Starlight Voyage', 'Permanent account styling in chat channels and player profiles.']
+          ]
+        }
+      },
+      {
+        header: 'tips.recycling_sec5_hdr',
+        workflow: [
+          {
+            step: 1,
+            title: 'tips.recycling_step1_title',
+            desc: 'tips.recycling_step1_desc'
+          },
+          {
+            step: 2,
+            title: 'tips.recycling_step2_title',
+            desc: 'tips.recycling_step2_desc'
+          },
+          {
+            step: 3,
+            title: 'tips.recycling_step3_title',
+            desc: 'tips.recycling_step3_desc'
+          },
+          {
+            step: 4,
+            title: 'tips.recycling_step4_title',
+            desc: 'tips.recycling_step4_desc'
+          }
+        ]
+      }
+    ]
+  },
   // Aromabloom Trade War Strategic Manual
   {
     id: 'aromabloom-trade-war',

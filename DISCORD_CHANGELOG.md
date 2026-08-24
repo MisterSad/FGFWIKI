@@ -1,39 +1,43 @@
-# 🛡️ NEW MASTER GUIDE: Aromabloom Trade War Strategy & SS Rating Guide! ⚔️
+# ♻️ NEW STRATEGIC MANUAL: Economy & Recycling Optimization Guide is Live! 💰
 
 Hey commanders! @everyone
 
-The **Aromabloom Trade War** is officially here! Defending your Commerce Guild Hub against relentless assault waves from the Ascendancy Court requires tight tactical coordination, proper target prioritization, and smart fleet management to secure the coveted **SS Rating**.
+Got excess Flagship blueprints, surplus Legendary Oath Crystals, or extra ship parts piling up in your storage? Don't let valuable assets collect dust!
 
-We just published a brand-new, comprehensive **Master Strategy Manual for the Aromabloom Trade War** on FGF WIKI packed with everything your guild needs to achieve a flawless defense!
+We just published a brand-new, comprehensive **Economy & Recycling Optimization Guide** on FGF WIKI to help you convert mid-to-late game surplus into premium tokens and permanent fleet stats!
 
 ---
 
-### 📘 WHAT'S INSIDE THE TACTICAL MANUAL
+### 📘 WHAT'S INSIDE THE RECYCLING MANUAL
 
-📋 **Unlock Requirements & Weekly Activation Workflow**
-> Full breakdown of eligibility criteria (20+ guild members, non-neutral planetary Commerce Guild Hub, peace state) and the weekly operational flow from Trader Commissions analysis to scheduled 30-minute combat defense.
+🔄 **Renewal Shop & Frontier Loopback Station**
+> Complete breakdown of eligibility requirements (server age 5+ weeks) and how to earn permanent, non-expiring **Loopback Tokens** from redundant inventory assets.
 
-🎯 **Enemy Intelligence & Target Prioritization Matrix**
-> Actionable threat rankings and counter-tactics:
-> - **Aromabloom Smugglers (Priority 1 - Critical)**: The primary kill target! Intercept and destroy them before they loot chests and reach jump points.
-> - **Aromabloom Raiders (Elite) (Priority 2 - High)**: Strip their massive damage reduction aura protecting active Smugglers with rapid high-burst fleets.
-> - **Pulse Disruptors (Priority 3 - Tactical)**: Dodge disabling bombardment zones and actively click to rescue incapacitated allies.
-> - **Standard Raiders (Priority 4 - Standard)**: Screen and clear swarms with AoE weapons while dedicated damage dealers hunt Smugglers.
+📦 **Conversion Matrix & Exchange Catalogue**
+> Exactly what can be converted:
+> - **Excess Flagship Blueprints** (from fully maxed flagships)
+> - **Legendary Oath Crystals** (champion recruitment surplus)
+> - **Flagship Components** (surplus progression parts)
+> Convert them into **Appearance Tokens** and exclusive combat cosmetics!
 
-🏆 **Chest Integrity Ratings & Settlement Rules**
-> Detailed performance tiers from **SS Rating (100%+ Integrity)** down to **C (0%)**, plus rules on single weekly claims, progress carryover into the next cycle, and automatic mail protection if leaving a guild.
+🎨 **Appearance Shop & Monthly Rotations**
+> Rules on monthly catalog refreshes on the 1st of every month, quota resets, and strategic hoarding tips for past event skins and frames.
 
-⚔️ **5-Step Optimal Guild Battle Protocol for SS Rating**
-> Ready-to-execute roadmap for guild leadership: pre-combat positioning, designated fast kinetic interceptors, rapid elite takedowns, active rescue protocols, and offline fleet shielding to bait raider aggro.
+⚡ **Cosmetic Categories & Passive Fleet Bonuses**
+> Discover why cosmetics matter: **Kill Effects** grant permanent **+2% INT** and select **Avatar Frames** grant permanent **+1% DEF** to ALL your fleets!
+
+📋 **4-Step Inventory Recycling Routine**
+> A clean, actionable monthly checklist: Asset audit ➔ Loopback Token conversion ➔ Monthly Appearance Token quota ➔ Stat-boosting cosmetics priority.
 
 ---
 
 ### 📖 READ THE FULL GUIDE ON FGF WIKI
 
-👉 **https://fgfwiki.com/en/guides/aromabloom-trade-war**
+👉 **https://fgfwiki.com/en/guides/economy-recycling-guide**
 *(Live and fully localized across all 23 supported languages!)*
 
-Protect your chests, coordinate your fleets, and let's get those SS ratings across all galaxies! 🌌✨
+Optimize your backpack, stack those passive combat stats, and command the stars with style! 🌌🚀
 — HawkTuah
+
 
 
