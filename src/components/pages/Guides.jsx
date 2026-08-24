@@ -795,18 +795,21 @@ export default function Guides() {
                                     }}>
                                         <thead>
                                             <tr style={{ background: 'var(--bg-void)', borderBottom: '1px solid var(--border)' }}>
-                                                <th style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: '25%' }}>{t('tips.fusion_seed_tbl_col1')}</th>
-                                                <th style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: '22%' }}>{t('tips.fusion_seed_tbl_col2')}</th>
-                                                <th style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: '53%' }}>{t('tips.fusion_seed_tbl_col3')}</th>
+                                                {(section.facilityHeaders || ['tips.fusion_seed_tbl_col1', 'tips.fusion_seed_tbl_col2', 'tips.fusion_seed_tbl_col3']).map((h, hIdx) => (
+                                                    <th key={hIdx} style={{ padding: '16px', textAlign: 'left', color: '#FFFFFF', width: hIdx === 0 ? '25%' : hIdx === 1 ? '22%' : '53%' }}>
+                                                        {t(h)}
+                                                    </th>
+                                                ))}
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {section.facilities.map((fac, fIdx) => {
+                                                const isCritical = fac.roleType === 'critical' || fac.roleType === 'red';
                                                 const isProducer = fac.roleType === 'producer';
                                                 const isCore = fac.roleType === 'core';
-                                                const badgeBg = isProducer ? 'rgba(76, 217, 192, 0.15)' : isCore ? 'rgba(56, 189, 248, 0.15)' : 'rgba(245, 158, 11, 0.15)';
-                                                const badgeColor = isProducer ? 'var(--accent-teal)' : isCore ? '#38bdf8' : '#fbbf24';
-                                                const badgeBorder = isProducer ? 'var(--accent-teal)' : isCore ? '#38bdf8' : '#fbbf24';
+                                                const badgeBg = isCritical ? 'rgba(239, 68, 68, 0.15)' : isProducer ? 'rgba(76, 217, 192, 0.15)' : isCore ? 'rgba(56, 189, 248, 0.15)' : 'rgba(245, 158, 11, 0.15)';
+                                                const badgeColor = isCritical ? '#ef4444' : isProducer ? 'var(--accent-teal)' : isCore ? '#38bdf8' : '#fbbf24';
+                                                const badgeBorder = isCritical ? '#ef4444' : isProducer ? 'var(--accent-teal)' : isCore ? '#38bdf8' : '#fbbf24';
                                                 return (
                                                     <tr key={fIdx} style={{
                                                         background: fIdx % 2 === 0 ? 'rgba(255, 255, 255, 0.02)' : 'transparent',

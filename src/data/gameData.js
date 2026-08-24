@@ -11,6 +11,147 @@ export const categories = [
 ];
 
 export const tips = [
+  // Aromabloom Trade War Strategic Manual
+  {
+    id: 'aromabloom-trade-war',
+    category: 'combat',
+    title: 'tips.aromabloom_title',
+    content: 'tips.aromabloom_desc',
+    highlight: true,
+    hasDetails: true,
+    isNew: true,
+    publishDate: '2026-08-24T14:30:00Z',
+    sections: [
+      {
+        callout: {
+          title: 'tips.aromabloom_briefing_title',
+          text: 'tips.aromabloom_briefing_txt'
+        }
+      },
+      {
+        header: 'tips.aromabloom_sec1_hdr',
+        image: '/images/aromabloom_tradewar.jpg',
+        imageMaxWidth: '650px',
+        milestones: [
+          {
+            badge: 'tips.aromabloom_req_badge',
+            badgeColor: 'teal',
+            title: 'tips.aromabloom_req_title',
+            bullets: [
+              'tips.aromabloom_req_b1',
+              'tips.aromabloom_req_b2',
+              'tips.aromabloom_req_b3'
+            ]
+          },
+          {
+            badge: 'tips.aromabloom_flow_badge',
+            badgeColor: 'purple',
+            title: 'tips.aromabloom_flow_title',
+            bullets: [
+              'tips.aromabloom_flow_b1',
+              'tips.aromabloom_flow_b2',
+              'tips.aromabloom_flow_b3'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.aromabloom_sec2_hdr',
+        text: 'tips.aromabloom_sec2_txt',
+        facilityHeaders: [
+          'tips.aromabloom_tbl_enemy_col1',
+          'tips.aromabloom_tbl_enemy_col2',
+          'tips.aromabloom_tbl_enemy_col3'
+        ],
+        facilities: [
+          {
+            name: 'tips.aromabloom_enemy1_name',
+            role: 'tips.aromabloom_enemy1_role',
+            roleType: 'critical',
+            desc: 'tips.aromabloom_enemy1_desc'
+          },
+          {
+            name: 'tips.aromabloom_enemy2_name',
+            role: 'tips.aromabloom_enemy2_role',
+            roleType: 'core',
+            desc: 'tips.aromabloom_enemy2_desc'
+          },
+          {
+            name: 'tips.aromabloom_enemy3_name',
+            role: 'tips.aromabloom_enemy3_role',
+            roleType: 'fleet',
+            desc: 'tips.aromabloom_enemy3_desc'
+          },
+          {
+            name: 'tips.aromabloom_enemy4_name',
+            role: 'tips.aromabloom_enemy4_role',
+            roleType: 'producer',
+            desc: 'tips.aromabloom_enemy4_desc'
+          }
+        ]
+      },
+      {
+        header: 'tips.aromabloom_sec3_hdr',
+        text: 'tips.aromabloom_sec3_txt',
+        grid: {
+          headers: [
+            'tips.aromabloom_tbl_c1',
+            'tips.aromabloom_tbl_c2',
+            'tips.aromabloom_tbl_c3'
+          ],
+          rows: [
+            ['SS Rating', '100% or higher', 'Flawless Defense'],
+            ['S Rating', '80% – 99%', 'Mastery'],
+            ['A Rating', '50% – 79%', 'Solid Completion'],
+            ['B Rating', '1% – 49%', 'Partial Loss'],
+            ['C Rating', '0% Integrity', 'Failed Defense']
+          ]
+        },
+        milestones: [
+          {
+            badge: 'tips.aromabloom_settle_badge',
+            badgeColor: 'purple',
+            title: 'tips.aromabloom_settle_title',
+            bullets: [
+              'tips.aromabloom_settle_b1',
+              'tips.aromabloom_settle_b2',
+              'tips.aromabloom_settle_b3'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.aromabloom_sec4_hdr',
+        workflow: [
+          {
+            step: 1,
+            title: 'tips.aromabloom_step1_title',
+            desc: 'tips.aromabloom_step1_desc'
+          },
+          {
+            step: 2,
+            title: 'tips.aromabloom_step2_title',
+            desc: 'tips.aromabloom_step2_desc'
+          },
+          {
+            step: 3,
+            title: 'tips.aromabloom_step3_title',
+            desc: 'tips.aromabloom_step3_desc'
+          },
+          {
+            step: 4,
+            title: 'tips.aromabloom_step4_title',
+            desc: 'tips.aromabloom_step4_desc'
+          },
+          {
+            step: 5,
+            title: 'tips.aromabloom_step5_title',
+            desc: 'tips.aromabloom_step5_desc'
+          }
+        ]
+      }
+    ]
+  },
   // Season 2 & Strategic Exploration
   {
     id: 'season2-siwenna-guide',
