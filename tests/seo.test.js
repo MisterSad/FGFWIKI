@@ -252,6 +252,14 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
             // Check that specific guides have directory index.html
             expect(fs.existsSync(path.join(distDir, 'en', 'guides', 'fusion-seed-guide', 'index.html'))).toBe(true);
             expect(fs.existsSync(path.join(distDir, 'en', 'guides', 'fleet-power', 'index.html'))).toBe(true);
+
+            // Check that root-level clean files exist for non-prefixed URLs
+            expect(fs.existsSync(path.join(distDir, 'guides.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'guides', 'index.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'champions.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'champions', 'index.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'guides', 'fusion-seed-guide.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'guides', 'fusion-seed-guide', 'index.html'))).toBe(true);
         }
     });
 });

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getSeoRoutes, LANGUAGES } from './lib/seoRoutes.js';
+import { getSeoRoutes, LANGUAGES, DEFAULT_LANG } from './lib/seoRoutes.js';
 import { loadLocale, makeT } from './lib/translations.js';
 import {
     computePageMeta,
@@ -193,10 +193,22 @@ if (isMain) {
                 fs.writeFileSync(rootLangIndexPath, html, 'utf8');
             }
 
+            // 4. For default language ('en'), also write root clean files in dist/ (e.g. dist/guides.html & dist/guides/index.html)
+            // so non-language-prefixed URLs like fgfwiki.com/guides never 404 on refresh
+            if (lang === DEFAULT_LANG) {
+                const rootCleanHtmlPath = path.join(DIST_DIR, `${cleanPath}.html`);
+                fs.mkdirSync(path.dirname(rootCleanHtmlPath), { recursive: true });
+                fs.writeFileSync(rootCleanHtmlPath, html, 'utf8');
+
+                const rootCleanDirPath = path.join(DIST_DIR, cleanPath, 'index.html');
+                fs.mkdirSync(path.dirname(rootCleanDirPath), { recursive: true });
+                fs.writeFileSync(rootCleanDirPath, html, 'utf8');
+            }
+
             count += 1;
         }
     }
 
-    console.log(`Successfully generated ${count} pre-rendered SEO pages (${routes.length} routes x ${LANGUAGES.length} languages) with directory index fallbacks in dist/.`);
+    console.log(`Successfully generated ${count} pre-rendered SEO pages (${routes.length} routes x ${LANGUAGES.length} languages + root aliases) with directory index fallbacks in dist/.`);
 }
 
