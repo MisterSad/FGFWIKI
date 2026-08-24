@@ -11,6 +11,166 @@ export const categories = [
 ];
 
 export const tips = [
+  // Season 2 & Strategic Exploration
+  {
+    id: 'season2-siwenna-guide',
+    category: 'gameplay',
+    title: 'tips.season2_siwenna_guide_title',
+    content: 'tips.season2_siwenna_guide_desc',
+    highlight: true,
+    hasDetails: true,
+    isNew: true,
+    publishDate: '2026-08-24T14:00:00Z',
+    sections: [
+      {
+        callout: {
+          title: 'tips.season2_briefing_title',
+          text: 'tips.season2_briefing_txt'
+        }
+      },
+      {
+        header: 'tips.season2_sec1_hdr',
+        text: 'tips.season2_sec1_txt',
+        image: '/images/S2_complete_map.webp',
+        imageMaxWidth: '800px',
+        milestones: [
+          {
+            badge: 'tips.season2_border_badge',
+            badgeColor: 'teal',
+            title: 'tips.season2_border_title',
+            subtitle: 'tips.season2_border_desc',
+            bullets: [
+              'tips.season2_border_b1',
+              'tips.season2_border_b2'
+            ]
+          },
+          {
+            badge: 'tips.season2_core_badge',
+            badgeColor: 'purple',
+            title: 'tips.season2_core_title',
+            subtitle: 'tips.season2_core_desc',
+            bullets: [
+              'tips.season2_core_b1',
+              'tips.season2_core_b2'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.season2_sec2_hdr',
+        text: 'tips.season2_sec2_txt',
+        image: '/images/Siwenna_MapSeason2.webp',
+        imageMaxWidth: '600px',
+        milestones: [
+          {
+            badge: 'tips.season2_combat_penalties_badge',
+            badgeColor: 'purple',
+            title: 'tips.season2_combat_penalties_title',
+            subtitle: 'tips.season2_combat_penalties_desc',
+            bullets: [
+              'tips.season2_combat_penalties_b1',
+              'tips.season2_combat_penalties_b2'
+            ]
+          },
+          {
+            badge: 'tips.season2_calc_rules_badge',
+            badgeColor: 'teal',
+            title: 'tips.season2_calc_rules_title',
+            subtitle: 'tips.season2_calc_rules_desc',
+            bullets: [
+              'tips.season2_calc_rules_b1',
+              'tips.season2_calc_rules_b2'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.season2_sec3_hdr',
+        facilities: [
+          {
+            name: 'tips.season2_res1_name',
+            role: 'tips.season2_res1_role',
+            roleType: 'producer',
+            desc: 'tips.season2_res1_desc'
+          },
+          {
+            name: 'tips.season2_res2_name',
+            role: 'tips.season2_res2_role',
+            roleType: 'producer',
+            desc: 'tips.season2_res2_desc'
+          },
+          {
+            name: 'tips.season2_res3_name',
+            role: 'tips.season2_res3_role',
+            roleType: 'core',
+            desc: 'tips.season2_res3_desc'
+          },
+          {
+            name: 'tips.season2_res4_name',
+            role: 'tips.season2_res4_role',
+            roleType: 'fleet',
+            desc: 'tips.season2_res4_desc'
+          },
+          {
+            name: 'tips.season2_res5_name',
+            role: 'tips.season2_res5_role',
+            roleType: 'fleet',
+            desc: 'tips.season2_res5_desc'
+          }
+        ],
+        methods: [
+          {
+            title: 'tips.season2_res1_name',
+            desc: 'tips.season2_res1_desc',
+            image: '/images/S2_electromagnectic_shield_tower.webp',
+            imageMaxWidth: '600px'
+          },
+          {
+            title: 'tips.season2_res2_name',
+            desc: 'tips.season2_res2_desc',
+            image: '/images/S2_ore_refinery.webp',
+            imageMaxWidth: '600px'
+          }
+        ]
+      },
+      {
+        header: 'tips.season2_sec4_hdr',
+        milestones: [
+          {
+            badge: 'tips.season2_trans_badge',
+            badgeColor: 'teal',
+            title: 'tips.season2_trans_title',
+            bullets: [
+              'tips.season2_trans_b1',
+              'tips.season2_trans_b2',
+              'tips.season2_trans_b3',
+              'tips.season2_trans_b4'
+            ]
+          },
+          {
+            badge: 'tips.season2_settle_badge',
+            badgeColor: 'purple',
+            title: 'tips.season2_settle_title',
+            bullets: [
+              'tips.season2_settle_b1',
+              'tips.season2_settle_b2',
+              'tips.season2_settle_b3'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.season2_sec5_hdr',
+        workflow: [
+          { step: 1, title: 'tips.season2_step1_title', desc: 'tips.season2_step1_desc' },
+          { step: 2, title: 'tips.season2_step2_title', desc: 'tips.season2_step2_desc' },
+          { step: 3, title: 'tips.season2_step3_title', desc: 'tips.season2_step3_desc' },
+          { step: 4, title: 'tips.season2_step4_title', desc: 'tips.season2_step4_desc' },
+          { step: 5, title: 'tips.season2_step5_title', desc: 'tips.season2_step5_desc' }
+        ]
+      }
+    ]
+  },
   // Progression & Economy
   {
     id: 'fusion-seed-guide',

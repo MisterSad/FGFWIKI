@@ -7,7 +7,7 @@ import { Newspaper, Lightbulb, ArrowLeft, Shield, Home, Crown, Users, Swords, Ca
 import { useTranslation } from 'react-i18next';
 
 export default function News() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { newsId } = useParams();
     const navigate = useNavigate();
 
@@ -71,6 +71,23 @@ export default function News() {
                             }}>
                                 {t(`categories.${selectedTip.category}`)}
                             </span>
+                            {selectedTip.publishDate && (
+                                <span style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.5rem',
+                                    color: 'var(--text-dim)',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '0.95rem'
+                                }}>
+                                    <Calendar size={16} style={{ color: 'var(--gold)' }} />
+                                    {new Date(selectedTip.publishDate).toLocaleDateString(i18n.language || 'en', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric'
+                                    })}
+                                </span>
+                            )}
                             {selectedTip.id === 'dev-roadmap-mid-2026' && (
                                 <span className="label-text" style={{
                                     background: 'rgba(212, 175, 55, 0.1)',

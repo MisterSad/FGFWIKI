@@ -19,7 +19,7 @@ const CATEGORY_ICONS = {
 import { useTranslation } from 'react-i18next';
 
 export default function TipCard({ tip }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const IconComponent = CATEGORY_ICONS[tip.category] || Lightbulb;
 
     return (
@@ -110,25 +110,51 @@ export default function TipCard({ tip }) {
                 </p>
             </div>
 
+            <div style={{
+                marginTop: 'auto',
+                paddingTop: '1.5rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+                position: 'relative',
+                zIndex: 2
+            }}>
+                {tip.publishDate ? (
+                    <span style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        color: 'var(--text-dim)',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.8rem'
+                    }}>
+                        <Calendar size={13} style={{ color: 'var(--gold)' }} />
+                        {new Date(tip.publishDate).toLocaleDateString(i18n.language || 'en', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        })}
+                    </span>
+                ) : <span />}
 
-            {tip.hasDetails && (
-                <div style={{
-                    marginTop: 'auto',
-                    paddingTop: '2rem',
-                    color: "#FFFFFF",
-                    fontFamily: 'var(--font-label)',
-                    fontSize: '0.85rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '3px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.8rem',
-                    opacity: 0.8
-                }}>
-                    {t(tip.category === 'news' ? 'common.read_news' : 'hero.cta', 'DETAILS')}
-                    <span style={{ fontSize: '1.2em' }}>→</span>
-                </div>
-            )}
+                {tip.hasDetails && (
+                    <div style={{
+                        color: "#FFFFFF",
+                        fontFamily: 'var(--font-label)',
+                        fontSize: '0.85rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '2px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.6rem',
+                        opacity: 0.85
+                    }}>
+                        {t(tip.category === 'news' ? 'common.read_news' : 'hero.cta', 'DETAILS')}
+                        <span style={{ fontSize: '1.1em', color: 'var(--gold)' }}>→</span>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

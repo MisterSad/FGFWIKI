@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import CommentSection from '../common/CommentSection';
 
 export default function EventGuide() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { eventId } = useParams();
     const navigate = useNavigate();
 
@@ -99,43 +99,34 @@ export default function EventGuide() {
                                         position: 'absolute',
                                         top: 0,
                                         left: 0,
-                                        right: 0,
-                                        background: 'linear-gradient(90deg, var(--accent-red-soft), var(--accent-red))',
-                                        color: '#FFFFFF',
-                                        padding: '0.5rem 1rem',
+                                        background: 'linear-gradient(135deg, var(--gold) 0%, #b8860b 100%)',
+                                        color: 'var(--bg-void)',
                                         fontSize: '0.75rem',
+                                        padding: '0.3rem 0.8rem',
                                         fontWeight: 'bold',
-                                        textTransform: 'uppercase',
-                                        letterSpacing: '2px',
-                                        zIndex: 5,
-                                        textAlign: 'center',
+                                        letterSpacing: '1px',
                                         display: 'flex',
                                         alignItems: 'center',
-                                        justifyContent: 'center',
-                                        gap: '0.5rem',
-                                        boxShadow: '0 2px 8px rgba(0,0,0,0.4)'
+                                        gap: '0.3rem',
+                                        borderRadius: '0 0 6px 0',
+                                        boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                                        zIndex: 5
                                     }}>
-                                        <Clock size={14} />
-                                        {t(event.limitedLabel || 'events_ui.limited_event', 'Limited Time')}
+                                        <Star size={12} fill="currentColor" />
+                                        {t('events.limited_event', 'Limited Event')}
                                     </div>
                                 )}
 
                                 {event.status === 'suspended' && (
-                                    <div className="label-text" style={{
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
-                                        right: 0,
-                                        background: 'linear-gradient(90deg, #ef4444, #b91c1c)',
-                                        color: '#FFFFFF',
-                                        padding: '0.5rem 1rem',
-                                        fontSize: '0.75rem',
+                                    <div style={{
+                                        background: 'var(--accent-red)',
+                                        color: '#fff',
+                                        fontSize: '0.8rem',
                                         fontWeight: 'bold',
-                                        textTransform: 'uppercase',
-                                        letterSpacing: '2px',
-                                        zIndex: 5,
-                                        textAlign: 'center',
-                                        display: 'flex',
+                                        padding: '0.4rem 0.8rem',
+                                        borderRadius: '4px',
+                                        marginBottom: '1rem',
+                                        display: 'inline-flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         gap: '0.5rem',
@@ -193,19 +184,46 @@ export default function EventGuide() {
 
                                 <div style={{
                                     marginTop: 'auto',
-                                    paddingTop: '2rem',
-                                    color: "#FFFFFF",
-                                    fontFamily: 'var(--font-label)',
-                                    fontSize: '0.85rem',
-                                    textTransform: 'uppercase',
-                                    letterSpacing: '3px',
+                                    paddingTop: '1.5rem',
                                     display: 'flex',
                                     alignItems: 'center',
-                                    gap: '0.8rem',
-                                    opacity: 0.8
+                                    justifyContent: 'space-between',
+                                    borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+                                    position: 'relative',
+                                    zIndex: 2
                                 }}>
-                                    {t('hero.cta', 'DETAILS')}
-                                    <span style={{ fontSize: '1.2em' }}>→</span>
+                                    {event.publishDate ? (
+                                        <span style={{
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '0.4rem',
+                                            color: 'var(--text-dim)',
+                                            fontFamily: 'var(--font-mono)',
+                                            fontSize: '0.8rem'
+                                        }}>
+                                            <Calendar size={13} style={{ color: 'var(--gold)' }} />
+                                            {new Date(event.publishDate).toLocaleDateString(i18n.language || 'en', {
+                                                year: 'numeric',
+                                                month: 'short',
+                                                day: 'numeric'
+                                            })}
+                                        </span>
+                                    ) : <span />}
+
+                                    <div style={{
+                                        color: "#FFFFFF",
+                                        fontFamily: 'var(--font-label)',
+                                        fontSize: '0.85rem',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '2px',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '0.6rem',
+                                        opacity: 0.85
+                                    }}>
+                                        {t('hero.cta', 'DETAILS')}
+                                        <span style={{ fontSize: '1.1em', color: 'var(--gold)' }}>→</span>
+                                    </div>
                                 </div>
                             </div>
                         ))}
@@ -226,7 +244,7 @@ export default function EventGuide() {
                             gap: '0.8rem',
                             background: 'transparent',
                             border: '1px solid var(--gold)',
-                            color: 'var(--text-primary)',
+                            color: "#FFFFFF",
                             padding: '0.8rem 1.5rem',
                             cursor: 'pointer',
                             fontSize: '1rem',
@@ -258,7 +276,7 @@ export default function EventGuide() {
                         {/* Modal Header */}
                         <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1.5rem', marginBottom: '2rem' }}>
                             <h1 style={{ fontFamily: 'var(--font-hero)', textTransform: 'uppercase', margin: '0 0 0.5rem', fontSize: 'clamp(1.4rem, 5vw, 2.5rem)', color: 'var(--gold-bright)' }}>{t(selectedEvent.title)}</h1>
-                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
                                 <span className="label-text" style={{
                                     background: 'var(--bg-void)',
                                     color: 'var(--accent-teal)',
@@ -270,6 +288,23 @@ export default function EventGuide() {
                                 <span className="label-text" style={{ color: 'var(--text-dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                     <Clock size={16} /> {t(selectedEvent.cycle)}
                                 </span>
+                                {selectedEvent.publishDate && (
+                                    <span style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '0.5rem',
+                                        color: 'var(--text-dim)',
+                                        fontFamily: 'var(--font-mono)',
+                                        fontSize: '0.95rem'
+                                    }}>
+                                        <Calendar size={16} style={{ color: 'var(--gold)' }} />
+                                        {new Date(selectedEvent.publishDate).toLocaleDateString(i18n.language || 'en', {
+                                            year: 'numeric',
+                                            month: 'short',
+                                            day: 'numeric'
+                                        })}
+                                    </span>
+                                )}
                             </div>
                         </div>
 

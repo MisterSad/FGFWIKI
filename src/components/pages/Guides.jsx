@@ -7,7 +7,7 @@ import { BookOpen, Swords, Coins, Lightbulb, ArrowLeft, Shield, Home, Crown, Use
 import { useTranslation } from 'react-i18next';
 
 export default function Guides() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { guideId } = useParams();
     const navigate = useNavigate();
 
@@ -60,7 +60,7 @@ export default function Guides() {
                     {/* Header */}
                     <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1.5rem', marginBottom: '2rem' }}>
                         <h1 style={{ fontFamily: 'var(--font-hero)', textTransform: 'uppercase', margin: '0 0 0.5rem', fontSize: 'clamp(1.4rem, 5vw, 2.5rem)', color: 'var(--gold-bright)' }}>{t(selectedTip.title)}</h1>
-                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
                             <span className="label-text" style={{
                                 background: 'var(--bg-void)',
                                 color: 'var(--accent-teal)',
@@ -71,6 +71,23 @@ export default function Guides() {
                             }}>
                                 {t(`categories.${selectedTip.category}`)}
                             </span>
+                            {selectedTip.publishDate && (
+                                <span style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.5rem',
+                                    color: 'var(--text-dim)',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '0.95rem'
+                                }}>
+                                    <Calendar size={16} style={{ color: 'var(--gold)' }} />
+                                    {new Date(selectedTip.publishDate).toLocaleDateString(i18n.language || 'en', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric'
+                                    })}
+                                </span>
+                            )}
                         </div>
                     </div>
 
@@ -1107,13 +1124,7 @@ export default function Guides() {
             }}>
                 {[...tips]
                     .filter(tip => tip.hasDetails && tip.category !== 'news')
-                    .sort((a, b) => {
-                        if (a.id === 'vip-program') return -1;
-                        if (b.id === 'vip-program') return 1;
-                        if (a.id === 'migration') return -1;
-                        if (b.id === 'migration') return 1;
-                        return new Date(b.publishDate || 0) - new Date(a.publishDate || 0);
-                    })
+                    .sort((a, b) => new Date(b.publishDate || 0) - new Date(a.publishDate || 0))
                     .map(tip => (
                         <TipCard
                             key={tip.id}
