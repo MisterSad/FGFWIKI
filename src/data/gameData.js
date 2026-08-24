@@ -59,8 +59,6 @@ export const tips = [
       {
         header: 'tips.season2_sec2_hdr',
         text: 'tips.season2_sec2_txt',
-        image: '/images/Siwenna_MapSeason2.webp',
-        imageMaxWidth: '600px',
         milestones: [
           {
             badge: 'tips.season2_combat_penalties_badge',
@@ -118,19 +116,9 @@ export const tips = [
             desc: 'tips.season2_res5_desc'
           }
         ],
-        methods: [
-          {
-            title: 'tips.season2_res1_name',
-            desc: 'tips.season2_res1_desc',
-            image: '/images/S2_electromagnectic_shield_tower.webp',
-            imageMaxWidth: '600px'
-          },
-          {
-            title: 'tips.season2_res2_name',
-            desc: 'tips.season2_res2_desc',
-            image: '/images/S2_ore_refinery.webp',
-            imageMaxWidth: '600px'
-          }
+        images: [
+          '/images/S2_electromagnectic_shield_tower.webp',
+          '/images/S2_ore_refinery.webp'
         ]
       },
       {

@@ -604,6 +604,35 @@ export default function Guides() {
                                 </div>
                             )}
 
+                            {section.images && (
+                                <div style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                                    gap: '1.5rem',
+                                    margin: '2.5rem 0',
+                                    alignItems: 'center'
+                                }}>
+                                    {section.images.map((imgSrc, imgIdx) => (
+                                        <div key={imgIdx} style={{ textAlign: 'center' }}>
+                                            <img
+                                                src={imgSrc}
+                                                loading="lazy"
+                                                decoding="async"
+                                                alt={section.header ? t(section.header) : "Guide Illustration"}
+                                                style={{
+                                                    maxWidth: '100%',
+                                                    width: '100%',
+                                                    height: 'auto',
+                                                    borderRadius: '8px',
+                                                    border: '1px solid rgba(255,255,255,0.1)',
+                                                    boxShadow: '0 4px 15px rgba(0,0,0,0.3)'
+                                                }}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
                             {section.grid && (
                                 <div style={{ marginBottom: '2.5rem', overflowX: 'auto' }}>
                                     <table style={{ fontFamily: 'var(--font-mono)', width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
