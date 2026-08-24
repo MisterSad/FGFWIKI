@@ -159,7 +159,7 @@ export function renderSeoPage({ template, lang, route, t }) {
     return html;
 }
 
-// Direct execution: generate one SEO-complete HTML file per route per language
+// Direct execution: generate SEO-complete HTML files (cleanUrl + directory index) per route per language
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
     const templatePath = path.join(DIST_DIR, 'index.html');
@@ -175,12 +175,28 @@ if (isMain) {
         const t = makeT(loadLocale(lang));
         for (const route of routes) {
             const html = renderSeoPage({ template, lang, route, t });
-            const outPath = path.join(DIST_DIR, lang, `${route.path.replace(/^\//, '')}.html`);
-            fs.mkdirSync(path.dirname(outPath), { recursive: true });
-            fs.writeFileSync(outPath, html, 'utf8');
+            const cleanPath = route.path.replace(/^\//, '');
+
+            // 1. Write dist/{lang}/{cleanPath}.html (e.g. dist/en/guides.html)
+            const htmlPath = path.join(DIST_DIR, lang, `${cleanPath}.html`);
+            fs.mkdirSync(path.dirname(htmlPath), { recursive: true });
+            fs.writeFileSync(htmlPath, html, 'utf8');
+
+            // 2. Write dist/{lang}/{cleanPath}/index.html (e.g. dist/en/guides/index.html)
+            const dirIndexPath = path.join(DIST_DIR, lang, cleanPath, 'index.html');
+            fs.mkdirSync(path.dirname(dirIndexPath), { recursive: true });
+            fs.writeFileSync(dirIndexPath, html, 'utf8');
+
+            // 3. For the homepage (/home), also write dist/{lang}/index.html to serve /en or /fr directly
+            if (route.path === '/home') {
+                const rootLangIndexPath = path.join(DIST_DIR, lang, 'index.html');
+                fs.writeFileSync(rootLangIndexPath, html, 'utf8');
+            }
+
             count += 1;
         }
     }
 
-    console.log(`Successfully generated ${count} pre-rendered SEO pages (${routes.length} routes x ${LANGUAGES.length} languages) in dist/.`);
+    console.log(`Successfully generated ${count} pre-rendered SEO pages (${routes.length} routes x ${LANGUAGES.length} languages) with directory index fallbacks in dist/.`);
 }
+

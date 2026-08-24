@@ -236,4 +236,22 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
             expect(guideHtml).toContain(`<link rel="canonical" href="https://fgfwiki.com/en${guideRoute.path}" />`);
         }
     });
+
+    it('should generate directory index.html and .html for every route to prevent Vercel 404s on refresh', () => {
+        const distDir = path.join(ROOT, 'dist');
+        if (fs.existsSync(distDir)) {
+            // Check that root language index.html exists
+            expect(fs.existsSync(path.join(distDir, 'en', 'index.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'fr', 'index.html'))).toBe(true);
+
+            // Check that parent section directory index.html exists
+            expect(fs.existsSync(path.join(distDir, 'en', 'guides', 'index.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'en', 'events', 'index.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'en', 'news', 'index.html'))).toBe(true);
+
+            // Check that specific guides have directory index.html
+            expect(fs.existsSync(path.join(distDir, 'en', 'guides', 'fusion-seed-guide', 'index.html'))).toBe(true);
+            expect(fs.existsSync(path.join(distDir, 'en', 'guides', 'fleet-power', 'index.html'))).toBe(true);
+        }
+    });
 });
