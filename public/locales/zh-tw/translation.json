@@ -267,14 +267,14 @@
         "combat_math_stats_txt": "ATK 衡量基本攻擊、反擊以及標示 ATK 的技能。 INT 決定了英雄和戰艦的能力輸出。 DEF 減少傳入傷害，但對傳出傷害沒有影響。請注意，測試顯示 Cocoon 在戰鬥中的實際屏蔽平均為 DEF 的 110-150%，這與遊戲中的工具提示相矛盾。",
         "combat_math_cp_dr_hdr": "3. 傷害減免和指揮點",
         "combat_math_cp_dr_txt": "傷害減少 (DR) 代表最有效的防禦屬性，因為它可以減輕所有傳入的傷害源。命令點 (CP) 引入了主要的力量波動：相對於對手而言，擁有優越的 CP 會增加你的傷害並獲得額外的 DR，使 CP 升級成為高優先級（20 CP 領先提供約 15% 的波動）。",
-        "gungir_guide_title": "Gunger 旗艦指南",
-        "gungir_guide_desc": "掌握 Gungir，能量控制、節奏幹擾和抑制的終極旗艦。",
-        "gungir_guide_overview_hdr": "1.Gungir概述",
-        "gungir_guide_overview_txt": "Gunger 是一款旨在控制戰鬥節奏的高級旗艦產品。它不是提供高爆發傷害或治療，而是透過為您的艦隊每轉產生 +720 能量來優化能量動態，同時減少敵人能量恢復 300 點。",
-        "gungir_guide_mechanics_hdr": "2. 先進能源力學",
-        "gungir_guide_mechanics_txt": "減少敵人的能量會延遲他們的技能激活，同時加速你自己的冠軍輪換，這可以顯著增加你的團隊的能力頻率。岡吉爾還獲得堆疊戰鬥獎勵，在長時間遭遇戰中最多可增加 25%。",
-        "gungir_guide_deployment_hdr": "3. 大氪玩家與普通玩家配置",
-        "gungir_guide_deployment_txt": "對於高投入的玩家來說，配置 Gungir 進行動能傷害（與 Killer Bee 搭配）並部署 Gram 進行光束傷害是最佳選擇。普通玩家應該保留動能屬性的格拉姆作為​​主要戰鬥選擇，並將岡吉爾分配給光束屬性作為輔助艦艇。",
+        "gungnir_guide_title": "Gunger 旗艦指南",
+        "gungnir_guide_desc": "掌握 Gungnir，能量控制、節奏幹擾和抑制的終極旗艦。",
+        "gungnir_guide_overview_hdr": "1.Gungnir概述",
+        "gungnir_guide_overview_txt": "Gunger 是一款旨在控制戰鬥節奏的高級旗艦產品。它不是提供高爆發傷害或治療，而是透過為您的艦隊每轉產生 +720 能量來優化能量動態，同時減少敵人能量恢復 300 點。",
+        "gungnir_guide_mechanics_hdr": "2. 先進能源力學",
+        "gungnir_guide_mechanics_txt": "減少敵人的能量會延遲他們的技能激活，同時加速你自己的冠軍輪換，這可以顯著增加你的團隊的能力頻率。岡吉爾還獲得堆疊戰鬥獎勵，在長時間遭遇戰中最多可增加 25%。",
+        "gungnir_guide_deployment_hdr": "3. 大氪玩家與普通玩家配置",
+        "gungnir_guide_deployment_txt": "對於高投入的玩家來說，配置 Gungnir 進行動能傷害（與 Killer Bee 搭配）並部署 Gram 進行光束傷害是最佳選擇。普通玩家應該保留動能屬性的格拉姆作為​​主要戰鬥選擇，並將岡吉爾分配給光束屬性作為輔助艦艇。",
         "prismatic_cores_title": "棱柱形核心和突破",
         "prismatic_cores_desc": "如何應對旗艦突破和宇宙老虎機的可憐系統。",
         "prismatic_cores_overview_hdr": "1. 突破性模組",
@@ -1306,7 +1306,7 @@
             "ability1_dem": "<0>末日雷射</0>：大規模AOE傷害，無視50%的護盾。",
             "ability2_dem": "<0>能量虹吸</0>：吸取敵人的能量為自己的主武器充電。"
         },
-        "gungir": {
+        "gungnir": {
             "title": "岡吉爾",
             "subtitle": "步速控制器",
             "strengths": "高能量生成、壓制對手及漸進式戰鬥加成（核心技能需在最大強化等級 MAX 時解鎖）。",
@@ -1326,7 +1326,7 @@
         "deployment_whales_ion": "離子 -> 機會（積極的爆發生成器）",
         "deployment_f2p_title": "普通玩家配置",
         "deployment_f2p_kinetic": "Kinetic -> Gram（主戰艦，可存取的藍圖）",
-        "deployment_f2p_beam": "Beam->Gungir（二級存放放置）",
+        "deployment_f2p_beam": "Beam->Gungnir（二級存放放置）",
         "deployment_f2p_ion": "離子 -> 機會（平衡貿易和爆發傷害）"
     },
     "ground_guide": {

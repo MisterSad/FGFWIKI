@@ -894,27 +894,26 @@ export const tips = [
     ]
   },
   {
-    id: 'gungir-guide',
+    id: 'gungnir-guide',
     credit: 'tips.credit_snakebite',
     category: 'combat',
-    title: 'tips.gungir_guide_title',
-    content: 'tips.gungir_guide_desc',
+    title: 'tips.gungnir_guide_title',
+    content: 'tips.gungnir_guide_desc',
     highlight: true,
     hasDetails: true,
-    isNew: true,
     publishDate: '2026-06-07T07:10:00Z',
     sections: [
       {
-        header: 'tips.gungir_guide_overview_hdr',
-        text: 'tips.gungir_guide_overview_txt'
+        header: 'tips.gungnir_guide_overview_hdr',
+        text: 'tips.gungnir_guide_overview_txt'
       },
       {
-        header: 'tips.gungir_guide_mechanics_hdr',
-        text: 'tips.gungir_guide_mechanics_txt'
+        header: 'tips.gungnir_guide_mechanics_hdr',
+        text: 'tips.gungnir_guide_mechanics_txt'
       },
       {
-        header: 'tips.gungir_guide_deployment_hdr',
-        text: 'tips.gungir_guide_deployment_txt'
+        header: 'tips.gungnir_guide_deployment_hdr',
+        text: 'tips.gungnir_guide_deployment_txt'
       }
     ]
   },

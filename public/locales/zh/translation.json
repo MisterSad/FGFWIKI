@@ -267,14 +267,14 @@
         "combat_math_stats_txt": "ATK 衡量基本攻击、反击以及标有 ATK 的技能。 INT 决定了英雄和战舰的能力输出。 DEF 减少传入伤害，但对传出伤害没有影响。请注意，测试显示 Cocoon 在战斗中的实际屏蔽平均为 DEF 的 110-150%，这与游戏中的工具提示相矛盾。",
         "combat_math_cp_dr_hdr": "3. 伤害减免和指挥点",
         "combat_math_cp_dr_txt": "伤害减少 (DR) 代表最有效的防御属性，因为它可以减轻所有传入的伤害源。命令点 (CP) 引入了主要的力量波动：相对于对手而言，拥有优越的 CP 会增加你的伤害并获得额外的 DR，使 CP 升级成为高优先级（20 CP 领先提供约 15% 的波动）。",
-        "gungir_guide_title": "Gunger 旗舰指南",
-        "gungir_guide_desc": "掌握 Gungir，能量控制、节奏干扰和抑制的终极旗舰。",
-        "gungir_guide_overview_hdr": "1.Gungir概述",
-        "gungir_guide_overview_txt": "Gunger 是一款旨在控制战斗节奏的高级旗舰产品。它不是提供高爆发伤害或治疗，而是通过为您的舰队每转产生 +720 能量来优化能量动态，同时减少敌人能量恢复 300 点。",
-        "gungir_guide_mechanics_hdr": "2. 先进能源力学",
-        "gungir_guide_mechanics_txt": "减少敌人的能量会延迟他们的技能激活，同时加速你自己的冠军轮换，这可以显着增加你的团队的能力频率。冈吉尔还获得堆叠战斗奖励，在长时间遭遇战中最多可增加 25%。",
-        "gungir_guide_deployment_hdr": "3. 大氪玩家与普通玩家配置",
-        "gungir_guide_deployment_txt": "对于高投入的玩家来说，配置 Gungir 进行动能伤害（与 Killer Bee 搭配）并部署 Gram 进行光束伤害是最佳选择。普通玩家应该保留动能属性的格拉姆作为主要战斗选择，并将冈吉尔分配给光束属性作为辅助舰艇。",
+        "gungnir_guide_title": "Gunger 旗舰指南",
+        "gungnir_guide_desc": "掌握 Gungnir，能量控制、节奏干扰和抑制的终极旗舰。",
+        "gungnir_guide_overview_hdr": "1.Gungnir概述",
+        "gungnir_guide_overview_txt": "Gunger 是一款旨在控制战斗节奏的高级旗舰产品。它不是提供高爆发伤害或治疗，而是通过为您的舰队每转产生 +720 能量来优化能量动态，同时减少敌人能量恢复 300 点。",
+        "gungnir_guide_mechanics_hdr": "2. 先进能源力学",
+        "gungnir_guide_mechanics_txt": "减少敌人的能量会延迟他们的技能激活，同时加速你自己的冠军轮换，这可以显着增加你的团队的能力频率。冈吉尔还获得堆叠战斗奖励，在长时间遭遇战中最多可增加 25%。",
+        "gungnir_guide_deployment_hdr": "3. 大氪玩家与普通玩家配置",
+        "gungnir_guide_deployment_txt": "对于高投入的玩家来说，配置 Gungnir 进行动能伤害（与 Killer Bee 搭配）并部署 Gram 进行光束伤害是最佳选择。普通玩家应该保留动能属性的格拉姆作为主要战斗选择，并将冈吉尔分配给光束属性作为辅助舰艇。",
         "prismatic_cores_title": "棱柱形核心和突破",
         "prismatic_cores_desc": "如何应对旗舰突破和宇宙老虎机的可怜系统。",
         "prismatic_cores_overview_hdr": "1. 突破性模块",
@@ -1306,7 +1306,7 @@
             "ability1_dem": "<0>攻击与智力降低</0>: 在竞技场中降低敌舰的 ATK 和 INT 属性。",
             "ability2_dem": "<0>能量虹吸</0>: 降低敌方船只的能量获取速度 (并不为德梅尔泽自身充能)。"
         },
-        "gungir": {
+        "gungnir": {
             "title": "冈吉尔",
             "subtitle": "步速控制器",
             "strengths": "高能量生成、压制对手及渐进式战斗加成（核心技能需在最大强化等级 MAX 时解锁）。",
@@ -1326,7 +1326,7 @@
         "deployment_whales_ion": "离子 -> 机会（积极的爆发生成器）",
         "deployment_f2p_title": "普通玩家配置",
         "deployment_f2p_kinetic": "Kinetic -> Gram（主战舰，可访问的蓝图）",
-        "deployment_f2p_beam": "Beam->Gungir（二级存储放置）",
+        "deployment_f2p_beam": "Beam->Gungnir（二级存储放置）",
         "deployment_f2p_ion": "离子 -> 机会（平衡贸易和爆发伤害）"
     },
     "ground_guide": {
