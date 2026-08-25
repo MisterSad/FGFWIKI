@@ -235,6 +235,7 @@ export const CHAMPIONS_DETAIL = [
     style: 'BEAM',
     tier: 'B',
     keyStat: 'INT / DEF',
+    unreleased: true,
     tps: {
       skill: 'champions_skills.generic_skill',
       ultimate: 'champions_skills.generic_ult',
@@ -250,6 +251,7 @@ export const CHAMPIONS_DETAIL = [
     style: 'BEAM',
     tier: 'B',
     keyStat: 'ATK',
+    unreleased: true,
     tps: {
       skill: 'champions_skills.generic_skill',
       ultimate: 'champions_skills.generic_ult',
@@ -368,6 +370,7 @@ export const CHAMPIONS_DETAIL = [
     style: 'ION',
     tier: 'B',
     keyStat: 'DEF',
+    unreleased: true,
     tps: {
       skill: 'champions_skills.generic_skill',
       ultimate: 'champions_skills.generic_ult',

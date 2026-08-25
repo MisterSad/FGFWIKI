@@ -155,7 +155,7 @@ export default function ChampionsGuide() {
     };
 
     const handleSelectChampionByName = (champName) => {
-        const found = CHAMPIONS_DETAIL.find(c => c.name.toLowerCase() === champName.toLowerCase() || champName.toLowerCase().includes(c.name.toLowerCase().split(' ')[0]));
+        const found = CHAMPIONS_DETAIL.find(c => !c.unreleased && (c.name.toLowerCase() === champName.toLowerCase() || champName.toLowerCase().includes(c.name.toLowerCase().split(' ')[0])));
         if (found) setSelectedChampionDetail(found);
     };
 

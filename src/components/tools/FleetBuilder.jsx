@@ -167,7 +167,7 @@ export default function FleetBuilder() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '0.75rem' }}>
-          {CHAMPIONS_DETAIL.map(champ => {
+          {CHAMPIONS_DETAIL.filter(champ => !champ.unreleased).map(champ => {
             const isSelected = selectedChampions.includes(champ.id);
             const isMatchingStyle = champ.style === flagshipStyle;
             const orderIndex = selectedChampions.indexOf(champ.id);
