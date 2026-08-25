@@ -1483,9 +1483,69 @@ export default function Guides() {
 
                                     {isExpanded && (
                                         <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border)', background: 'var(--bg-surface)', padding: '1rem', borderRadius: '4px' }}>
-                                            <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                                            <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: '1.6', whiteSpace: 'pre-line' }}>
                                                 {t(topic.detailsKey)}
                                             </p>
+
+                                            {/* Tags and Deep Link Bar */}
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.25rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.08)', flexWrap: 'wrap', gap: '0.75rem' }}>
+                                                {/* Tags */}
+                                                <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                                    {topic.tags && topic.tags.map(tag => (
+                                                        <button
+                                                            key={tag}
+                                                            type="button"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                setCodexSearch(tag);
+                                                            }}
+                                                            style={{
+                                                                background: 'rgba(255,255,255,0.06)',
+                                                                border: '1px solid rgba(255,255,255,0.1)',
+                                                                color: 'var(--text-dim)',
+                                                                fontSize: '0.75rem',
+                                                                padding: '2px 8px',
+                                                                borderRadius: '3px',
+                                                                cursor: 'pointer'
+                                                            }}
+                                                        >
+                                                            #{tag}
+                                                        </button>
+                                                    ))}
+                                                </div>
+
+                                                {/* Deep Link CTA */}
+                                                {topic.deepLink && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            if (topic.deepLink.tab) {
+                                                                navigate(`${topic.deepLink.path}?tab=${topic.deepLink.tab}`);
+                                                            } else {
+                                                                navigate(topic.deepLink.path);
+                                                            }
+                                                        }}
+                                                        style={{
+                                                            display: 'inline-flex',
+                                                            alignItems: 'center',
+                                                            gap: '0.4rem',
+                                                            background: 'var(--gold)',
+                                                            color: 'var(--bg-void)',
+                                                            padding: '0.45rem 0.9rem',
+                                                            borderRadius: '4px',
+                                                            border: 'none',
+                                                            fontWeight: 'bold',
+                                                            fontSize: '0.85rem',
+                                                            cursor: 'pointer',
+                                                            transition: 'all 0.2s ease'
+                                                        }}
+                                                    >
+                                                        <span>{t(topic.deepLink.labelKey)}</span>
+                                                        <ArrowUpRight size={15} />
+                                                    </button>
+                                                )}
+                                            </div>
                                         </div>
                                     )}
                                 </div>
