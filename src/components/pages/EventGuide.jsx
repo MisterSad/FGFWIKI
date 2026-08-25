@@ -73,28 +73,7 @@ export default function EventGuide() {
                                 <div className="corner-tl"></div>
                                 <div className="corner-br"></div>
 
-                                {event.isNew && (
-                                    <div style={{
-                                        position: 'absolute',
-                                        top: '15px',
-                                        right: '-35px',
-                                        background: 'var(--gold)',
-                                        color: 'var(--bg-void)',
-                                        padding: '5px 40px',
-                                        transform: 'rotate(45deg)',
-                                        fontSize: '0.75rem',
-                                        fontWeight: 'bold',
-                                        textTransform: 'uppercase',
-                                        letterSpacing: '1px',
-                                        zIndex: 10,
-                                        boxShadow: '0 2px 10px rgba(0,0,0,0.5)',
-                                        textAlign: 'center'
-                                    }}>
-                                        {t('events.new_event', 'New Event')}
-                                    </div>
-                                )}
-
-                                {event.isLimited && (
+                                {(event.isNew || event.isLimited) && (
                                     <div className="label-text" style={{
                                         position: 'absolute',
                                         top: 0,
@@ -113,7 +92,7 @@ export default function EventGuide() {
                                         zIndex: 5
                                     }}>
                                         <Star size={12} fill="currentColor" />
-                                        {t('events.limited_event', 'Limited Event')}
+                                        {event.isLimited ? t('events.limited_event', 'Limited Event') : t('events.new_event', 'New Event')}
                                     </div>
                                 )}
 

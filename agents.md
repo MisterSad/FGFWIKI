@@ -74,6 +74,7 @@ Tout nouveau fichier doit être placé dans le bon sous-dossier selon sa respons
 - Utiliser systématiquement les variables du thème Asimov-Gold (`--gold`, `--text-primary`, `--text-secondary`, `--text-dim: #5E5B50`, `--bg-void`, `--bg-surface`, `--bg-elevated`).
 - Tout élément cliquable personnalisé doit comporter `role="button"`, `tabIndex={0}`, `aria-label`, et un gestionnaire clavier pour les touches `Enter` et `Space`.
 - Toute modale doit intégrer `role="dialog"`, `aria-modal="true"`, un identifiant de titre `aria-labelledby`, et un écouteur de fermeture sur la touche `Escape`.
+- **Standard des Badges de Cartes (Interdiction des Rubans Diagonaux)** : Tout statut ou mise en avant sur une carte/tuile (`isNew`, `isUpdate`, `isExclusive`, `isLimited`) doit **obligatoirement** être affiché sous la forme du badge supérieur gauche Asimov-Gold (`top: 0; left: 0; background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%); color: var(--bg-void); border-radius: 0 0 6px 0; font-size: 0.75rem; font-weight: bold; letter-spacing: 1px; padding: 0.3rem 0.8rem; display: flex; align-items: center; gap: 0.3rem; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,0.3);`) avec l'icône étoile `<Star size={12} fill="currentColor" />`. Les anciens rubans diagonaux (`rotate(45deg)`) sont strictement proscrits sur l'ensemble du site.
 
 ### 10. 🧪 La Triade de Validation Obligatoire Avant Commit
 Aucun commit ni push ne peut être effectué si l'une des trois commandes suivantes échoue :

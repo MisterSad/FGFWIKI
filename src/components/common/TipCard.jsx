@@ -35,37 +35,27 @@ export default function TipCard({ tip }) {
         >
             <div className="scan-line"></div>
 
-            {/* Corner Ribbon */}
+            {/* Top-Left Gold Badge */}
             {(tip.isExclusive || tip.isNew || tip.isUpdate) && (
-                <div style={{
+                <div className="label-text" style={{
                     position: 'absolute',
                     top: 0,
-                    right: 0,
-                    width: '80px',
-                    height: '80px',
-                    overflow: 'hidden',
-                    zIndex: 10,
-                    pointerEvents: 'none'
+                    left: 0,
+                    background: 'linear-gradient(135deg, var(--gold) 0%, #b8860b 100%)',
+                    color: 'var(--bg-void)',
+                    fontSize: '0.75rem',
+                    padding: '0.3rem 0.8rem',
+                    fontWeight: 'bold',
+                    letterSpacing: '1px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    borderRadius: '0 0 6px 0',
+                    boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                    zIndex: 5
                 }}>
-                    <div style={{
-                        position: 'absolute',
-                        top: '18px',
-                        right: '-18px',
-                        width: '100px',
-                        background: 'var(--gold)',
-                        color: 'var(--bg-void)',
-                        textAlign: 'center',
-                        fontSize: '0.65rem',
-                        fontWeight: '800',
-                        textTransform: 'uppercase',
-                        letterSpacing: '1px',
-                        transform: 'rotate(45deg)',
-                        boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-                        padding: '4px 0',
-                        fontFamily: 'var(--font-label)'
-                    }}>
-                        {tip.isExclusive ? t('common.exclusive') : (tip.isUpdate ? t('common.update', 'Update') : t('common.new'))}
-                    </div>
+                    <Star size={12} fill="currentColor" />
+                    {tip.isExclusive ? t('common.exclusive', 'Exclusive') : (tip.isUpdate ? t('common.update', 'Update') : t('common.new', 'New'))}
                 </div>
             )}
 
@@ -93,7 +83,7 @@ export default function TipCard({ tip }) {
             <div style={{ flex: 1, position: 'relative', zIndex: 2 }}>
                 <h3 style={{
                     color: 'var(--text-primary)',
-                    marginTop: 0,
+                    marginTop: (tip.isExclusive || tip.isNew || tip.isUpdate) ? '0.8rem' : 0,
                     marginBottom: '1rem',
                     borderBottom: '1px solid var(--border)',
                     paddingBottom: '0.8rem',
