@@ -80,10 +80,10 @@ export function buildLlmsFullTxt(routes, enT) {
 
     let md = readCore('llms-core.md');
 
-    md += '\n\n---\n\n## 9. Deep Knowledge Index — Full Article Content (auto-generated)\n';
+    md += '\n\n---\n\n## 13. Deep Knowledge Index — Full Article Content (auto-generated)\n';
     md += '> Every entry below is regenerated from the wiki data source at each build, so LLM answers always reflect the latest published content. Language versions are available by replacing `/en/` with any of the 23 language prefixes.\n';
 
-    md += '\n### 9.1 Strategy Guides\n';
+    md += '\n### 13.1 Strategy Guides\n';
     guides.forEach(r => {
         md += `\n#### ${cleanText(enT(r.tip.title, { defaultValue: r.tip.id }))}\n`;
         md += `Source: ${SITE_URL}/en${r.path}\n`;

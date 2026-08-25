@@ -180,8 +180,8 @@ export function computePageMeta({ pathname, langCode, t, tip = null, event = nul
                 if (imgSec) ogImage = `${SITE_URL}${imgSec.image}`;
             }
         } else {
-            pageTitle = t('seo.guides.title', { defaultValue: 'Strategy Guides' });
-            description = t('seo.guides.description', { defaultValue: 'Comprehensive guides, fleet power optimization, and combat tactics for Foundation: Galactic Frontier.' });
+            pageTitle = t('seo.guides.title', { defaultValue: 'Strategy Guides, Technologies & Game Codex' });
+            description = t('seo.guides.description', { defaultValue: 'Comprehensive strategy guides, 42 technology trees (Personal & Alliance), 45 Game Codex mechanics chapters, fleet power optimization, and combat tactics for Foundation: Galactic Frontier.' });
         }
     } else if (eventMatch) {
         breadcrumbs.push({ name: t('navigation.events', { defaultValue: 'Events' }), url: `${SITE_URL}/${langCode}/events` });
@@ -195,21 +195,21 @@ export function computePageMeta({ pathname, langCode, t, tip = null, event = nul
             description = t('seo.events.description', { defaultValue: 'Strategy guides and mechanics for all Foundation: Galactic Frontier events.' });
         }
     } else if (pathname === '/champions' || pathname === '/ground-teams') {
-        pageTitle = t('seo.champions.title', { defaultValue: 'Hero Tier List & Ground Teams' });
-        description = t('seo.champions.description', { defaultValue: 'Ranked tier list of all heroes, skills, roles, energy synergies and ground team builds for Foundation: Galactic Frontier.' });
-        breadcrumbs.push({ name: t('navigation.champions', { defaultValue: 'Heroes & Tier List' }), url: canonicalUrl });
+        pageTitle = t('seo.champions.title', { defaultValue: 'Hero Tier List, 51 Crew Profiles & Ground Teams' });
+        description = t('seo.champions.description', { defaultValue: 'Ranked tier list of all heroes, complete 51-member crew directory (Pioneers & Heroics), talent overclocks, energy synergies, and ground team builds for Foundation: Galactic Frontier.' });
+        breadcrumbs.push({ name: t('navigation.champions', { defaultValue: 'Heroes & Crew' }), url: canonicalUrl });
     } else if (pathname === '/flagships' || pathname === '/flagship-decks') {
-        pageTitle = t('seo.flagships.title', { defaultValue: 'Flagships & Meta Decks' });
-        description = t('seo.flagships.description', { defaultValue: 'Complete flagship guide, core upgrades, component mods and meta decks (Kinetic, Beam, Ion) for Foundation: Galactic Frontier.' });
-        breadcrumbs.push({ name: t('navigation.flagships', { defaultValue: 'Flagships & Decks' }), url: canonicalUrl });
+        pageTitle = t('seo.flagships.title', { defaultValue: 'Flagships, 12 Combat Craft & Meta Decks' });
+        description = t('seo.flagships.description', { defaultValue: 'Complete flagship guide, 12 escort combat craft, weapons arsenal, modular system upgrades, and meta decks (Kinetic, Beam, Ion) for Foundation: Galactic Frontier.' });
+        breadcrumbs.push({ name: t('navigation.flagships', { defaultValue: 'Flagships & Hangar' }), url: canonicalUrl });
     } else if (pathname.startsWith('/evolutions')) {
         pageTitle = t('seo.game_evolutions.title', { defaultValue: 'Game Evolutions & Roadmap' });
         description = t('seo.game_evolutions.description', { defaultValue: 'Community feature proposals, roadmap tracking, and demand scoring for Foundation: Galactic Frontier.' });
         breadcrumbs.push({ name: t('navigation.game_evolutions', { defaultValue: 'Game Evolutions' }), url: canonicalUrl });
     } else if (pathname === '/tools') {
-        pageTitle = t('seo.tools.title', { defaultValue: 'Interactive Calculators & Tools' });
-        description = t('seo.tools.description', { defaultValue: 'Speedup calculator, Nexus resource estimator, Champion upgrade calculator and GvG combat simulation tools.' });
-        breadcrumbs.push({ name: t('navigation.builder', { defaultValue: 'Calculators & Tools' }), url: canonicalUrl });
+        pageTitle = t('seo.tools.title', { defaultValue: 'Fleet Builder, Calculators & Tools' });
+        description = t('seo.tools.description', { defaultValue: 'Interactive Fleet Builder & synergy optimizer, Build Time calculator, Computing Nexus estimator, Champion upgrade calculator, Combat Craft builder, and GvG combat simulation tools.' });
+        breadcrumbs.push({ name: t('navigation.builder', { defaultValue: 'Fleet Builder & Tools' }), url: canonicalUrl });
     } else if (pathname === '/gift-codes') {
         pageTitle = t('seo.gift_codes.title', { defaultValue: 'Active Gift Codes' });
         description = t('seo.gift_codes.description', { defaultValue: 'Latest active and working promo codes for diamonds, speedups and hero shards in Foundation: Galactic Frontier.' });
