@@ -7,7 +7,8 @@ import {
     Zap, Clock, ChevronDown, Sparkles, Shield, User, Play,
     Copy, Check, ExternalLink, Target, ShieldCheck,
     XCircle, CheckCheck, TrendingUp, Users, Coffee, Heart, Server,
-    Landmark, CreditCard, Gift
+    Landmark, CreditCard, Gift, Lock, Key, Scroll, UserCheck,
+    EyeOff, FileText, Fingerprint, Award, Layers
 } from 'lucide-react';
 import './GuildTool.css';
 
@@ -27,7 +28,8 @@ const DEMO_ACCOUNTS = [
             'guild_tool.demo_feat_admin_2',
             'guild_tool.demo_feat_admin_3',
             'guild_tool.demo_feat_admin_4',
-            'guild_tool.demo_feat_admin_5'
+            'guild_tool.demo_feat_admin_5',
+            'guild_tool.demo_feat_admin_6'
         ]
     },
     {
@@ -200,6 +202,7 @@ export default function GuildTool() {
                     </div>
 
                     <div className="gt-hero-badges">
+                        <span className="gt-badge"><ShieldCheck size={14} />{t('guild_tool.badge_leader_hall')}</span>
                         <span className="gt-badge"><ScanLine size={14} />{t('guild_tool.badge_ocr')}</span>
                         <span className="gt-badge"><Swords size={14} />{t('guild_tool.badge_matrix')}</span>
                         <span className="gt-badge"><Globe size={14} />{t('guild_tool.badge_timezone')}</span>
@@ -455,8 +458,320 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 5. DUAL PERSONA: WHO IS THIS FOR? ── */}
-            <section className="gt-section gt-section-alt">
+            {/* ── 5. GUILD LEADER HALL: E2EE DIPLOMACY & TREATIES ── */}
+            <section className="gt-section gt-section-alt" id="leader-hall">
+                <div className="gt-container">
+                    <SectionLabel>{t('guild_tool.leader_hall_tag')}</SectionLabel>
+
+                    <div className="gt-lh-header">
+                        <div className="gt-lh-top-badge">
+                            <Star size={13} fill="currentColor" />
+                            <span>{t('guild_tool.leader_hall_new_badge')}</span>
+                        </div>
+                        <h2 className="gt-section-title">{t('guild_tool.leader_hall_title')}</h2>
+                        <p className="gt-section-subtitle">{t('guild_tool.leader_hall_subtitle')}</p>
+                    </div>
+
+                    {/* Part A: 4-Space Command Architecture */}
+                    <div className="gt-lh-block">
+                        <div className="gt-lh-subhead">
+                            <h3 className="gt-lh-subtitle">{t('guild_tool.lh_arch_title')}</h3>
+                            <p className="gt-lh-subdesc">{t('guild_tool.lh_arch_subtitle')}</p>
+                        </div>
+
+                        <div className="gt-lh-spaces-grid">
+                            {/* Space 1 */}
+                            <div className="gt-lh-space-card">
+                                <div className="gt-lh-space-head">
+                                    <div className="gt-lh-space-icon globe">
+                                        <Globe size={22} />
+                                    </div>
+                                    <div>
+                                        <span className="gt-lh-space-tag">{t('guild_tool.lh_space1_tag')}</span>
+                                        <h4 className="gt-lh-space-title">{t('guild_tool.lh_space1_title')}</h4>
+                                    </div>
+                                </div>
+                                <p className="gt-lh-space-desc">{t('guild_tool.lh_space1_desc')}</p>
+                                <ul className="gt-lh-space-list">
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-gold" />
+                                        <span>{t('guild_tool.lh_space1_f1')}</span>
+                                    </li>
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-gold" />
+                                        <span>{t('guild_tool.lh_space1_f2')}</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* Space 2 */}
+                            <div className="gt-lh-space-card">
+                                <div className="gt-lh-space-head">
+                                    <div className="gt-lh-space-icon p2p">
+                                        <UserCheck size={22} />
+                                    </div>
+                                    <div>
+                                        <span className="gt-lh-space-tag">{t('guild_tool.lh_space2_tag')}</span>
+                                        <h4 className="gt-lh-space-title">{t('guild_tool.lh_space2_title')}</h4>
+                                    </div>
+                                </div>
+                                <p className="gt-lh-space-desc">{t('guild_tool.lh_space2_desc')}</p>
+                                <ul className="gt-lh-space-list">
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-cyan" />
+                                        <span>{t('guild_tool.lh_space2_f1')}</span>
+                                    </li>
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-cyan" />
+                                        <span>{t('guild_tool.lh_space2_f2')}</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* Space 3 */}
+                            <div className="gt-lh-space-card">
+                                <div className="gt-lh-space-head">
+                                    <div className="gt-lh-space-icon group">
+                                        <Users size={22} />
+                                    </div>
+                                    <div>
+                                        <span className="gt-lh-space-tag">{t('guild_tool.lh_space3_tag')}</span>
+                                        <h4 className="gt-lh-space-title">{t('guild_tool.lh_space3_title')}</h4>
+                                    </div>
+                                </div>
+                                <p className="gt-lh-space-desc">{t('guild_tool.lh_space3_desc')}</p>
+                                <ul className="gt-lh-space-list">
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-purple" />
+                                        <span>{t('guild_tool.lh_space3_f1')}</span>
+                                    </li>
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-purple" />
+                                        <span>{t('guild_tool.lh_space3_f2')}</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* Space 4 */}
+                            <div className="gt-lh-space-card r5-card">
+                                <div className="gt-lh-space-head">
+                                    <div className="gt-lh-space-icon summit">
+                                        <Crown size={22} />
+                                    </div>
+                                    <div>
+                                        <span className="gt-lh-space-tag">{t('guild_tool.lh_space4_tag')}</span>
+                                        <h4 className="gt-lh-space-title">{t('guild_tool.lh_space4_title')}</h4>
+                                    </div>
+                                </div>
+                                <p className="gt-lh-space-desc">{t('guild_tool.lh_space4_desc')}</p>
+                                <ul className="gt-lh-space-list">
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-gold" />
+                                        <span>{t('guild_tool.lh_space4_f1')}</span>
+                                    </li>
+                                    <li>
+                                        <CheckCircle2 size={15} className="gt-icon-gold" />
+                                        <span>{t('guild_tool.lh_space4_f2')}</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Part B: Bilateral Diplomatic Treaties System */}
+                    <div className="gt-lh-block">
+                        <div className="gt-lh-treaty-grid">
+                            <div className="gt-lh-treaty-info">
+                                <span className="gt-bento-pill gold">
+                                    <Scroll size={14} />
+                                    {t('guild_tool.lh_treaty_badge')}
+                                </span>
+                                <h3 className="gt-lh-treaty-title">{t('guild_tool.lh_treaty_title')}</h3>
+                                <p className="gt-lh-treaty-desc">{t('guild_tool.lh_treaty_desc')}</p>
+
+                                <div className="gt-lh-treaty-pillars">
+                                    <div className="gt-lh-treaty-pillar">
+                                        <div className="gt-lh-pillar-icon"><FileText size={16} /></div>
+                                        <div>
+                                            <h4>{t('guild_tool.lh_treaty_f1_title')}</h4>
+                                            <p>{t('guild_tool.lh_treaty_f1_desc')}</p>
+                                        </div>
+                                    </div>
+                                    <div className="gt-lh-treaty-pillar">
+                                        <div className="gt-lh-pillar-icon"><Sparkles size={16} /></div>
+                                        <div>
+                                            <h4>{t('guild_tool.lh_treaty_f2_title')}</h4>
+                                            <p>{t('guild_tool.lh_treaty_f2_desc')}</p>
+                                        </div>
+                                    </div>
+                                    <div className="gt-lh-treaty-pillar">
+                                        <div className="gt-lh-pillar-icon"><Zap size={16} /></div>
+                                        <div>
+                                            <h4>{t('guild_tool.lh_treaty_f3_title')}</h4>
+                                            <p>{t('guild_tool.lh_treaty_f3_desc')}</p>
+                                        </div>
+                                    </div>
+                                    <div className="gt-lh-treaty-pillar">
+                                        <div className="gt-lh-pillar-icon"><Award size={16} /></div>
+                                        <div>
+                                            <h4>{t('guild_tool.lh_treaty_f4_title')}</h4>
+                                            <p>{t('guild_tool.lh_treaty_f4_desc')}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Live Ratified Treaty Mock Showcase */}
+                            <div className="gt-lh-treaty-preview">
+                                <div className="gt-treaty-mock-card">
+                                    <div className="gt-treaty-mock-head">
+                                        <div className="gt-treaty-mock-meta">
+                                            <Scroll size={16} className="gt-icon-gold" />
+                                            <span>Bilateral Treaty #104-108</span>
+                                        </div>
+                                        <div className="gt-treaty-mock-status">
+                                            <CheckCheck size={14} />
+                                            <span>{t('guild_tool.lh_treaty_status_val')}</span>
+                                        </div>
+                                    </div>
+
+                                    <h4 className="gt-treaty-mock-title">
+                                        Treaty between [ALPHA] (Server 104) & [OMEGA] (Server 108)
+                                    </h4>
+
+                                    <div className="gt-treaty-clauses">
+                                        <div className="gt-clause-pill">
+                                            <ShieldCheck size={13} className="gt-icon-green" />
+                                            <span>Mining Tile Protection: Tier 7+ Demilitarized</span>
+                                        </div>
+                                        <div className="gt-clause-pill">
+                                            <ShieldCheck size={13} className="gt-icon-green" />
+                                            <span>Zero-Hit NAP: Neutral Sector Ceasefire</span>
+                                        </div>
+                                        <div className="gt-clause-pill">
+                                            <ShieldCheck size={13} className="gt-icon-green" />
+                                            <span>SvS Stage 6 Mutual Point Coordination</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="gt-treaty-signatures">
+                                        <div className="gt-sig-row">
+                                            <div className="gt-sig-leader">
+                                                <Crown size={14} className="gt-icon-gold" />
+                                                <span>Master_Alpha (Server 104)</span>
+                                            </div>
+                                            <div className="gt-sig-badge signed">
+                                                <CheckCircle2 size={13} />
+                                                <span>Co-Signed</span>
+                                            </div>
+                                        </div>
+                                        <div className="gt-sig-row">
+                                            <div className="gt-sig-leader">
+                                                <Crown size={14} className="gt-icon-gold" />
+                                                <span>Master_Omega (Server 108)</span>
+                                            </div>
+                                            <div className="gt-sig-badge signed">
+                                                <CheckCircle2 size={13} />
+                                                <span>Counter-Signed</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="gt-treaty-fingerprint">
+                                        <Fingerprint size={14} className="gt-icon-cyan" />
+                                        <span>E2EE SHA-256 Verifiable Proof: 4891-8204-9122-1102-7749-3019</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Part C: Military-Grade E2EE Security Grid (Signal Protocol) */}
+                    <div className="gt-lh-block">
+                        <div className="gt-lh-subhead text-center">
+                            <span className="gt-bento-pill purple">
+                                <Lock size={14} />
+                                {t('guild_tool.lh_sec_badge')}
+                            </span>
+                            <h3 className="gt-lh-subtitle">{t('guild_tool.lh_sec_title')}</h3>
+                            <p className="gt-lh-subdesc">{t('guild_tool.lh_sec_desc')}</p>
+                        </div>
+
+                        <div className="gt-crypto-matrix">
+                            <div className="gt-crypto-header">
+                                <div>{t('guild_tool.lh_sec_col_layer')}</div>
+                                <div>{t('guild_tool.lh_sec_col_tech')}</div>
+                                <div>{t('guild_tool.lh_sec_col_guarantee')}</div>
+                            </div>
+                            <div className="gt-crypto-body">
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><Lock size={15} /><strong>{t('guild_tool.lh_sec_r1_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r1_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r1_guar')}</div>
+                                </div>
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><Key size={15} /><strong>{t('guild_tool.lh_sec_r2_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r2_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r2_guar')}</div>
+                                </div>
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><Shield size={15} /><strong>{t('guild_tool.lh_sec_r3_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r3_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r3_guar')}</div>
+                                </div>
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><ShieldCheck size={15} /><strong>{t('guild_tool.lh_sec_r4_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r4_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r4_guar')}</div>
+                                </div>
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><Fingerprint size={15} /><strong>{t('guild_tool.lh_sec_r5_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r5_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r5_guar')}</div>
+                                </div>
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><EyeOff size={15} /><strong>{t('guild_tool.lh_sec_r6_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r6_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r6_guar')}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Part D: Multi-Tenant Zero-Trust Governance */}
+                    <div className="gt-lh-block">
+                        <div className="gt-lh-gov-head">
+                            <span className="gt-bento-pill cyan">
+                                <Layers size={14} />
+                                {t('guild_tool.lh_gov_badge')}
+                            </span>
+                            <h3 className="gt-lh-subtitle">{t('guild_tool.lh_gov_title')}</h3>
+                            <p className="gt-lh-subdesc">{t('guild_tool.lh_gov_desc')}</p>
+                        </div>
+
+                        <div className="gt-lh-gov-grid">
+                            <div className="gt-lh-gov-card">
+                                <div className="gt-gov-icon-wrap"><Server size={20} /></div>
+                                <h4>{t('guild_tool.lh_gov_f1_title')}</h4>
+                                <p>{t('guild_tool.lh_gov_f1_desc')}</p>
+                            </div>
+                            <div className="gt-lh-gov-card">
+                                <div className="gt-gov-icon-wrap"><ShieldAlert size={20} /></div>
+                                <h4>{t('guild_tool.lh_gov_f2_title')}</h4>
+                                <p>{t('guild_tool.lh_gov_f2_desc')}</p>
+                            </div>
+                            <div className="gt-lh-gov-card">
+                                <div className="gt-gov-icon-wrap"><UserCheck size={20} /></div>
+                                <h4>{t('guild_tool.lh_gov_f3_title')}</h4>
+                                <p>{t('guild_tool.lh_gov_f3_desc')}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── 6. DUAL PERSONA: WHO IS THIS FOR? ── */}
+            <section className="gt-section">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.persona_tag')}</SectionLabel>
                     <SectionTitle
@@ -530,8 +845,8 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 6. INTERACTIVE DEMO SANDBOX ── */}
-            <section className="gt-section" id="demo">
+            {/* ── 7. INTERACTIVE DEMO SANDBOX ── */}
+            <section className="gt-section gt-section-alt" id="demo">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.demo_tag')}</SectionLabel>
                     <SectionTitle
@@ -595,8 +910,8 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 7. 100% FREE PLATFORM & VOLUNTARY COMMUNITY SUPPORT ── */}
-            <section className="gt-section gt-section-alt" id="free-access">
+            {/* ── 8. 100% FREE PLATFORM & VOLUNTARY COMMUNITY SUPPORT ── */}
+            <section className="gt-section" id="free-access">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.pricing_tag')}</SectionLabel>
                     <SectionTitle
@@ -640,6 +955,10 @@ export default function GuildTool() {
                                 <div className="gt-free-item">
                                     <CheckCircle2 size={16} className="gt-icon-green" />
                                     <span>{t('guild_tool.pricing_inc_6')}</span>
+                                </div>
+                                <div className="gt-free-item highlight-item">
+                                    <CheckCircle2 size={16} className="gt-icon-gold" />
+                                    <span>{t('guild_tool.pricing_inc_7')}</span>
                                 </div>
                             </div>
 
@@ -734,7 +1053,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 8. TESTIMONIALS ── */}
+            {/* ── 9. TESTIMONIALS ── */}
             <section className="gt-section">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.testimonials_tag')}</SectionLabel>
@@ -756,7 +1075,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 9. FAQ ── */}
+            {/* ── 10. FAQ ── */}
             <section className="gt-section gt-section-alt">
                 <div className="gt-container gt-container-narrow">
                     <SectionLabel>{t('guild_tool.faq_tag')}</SectionLabel>
@@ -769,7 +1088,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 10. FINAL CTA ── */}
+            {/* ── 11. FINAL CTA ── */}
             <section className="gt-final">
                 <div className="gt-final-glow" aria-hidden="true" />
                 <div className="gt-final-inner">
