@@ -54,6 +54,7 @@ We rebuilt the Game Codex from scratch to cover **every single official game mec
 ## 🛡️ Fixes & Polish
 * **Ground Teams**: Fixed team viewer crashes and improved layout for ground compositions.
 * **Champion Tier List**: Cleaned up tabs, removed obsolete weapons tab, and hid unreleased heroes (*Steward Aimes*, *Remy Leander*, *Ramos Moai*) until their official launch.
+* **Universal Cmd + K Search**: 100% of all new tools (Fleet Builder), 51 crew members, 42 technologies, 12 combat craft, 16 weapons, and 45 Game Codex chapters are now instantly searchable with keyboard navigation!
 * **UI & Mobile Alignment**: Polished search inputs, filter bars, and button alignments across all device resolutions.
 * **Parity Across 23 Languages**: All new content, tools, and codex chapters are 100% translated and live in 23 languages with updated cache-busting.
 

@@ -4,16 +4,23 @@ import { useTranslation } from 'react-i18next';
 import { 
     Search, X, BookOpen, Trophy, Rocket, Calendar, 
     Hammer, Gift, Sparkles, Video, Crown, Flame, 
-    ArrowRight, CornerDownLeft, FileText, Newspaper
+    ArrowRight, CornerDownLeft, FileText, Newspaper,
+    Swords, Brain, FlaskConical, Crosshair, ShieldCheck, Layers
 } from 'lucide-react';
 import { tips, eventsData, heroData, shipDecks } from '../../data/gameData';
+import { CREW_MEMBERS } from '../../data/crewData';
+import { COMBAT_SHIPS, FLAGSHIP_COMPONENTS } from '../../data/combatShipsData';
+import { PERSONAL_RESEARCH, ALLIANCE_RESEARCH } from '../../data/researchData';
+import { WEAPON_SERIES } from '../../data/weaponsData';
+import { CODEX_TOPICS, CODEX_CATEGORIES } from '../../data/gameCodexData';
 
 const STATIC_TOOLS = [
-    { id: 'build-time', path: '/tools', titleKey: 'tools_menu.build_time_title', icon: Hammer, category: 'tools' },
-    { id: 'champion-upgrade', path: '/tools', titleKey: 'tools_menu.champion_upgrade_title', icon: Trophy, category: 'tools' },
-    { id: 'nexus', path: '/tools', titleKey: 'tools_menu.nexus_title', icon: Sparkles, category: 'tools' },
-    { id: 'gvg', path: '/tools', titleKey: 'tools_menu.gvg_title', icon: Flame, category: 'tools' },
-    { id: 'combat-craft', path: '/tools', titleKey: 'tools_menu.combat_craft_title', icon: Rocket, category: 'tools' },
+    { id: 'fleet-builder', path: '/tools?tab=fleet-builder', titleKey: 'tools_ui.tab_fleet_builder', icon: Swords, category: 'tools' },
+    { id: 'build-time', path: '/tools?tab=build-time', titleKey: 'tools_menu.build_time_title', icon: Hammer, category: 'tools' },
+    { id: 'champion-upgrade', path: '/tools?tab=champion-upgrade', titleKey: 'tools_menu.champion_upgrade_title', icon: Trophy, category: 'tools' },
+    { id: 'nexus', path: '/tools?tab=nexus', titleKey: 'tools_menu.nexus_title', icon: Sparkles, category: 'tools' },
+    { id: 'gvg', path: '/tools?tab=gvg', titleKey: 'tools_menu.gvg_title', icon: Flame, category: 'tools' },
+    { id: 'combat-craft', path: '/tools?tab=combat-craft', titleKey: 'tools_menu.combat_craft_title', icon: Rocket, category: 'tools' },
     { id: 'guild-tool', path: '/guild-tool', titleKey: 'navigation.guild_tool', icon: Crown, category: 'tools' },
     { id: 'gift-codes', path: '/gift-codes', titleKey: 'navigation.gift_codes', icon: Gift, category: 'codes' },
     { id: 'evolutions', path: '/evolutions', titleKey: 'navigation.game_evolutions', icon: Flame, category: 'guides' },
@@ -78,20 +85,22 @@ export default function SearchModal({ isOpen, onClose }) {
             });
         });
 
-        // 2. Champions
-        (heroData || []).forEach((hero) => {
-            const name = t(hero.name, { defaultValue: hero.name });
-            items.push({
-                id: `hero-${hero.name}`,
-                title: name,
-                subtitle: `${hero.tier} Tier · ${hero.role} · ${hero.energyType}`,
-                category: 'champions',
-                icon: Trophy,
-                url: '/champions',
-                badge: `${hero.tier} TIER`,
-                rawSearch: `${name} ${hero.role} ${hero.energyType} ${hero.tier}`.toLowerCase()
+        // 2. Champions (exclude unreleased)
+        (heroData || [])
+            .filter((hero) => !hero.unreleased)
+            .forEach((hero) => {
+                const name = t(hero.name, { defaultValue: hero.name });
+                items.push({
+                    id: `hero-${hero.name}`,
+                    title: name,
+                    subtitle: `${hero.tier} Tier · ${hero.role} · ${hero.energyType}`,
+                    category: 'champions',
+                    icon: Trophy,
+                    url: '/champions',
+                    badge: `${hero.tier} TIER`,
+                    rawSearch: `${name} ${hero.role} ${hero.energyType} ${hero.tier} champion hero`.toLowerCase()
+                });
             });
-        });
 
         // 3. Flagships & Decks
         (shipDecks || []).forEach((deck, idx) => {
@@ -105,7 +114,7 @@ export default function SearchModal({ isOpen, onClose }) {
                 icon: Rocket,
                 url: '/flagships',
                 badge: 'META DECK',
-                rawSearch: `${title} ${desc}`.toLowerCase()
+                rawSearch: `${title} ${desc} flagship deck`.toLowerCase()
             });
         });
 
@@ -136,7 +145,116 @@ export default function SearchModal({ isOpen, onClose }) {
                 icon: tool.icon,
                 url: tool.path,
                 badge: 'TOOL',
-                rawSearch: `${title} tool calculator`.toLowerCase()
+                rawSearch: `${title} tool calculator simulateur builder`.toLowerCase()
+            });
+        });
+
+        // 6. Crew Members (51 Profiles)
+        (CREW_MEMBERS || []).forEach((member) => {
+            const skillName = t(member.skillNameKey, { defaultValue: '' });
+            items.push({
+                id: `crew-${member.id}`,
+                title: member.name,
+                subtitle: `${member.rarity} · ${member.type} · ${member.role}`,
+                category: 'champions',
+                icon: Brain,
+                url: '/champions?tab=crew',
+                badge: `${member.rarity} CREW`,
+                rawSearch: `${member.name} ${member.shortName || ''} ${member.rarity} ${member.type} ${member.role} ${skillName} crew equipage pionnier heroique`.toLowerCase()
+            });
+        });
+
+        // 7. Combat Ships & Escort Craft (12 Craft)
+        (COMBAT_SHIPS || []).forEach((ship) => {
+            items.push({
+                id: `ship-${ship.id}`,
+                title: ship.name,
+                subtitle: `${ship.tier} · ${ship.style} · ${ship.role}`,
+                category: 'flagships',
+                icon: Rocket,
+                url: '/flagships?tab=hangar',
+                badge: `${ship.tier} CRAFT`,
+                rawSearch: `${ship.name} ${ship.style} ${ship.role} ${ship.tier} ${ship.weaponSystem} ${ship.description} combat craft escort vaisseau`.toLowerCase()
+            });
+        });
+
+        // 8. Flagship Systems & Components (5 Components)
+        (FLAGSHIP_COMPONENTS || []).forEach((comp) => {
+            items.push({
+                id: `comp-${comp.id}`,
+                title: comp.name,
+                subtitle: `${comp.slot} System`,
+                category: 'flagships',
+                icon: ShieldCheck,
+                url: '/flagships?tab=hangar',
+                badge: 'FLAGSHIP SYSTEM',
+                rawSearch: `${comp.name} ${comp.slot} ${comp.description} flagship component module systeme`.toLowerCase()
+            });
+        });
+
+        // 9. Weapons & Modules Arsenal (16 Weapons)
+        (WEAPON_SERIES || []).forEach((series) => {
+            const seriesName = t(series.nameKey, { defaultValue: series.id });
+            (series.weapons || []).forEach((weapon) => {
+                const wName = t(weapon.nameKey, { defaultValue: weapon.id });
+                items.push({
+                    id: `weapon-${weapon.id}`,
+                    title: wName,
+                    subtitle: `${seriesName} · ${weapon.tier}`,
+                    category: 'flagships',
+                    icon: Crosshair,
+                    url: '/flagships?tab=hangar',
+                    badge: `${weapon.tier} WEAPON`,
+                    rawSearch: `${wName} ${seriesName} ${weapon.tier} weapon arme arsenal module`.toLowerCase()
+                });
+            });
+        });
+
+        // 10. Personal & Alliance Technologies (42 Techs)
+        (PERSONAL_RESEARCH || []).forEach((tech) => {
+            const name = t(tech.nameKey, { defaultValue: tech.id });
+            const effect = t(tech.effectKey, { defaultValue: '' });
+            items.push({
+                id: `pr-${tech.id}`,
+                title: name,
+                subtitle: `Personal Tech · ${tech.category} · ${tech.tiers} Tiers`,
+                category: 'guides',
+                icon: FlaskConical,
+                url: '/guides?tab=technologies',
+                badge: 'PERSONAL TECH',
+                rawSearch: `${name} ${effect} ${tech.category} personal tech recherche technologie`.toLowerCase()
+            });
+        });
+        (ALLIANCE_RESEARCH || []).forEach((tech) => {
+            const name = t(tech.nameKey, { defaultValue: tech.id });
+            const effect = t(tech.effectKey, { defaultValue: '' });
+            items.push({
+                id: `ar-${tech.id}`,
+                title: name,
+                subtitle: `Alliance Tech · ${tech.category} · ${tech.tiers} Tiers`,
+                category: 'guides',
+                icon: Crown,
+                url: '/guides?tab=technologies',
+                badge: 'ALLIANCE TECH',
+                rawSearch: `${name} ${effect} ${tech.category} alliance guild tech guilde technologie`.toLowerCase()
+            });
+        });
+
+        // 11. Game Codex (45 Chapters)
+        (CODEX_TOPICS || []).forEach((topic) => {
+            const title = t(topic.titleKey, { defaultValue: topic.id });
+            const summary = t(topic.summaryKey, { defaultValue: '' });
+            const details = t(topic.detailsKey, { defaultValue: '' });
+            const catMeta = CODEX_CATEGORIES[topic.category] || CODEX_CATEGORIES.COMBAT;
+            items.push({
+                id: `codex-${topic.id}`,
+                title,
+                subtitle: `Game Codex · ${t(catMeta.labelKey, { defaultValue: topic.category })}`,
+                category: 'guides',
+                icon: BookOpen,
+                url: '/guides?tab=codex',
+                badge: topic.badge || 'CODEX',
+                rawSearch: `${title} ${summary} ${details} ${(topic.tags || []).join(' ')} codex regle mecanique guide`.toLowerCase()
             });
         });
 
@@ -151,7 +269,7 @@ export default function SearchModal({ isOpen, onClose }) {
             if (!matchesCategory) return false;
             if (!cleanQuery) return true;
             return item.rawSearch.includes(cleanQuery);
-        }).slice(0, 12);
+        }).slice(0, 20);
     }, [searchableItems, query, selectedCategory]);
 
     const handleSelect = useCallback((item) => {
