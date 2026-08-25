@@ -1,43 +1,46 @@
-# ♻️ NEW STRATEGIC MANUAL: Economy & Recycling Optimization Guide is Live! 💰
+## 🚀 MASSIVE ENCYCLOPEDIA UPDATE: 51 Crew Members, 12 Combat Ships, Tech Trees & Game Codex!
 
-Hey commanders! @everyone
-
-Got excess Flagship blueprints, surplus Legendary Oath Crystals, or extra ship parts piling up in your storage? Don't let valuable assets collect dust!
-
-We just published a brand-new, comprehensive **Economy & Recycling Optimization Guide** on FGF WIKI to help you convert mid-to-late game surplus into premium tokens and permanent fleet stats!
+Hey everyone! Today marks one of our biggest updates yet to **FGF WIKI**. We've just integrated an enormous amount of deep official game data, mechanics, and interactive tools across the entire platform!
 
 ---
 
-### 📘 WHAT'S INSIDE THE RECYCLING MANUAL
-
-🔄 **Renewal Shop & Frontier Loopback Station**
-> Complete breakdown of eligibility requirements (server age 5+ weeks) and how to earn permanent, non-expiring **Loopback Tokens** from redundant inventory assets.
-
-📦 **Conversion Matrix & Exchange Catalogue**
-> Exactly what can be converted:
-> - **Excess Flagship Blueprints** (from fully maxed flagships)
-> - **Legendary Oath Crystals** (champion recruitment surplus)
-> - **Flagship Components** (surplus progression parts)
-> Convert them into **Appearance Tokens** and exclusive combat cosmetics!
-
-🎨 **Appearance Shop & Monthly Rotations**
-> Rules on monthly catalog refreshes on the 1st of every month, quota resets, and strategic hoarding tips for past event skins and frames.
-
-⚡ **Cosmetic Categories & Passive Fleet Bonuses**
-> Discover why cosmetics matter: **Kill Effects** grant permanent **+2% INT** and select **Avatar Frames** grant permanent **+1% DEF** to ALL your fleets!
-
-📋 **4-Step Inventory Recycling Routine**
-> A clean, actionable monthly checklist: Asset audit ➔ Loopback Token conversion ➔ Monthly Appearance Token quota ➔ Stat-boosting cosmetics priority.
+### 👥 1. Complete Crew Directory (51 Members)
+* **Full Database**: Explore all 51 Mother Ship crew members across Elite, Epic, Legendary, and Mythic (*Salvor Hardin* & *Raych Seldon*).
+* **Dual Roles**: Easily toggle between **Pioneers** (stationed in rooms for huge food/metal/water/research production boosts) and **Heroics** (combat advisers in the Computing Nexus).
+* **Skills & Stationing**: Check every unique passive talent (*Hyperforge*, *Primordial Bloom*, *Overclock Protocol*, *Tactical Precision*, etc.) and optimal facility placement.
 
 ---
 
-### 📖 READ THE FULL GUIDE ON FGF WIKI
+### 🛸 2. 12 Combat Ships Hangar & Style Advantage Triangle
+* **All 12 Ship Models**: Detailed stats and roles for Kinetic, Beam, and Ion across T1, T2, and T3 tiers (*Verdict*, *Energy Piercer*, *Solid-state Conduction*, *Dynamical Topology*, etc.).
+* **The Style Counter Triangle**: Visual breakdown of the **+5% counter damage bonus** (Kinetic beats Ion, Ion beats Beam, Beam beats Kinetic).
+* **Flagship Fitting & Resonance**: Guide to the 5 component slots, Suit Set bonuses, and Prismatic Core empowerment for photon stream visuals.
 
-👉 **https://fgfwiki.com/en/guides/economy-recycling-guide**
-*(Live and fully localized across all 23 supported languages!)*
+---
 
-Optimize your backpack, stack those passive combat stats, and command the stars with style! 🌌🚀
-— HawkTuah
+### ⚔️ 3. Champion TPS Kits & SLG Talents + Champion Armory
+* **Double Kit Breakdown**: Tap on any champion in the tier list to reveal their full **TPS Action Kit** (Active, Ultimate, Passive, Dash) and **SLG Strategic Fleet Talents**.
+* **Champion Weapons**: Complete breakdown of the 16 weapon codes across Series 1xx, 2xx, 3xx, and Firearm EXP Modules (I, II, III).
 
+---
 
+### 🔬 4. Technology & Research Trees
+* **17 Personal Battle Technologies**: Visual tree with all 6 tiers (I to VI) covering general fleet attributes, specialized branches, shipyard speed, and Command Points.
+* **25 Commerce Guild Technologies**: Full breakdown of alliance tech (Raid size, Port siege, Mobilization power, and Garrison defense).
 
+---
+
+### 📖 5. The Official Game Mechanics Codex (148+ Topics)
+* **Instant Search**: Search any galactic rule or system in real time!
+* **Deep Mechanics Explained**: Command Points damage multiplier, Light vs Heavy damage repairs, Home Port respawn & Interstellar Refuge, Trade Expeditions & Piracy vs Allied Investment, and the 5 Stages of Galactic Reputation.
+
+---
+
+### 🛠️ 6. New Interactive Fleet Builder Tool
+* Assemble your dream fleet: 1 Flagship + 3 Champions + Combat Escorts.
+* Real-time calculation of **Style Synergy**, **Damage Matchups (+5% / -5%)**, and tactical viability!
+
+---
+
+🌐 *Available now in all 23 supported languages with zero-lag caching!*
+Check it out on **https://fgfwiki.com** and let us know your feedback! ✨

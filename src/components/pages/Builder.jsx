@@ -5,9 +5,17 @@ import NexusCalculator from "../tools/NexusCalculator";
 import GvGCalculator from "../tools/GvGCalculator";
 import CombatCraftCalculator from "../tools/CombatCraftCalculator";
 import ChampionUpgradeCalculator from "../tools/ChampionUpgradeCalculator";
+import FleetBuilder from "../tools/FleetBuilder";
 
 // ── Tile icons (inline SVG, gold stroke, line-art) ──
 const ICONS = {
+    'fleet-builder': (
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M32 4l12 24H20L32 4z" />
+            <path d="M20 28l-8 16 12-4 8 16 8-16 12 4-8-16" />
+            <circle cx="32" cy="24" r="3" />
+        </svg>
+    ),
     'build-time': (
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="10" y="20" width="44" height="36" rx="1" />
@@ -48,6 +56,7 @@ const ICONS = {
 };
 
 const TOOLS = [
+    { id: 'fleet-builder', titleKey: 'tools_ui.tab_fleet_builder', descKey: 'tools_ui.tile_fleet_builder_desc' },
     { id: 'build-time', titleKey: 'tools_ui.tab_build_time', descKey: 'tools_ui.tile_build_time_desc' },
     { id: 'champion-upgrade', titleKey: 'tools_ui.tab_champion_upgrade', descKey: 'tools_ui.tile_champion_upgrade_desc' },
     { id: 'nexus', titleKey: 'tools_ui.tab_nexus', descKey: 'tools_ui.tile_nexus_desc' },
@@ -56,6 +65,7 @@ const TOOLS = [
 ];
 
 const CALCULATORS = {
+    'fleet-builder': FleetBuilder,
     'build-time': BuildTimeCalculator,
     'champion-upgrade': ChampionUpgradeCalculator,
     'nexus': NexusCalculator,

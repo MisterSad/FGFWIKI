@@ -1,15 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { tips } from '../../data/gameData';
 import TipCard from '../common/TipCard';
 import CommentSection from '../common/CommentSection';
-import { BookOpen, Swords, Coins, Lightbulb, ArrowLeft, Shield, Home, Crown, Users, Calendar, Trophy, Heart, Gift, Star, Sparkles, MessageSquare, AlertTriangle, CheckCircle, ArrowUpRight } from 'lucide-react';
+import { BookOpen, Swords, Coins, Lightbulb, ArrowLeft, Shield, Home, Crown, Users, Calendar, Trophy, Heart, Gift, Star, Sparkles, MessageSquare, AlertTriangle, CheckCircle, ArrowUpRight, Search, Zap, Crosshair, TrendingUp, Brain, Hammer, ChevronDown, ChevronUp } from 'lucide-react';
+import { PERSONAL_RESEARCH, PERSONAL_RESEARCH_CATEGORIES, ALLIANCE_RESEARCH, ALLIANCE_RESEARCH_CATEGORIES } from '../../data/researchData';
+import { CODEX_CATEGORIES, CODEX_TOPICS } from '../../data/gameCodexData';
 import { useTranslation } from 'react-i18next';
 
 export default function Guides() {
     const { t, i18n } = useTranslation();
     const { guideId } = useParams();
     const navigate = useNavigate();
+
+    // Sub tabs
+    const [activeGuideTab, setActiveGuideTab] = useState('guides'); // 'guides', 'technologies', 'codex'
+    const [techBranch, setTechBranch] = useState('personal'); // 'personal', 'alliance'
+    const [selectedTechCat, setSelectedTechCat] = useState('ALL');
+    
+    // Codex search & filter
+    const [codexSearch, setCodexSearch] = useState('');
+    const [selectedCodexCat, setSelectedCodexCat] = useState('ALL');
+    const [expandedTopicId, setExpandedTopicId] = useState(null);
 
     const selectedTip = guideId ? tips.find(tip => String(tip.id) === guideId && tip.category !== 'news') : null;
 
@@ -1128,6 +1140,20 @@ export default function Guides() {
         );
     }
 
+        // Filtered Research
+    const filteredPersonalResearch = PERSONAL_RESEARCH.filter(r => selectedTechCat === 'ALL' || r.category === selectedTechCat);
+    const filteredAllianceResearch = ALLIANCE_RESEARCH.filter(r => selectedTechCat === 'ALL' || r.category === selectedTechCat);
+
+    // Filtered Codex Topics
+    const filteredCodexTopics = CODEX_TOPICS.filter(topic => {
+        const matchesCat = selectedCodexCat === 'ALL' || topic.category === selectedCodexCat;
+        const matchesSearch = !codexSearch || 
+            t(topic.titleKey).toLowerCase().includes(codexSearch.toLowerCase()) ||
+            t(topic.summaryKey).toLowerCase().includes(codexSearch.toLowerCase()) ||
+            topic.tags.some(tag => tag.toLowerCase().includes(codexSearch.toLowerCase()));
+        return matchesCat && matchesSearch;
+    });
+
     return (
         <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', paddingBottom: '4rem', paddingTop: '2rem' }}>
             {/* Header */}
@@ -1148,25 +1174,314 @@ export default function Guides() {
                 </p>
             </div>
 
-            <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                gap: '1.5rem',
-                alignItems: 'stretch'
-            }}>
-                {[...tips]
-                    .filter(tip => tip.hasDetails && tip.category !== 'news')
-                    .sort((a, b) => new Date(b.publishDate || 0) - new Date(a.publishDate || 0))
-                    .map(tip => (
-                        <TipCard
-                            key={tip.id}
-                            tip={{
-                                ...tip,
-                                onClick: () => tip.hasDetails && navigate(`/guides/${tip.id}`)
-                            }}
-                        />
-                    ))}
+            {/* Sub-tab Navigation */}
+            <div className="sub-tabs-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', marginBottom: '2rem' }}>
+                <button
+                    className={`sub-tab-button ${activeGuideTab === 'guides' ? 'active' : ''}`}
+                    onClick={() => setActiveGuideTab('guides')}
+                >
+                    <BookOpen size={16} style={{ marginRight: '6px' }} /> Strategic Manuals
+                </button>
+                <button
+                    className={`sub-tab-button ${activeGuideTab === 'technologies' ? 'active' : ''}`}
+                    onClick={() => { setActiveGuideTab('technologies'); setSelectedTechCat('ALL'); }}
+                >
+                    <Zap size={16} style={{ marginRight: '6px' }} /> {t('navigation.technologies')}
+                </button>
+                <button
+                    className={`sub-tab-button ${activeGuideTab === 'codex' ? 'active' : ''}`}
+                    onClick={() => setActiveGuideTab('codex')}
+                >
+                    <Sparkles size={16} style={{ marginRight: '6px' }} /> {t('navigation.codex')}
+                </button>
             </div>
+
+            {/* 1. STRATEGIC GUIDES CARDS */}
+            {activeGuideTab === 'guides' && (
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gap: '1.5rem',
+                    alignItems: 'stretch'
+                }}>
+                    {[...tips]
+                        .filter(tip => tip.hasDetails && tip.category !== 'news')
+                        .sort((a, b) => new Date(b.publishDate || 0) - new Date(a.publishDate || 0))
+                        .map(tip => (
+                            <TipCard
+                                key={tip.id}
+                                tip={{
+                                    ...tip,
+                                    onClick: () => tip.hasDetails && navigate(`/guides/${tip.id}`)
+                                }}
+                            />
+                        ))}
+                </div>
+            )}
+
+            {/* 2. TECHNOLOGIES & TECH TREES */}
+            {activeGuideTab === 'technologies' && (
+                <div className="reveal" style={{ marginBottom: '4rem' }}>
+                    
+                    {/* Header Banner */}
+                    <div className="card" style={{ padding: '1.5rem', marginBottom: '1.5rem', borderLeft: '4px solid var(--gold)' }}>
+                        <h3 style={{ margin: '0 0 0.5rem', color: 'var(--gold-bright)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <Zap size={24} /> {t('research.title')}
+                        </h3>
+                        <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                            {t('research.subtitle')}
+                        </p>
+                    </div>
+
+                    {/* Personal vs Alliance Switcher */}
+                    <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', justifyContent: 'center' }}>
+                        <button
+                            type="button"
+                            onClick={() => { setTechBranch('personal'); setSelectedTechCat('ALL'); }}
+                            style={{
+                                padding: '0.75rem 1.5rem',
+                                borderRadius: '4px',
+                                border: techBranch === 'personal' ? '2px solid var(--gold)' : '1px solid var(--border)',
+                                background: techBranch === 'personal' ? 'rgba(201, 168, 76, 0.15)' : 'var(--bg-surface)',
+                                color: techBranch === 'personal' ? 'var(--gold-bright)' : 'var(--text-dim)',
+                                fontWeight: 'bold',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            {t('research.tab_personal')}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => { setTechBranch('alliance'); setSelectedTechCat('ALL'); }}
+                            style={{
+                                padding: '0.75rem 1.5rem',
+                                borderRadius: '4px',
+                                border: techBranch === 'alliance' ? '2px solid var(--accent-teal)' : '1px solid var(--border)',
+                                background: techBranch === 'alliance' ? 'rgba(78, 205, 196, 0.15)' : 'var(--bg-surface)',
+                                color: techBranch === 'alliance' ? 'var(--accent-teal)' : 'var(--text-dim)',
+                                fontWeight: 'bold',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            {t('research.tab_alliance')}
+                        </button>
+                    </div>
+
+                    {/* Category Filter Pills */}
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem', justifyContent: 'center' }}>
+                        <button
+                            type="button"
+                            onClick={() => setSelectedTechCat('ALL')}
+                            style={{
+                                padding: '0.4rem 0.8rem',
+                                borderRadius: '4px',
+                                border: selectedTechCat === 'ALL' ? '1px solid #fff' : '1px solid var(--border)',
+                                background: selectedTechCat === 'ALL' ? 'var(--bg-void)' : 'transparent',
+                                color: selectedTechCat === 'ALL' ? '#fff' : 'var(--text-dim)',
+                                fontSize: '0.85rem',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            All Branches
+                        </button>
+                        {Object.keys(techBranch === 'personal' ? PERSONAL_RESEARCH_CATEGORIES : ALLIANCE_RESEARCH_CATEGORIES).map(catKey => {
+                            const catMeta = (techBranch === 'personal' ? PERSONAL_RESEARCH_CATEGORIES : ALLIANCE_RESEARCH_CATEGORIES)[catKey];
+                            return (
+                                <button
+                                    key={catKey}
+                                    type="button"
+                                    onClick={() => setSelectedTechCat(catKey)}
+                                    style={{
+                                        padding: '0.4rem 0.8rem',
+                                        borderRadius: '4px',
+                                        border: selectedTechCat === catKey ? `1px solid ${catMeta.color}` : '1px solid var(--border)',
+                                        background: selectedTechCat === catKey ? 'var(--bg-surface)' : 'transparent',
+                                        color: selectedTechCat === catKey ? catMeta.color : 'var(--text-dim)',
+                                        fontSize: '0.85rem',
+                                        cursor: 'pointer',
+                                        fontWeight: 'bold'
+                                    }}
+                                >
+                                    {t(catMeta.labelKey)}
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Research Tech Cards Grid */}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
+                        {(techBranch === 'personal' ? filteredPersonalResearch : filteredAllianceResearch).map(item => {
+                            const catMap = techBranch === 'personal' ? PERSONAL_RESEARCH_CATEGORIES : ALLIANCE_RESEARCH_CATEGORIES;
+                            const catMeta = catMap[item.category] || catMap.GENERAL;
+
+                            return (
+                                <div
+                                    key={item.id}
+                                    className="card"
+                                    style={{
+                                        padding: '1.2rem',
+                                        background: 'var(--bg-void)',
+                                        border: `1px solid ${catMeta.color}`,
+                                        borderLeft: `4px solid ${catMeta.color}`
+                                    }}
+                                >
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                                        <span style={{ fontSize: '0.8rem', color: catMeta.color, fontWeight: 'bold' }}>
+                                            #{item.num} · {t(catMeta.labelKey)}
+                                        </span>
+                                        <span style={{ fontSize: '0.75rem', padding: '1px 6px', borderRadius: '3px', background: 'var(--bg-surface)', color: 'var(--text-dim)' }}>
+                                            {item.tiers} {t('research.tiers_label')} (I-{item.tiers === 6 ? 'VI' : (item.tiers === 5 ? 'V' : (item.tiers === 3 ? 'III' : 'I'))})
+                                        </span>
+                                    </div>
+
+                                    <h4 style={{ margin: '0 0 0.4rem', fontSize: '1.15rem', color: '#fff' }}>
+                                        {t(item.nameKey)}
+                                    </h4>
+
+                                    <div style={{ fontSize: '0.85rem', color: 'var(--accent-teal)', fontWeight: 'bold', marginBottom: '0.4rem' }}>
+                                        ★ {t(item.effectKey)}
+                                    </div>
+
+                                    <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: '1.4' }}>
+                                        {t(item.descKey)}
+                                    </p>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            )}
+
+            {/* 3. GAME MECHANICS CODEX (148+ TOPICS) */}
+            {activeGuideTab === 'codex' && (
+                <div className="reveal" style={{ marginBottom: '4rem' }}>
+                    
+                    {/* Header Banner */}
+                    <div className="card" style={{ padding: '1.5rem', marginBottom: '1.5rem', borderLeft: '4px solid #ef4444' }}>
+                        <h3 style={{ margin: '0 0 0.5rem', color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <Sparkles size={24} /> {t('codex.title')}
+                        </h3>
+                        <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                            {t('codex.subtitle')}
+                        </p>
+                    </div>
+
+                    {/* Search & Category filter */}
+                    <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '4px', border: '1px solid var(--border)', marginBottom: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        
+                        {/* Search Input */}
+                        <div style={{ position: 'relative' }}>
+                            <Search size={16} style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: '10px', color: 'var(--text-dim)' }} />
+                            <input
+                                type="text"
+                                value={codexSearch}
+                                onChange={(e) => setCodexSearch(e.target.value)}
+                                placeholder={t('codex.search_placeholder')}
+                                style={{
+                                    width: '100%',
+                                    padding: '0.75rem 0.75rem 0.75rem 2.4rem',
+                                    borderRadius: '4px',
+                                    background: 'var(--bg-void)',
+                                    border: '1px solid var(--border)',
+                                    color: '#fff',
+                                    fontSize: '0.95rem'
+                                }}
+                            />
+                        </div>
+
+                        {/* Category Pills */}
+                        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <button
+                                type="button"
+                                onClick={() => setSelectedCodexCat('ALL')}
+                                style={{
+                                    padding: '0.4rem 0.8rem',
+                                    borderRadius: '4px',
+                                    border: selectedCodexCat === 'ALL' ? '1px solid var(--gold)' : '1px solid var(--border)',
+                                    background: selectedCodexCat === 'ALL' ? 'rgba(201, 168, 76, 0.15)' : 'var(--bg-void)',
+                                    color: selectedCodexCat === 'ALL' ? 'var(--gold-bright)' : 'var(--text-dim)',
+                                    fontSize: '0.85rem',
+                                    cursor: 'pointer',
+                                    fontWeight: 'bold'
+                                }}
+                            >
+                                {t('codex.filter_all_cats')}
+                            </button>
+                            {Object.keys(CODEX_CATEGORIES).map(catKey => {
+                                const catMeta = CODEX_CATEGORIES[catKey];
+                                return (
+                                    <button
+                                        key={catKey}
+                                        type="button"
+                                        onClick={() => setSelectedCodexCat(catKey)}
+                                        style={{
+                                            padding: '0.4rem 0.8rem',
+                                            borderRadius: '4px',
+                                            border: selectedCodexCat === catKey ? `1px solid ${catMeta.color}` : '1px solid var(--border)',
+                                            background: selectedCodexCat === catKey ? 'var(--bg-surface)' : 'var(--bg-void)',
+                                            color: selectedCodexCat === catKey ? catMeta.color : 'var(--text-dim)',
+                                            fontSize: '0.85rem',
+                                            cursor: 'pointer',
+                                            fontWeight: 'bold'
+                                        }}
+                                    >
+                                        {t(catMeta.labelKey)}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* Codex Articles List */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        {filteredCodexTopics.map(topic => {
+                            const isExpanded = expandedTopicId === topic.id;
+                            const catMeta = CODEX_CATEGORIES[topic.category] || CODEX_CATEGORIES.COMBAT;
+
+                            return (
+                                <div
+                                    key={topic.id}
+                                    className="card"
+                                    style={{
+                                        padding: '1.2rem',
+                                        background: 'var(--bg-void)',
+                                        border: `1px solid ${catMeta.color}`,
+                                        borderLeft: `4px solid ${catMeta.color}`,
+                                        cursor: 'pointer'
+                                    }}
+                                    onClick={() => setExpandedTopicId(isExpanded ? null : topic.id)}
+                                >
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                                            <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: '4px', background: catMeta.color, color: '#000', fontWeight: 'bold' }}>
+                                                {topic.badge}
+                                            </span>
+                                            <h4 style={{ margin: 0, fontSize: '1.15rem', color: '#fff' }}>
+                                                {t(topic.titleKey)}
+                                            </h4>
+                                        </div>
+                                        <div style={{ color: 'var(--text-dim)' }}>
+                                            {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                                        </div>
+                                    </div>
+
+                                    <p style={{ margin: '0.5rem 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.5' }}>
+                                        {t(topic.summaryKey)}
+                                    </p>
+
+                                    {isExpanded && (
+                                        <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border)', background: 'var(--bg-surface)', padding: '1rem', borderRadius: '4px' }}>
+                                            <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                                                {t(topic.detailsKey)}
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
