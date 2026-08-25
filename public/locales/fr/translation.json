@@ -2139,7 +2139,7 @@
         "lh_gov_title": "Gouvernance Multi-Tenant & Isolation des Membres",
         "lh_gov_desc": "Connectivité inter-tenants avec un contrôle d'accès strict basé sur les rôles.",
         "lh_gov_f1_title": "Couverture Multi-Tenant Uniforme",
-        "lh_gov_f1_desc": "Accessible sans friction à tous les leaders vérifiés de tous les tenants de guilde (ALPHA, BABE, CLAW, DEMO, EXPO, FED, OMEGA, SEN, YARR, etc.).",
+        "lh_gov_f1_desc": "Accessible sans friction à tous les leaders vérifiés de n'importe quel espace de guilde et serveur, quelle que soit la taille de l'alliance.",
         "lh_gov_f2_title": "Quarantaine Stricte des Membres",
         "lh_gov_f2_desc": "Les membres standard (rôle 'member') restent cantonnés à leur Portail Joueur avec zéro accès direct aux communications de commandement.",
         "lh_gov_f3_title": "Modération & Sécurité des Leaders",

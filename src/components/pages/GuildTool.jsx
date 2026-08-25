@@ -627,7 +627,7 @@ export default function GuildTool() {
                                     <div className="gt-treaty-mock-head">
                                         <div className="gt-treaty-mock-meta">
                                             <Scroll size={16} className="gt-icon-gold" />
-                                            <span>Bilateral Treaty #104-108</span>
+                                            <span>Bilateral Treaty #402</span>
                                         </div>
                                         <div className="gt-treaty-mock-status">
                                             <CheckCheck size={14} />
@@ -636,7 +636,7 @@ export default function GuildTool() {
                                     </div>
 
                                     <h4 className="gt-treaty-mock-title">
-                                        Treaty between [ALPHA] (Server 104) & [OMEGA] (Server 108)
+                                        Treaty between [Guild A] (Server X) & [Guild B] (Server Y)
                                     </h4>
 
                                     <div className="gt-treaty-clauses">
@@ -658,7 +658,7 @@ export default function GuildTool() {
                                         <div className="gt-sig-row">
                                             <div className="gt-sig-leader">
                                                 <Crown size={14} className="gt-icon-gold" />
-                                                <span>Master_Alpha (Server 104)</span>
+                                                <span>Leader_A (Server X)</span>
                                             </div>
                                             <div className="gt-sig-badge signed">
                                                 <CheckCircle2 size={13} />
@@ -668,7 +668,7 @@ export default function GuildTool() {
                                         <div className="gt-sig-row">
                                             <div className="gt-sig-leader">
                                                 <Crown size={14} className="gt-icon-gold" />
-                                                <span>Master_Omega (Server 108)</span>
+                                                <span>Leader_B (Server Y)</span>
                                             </div>
                                             <div className="gt-sig-badge signed">
                                                 <CheckCircle2 size={13} />

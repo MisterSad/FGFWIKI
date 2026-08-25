@@ -27,7 +27,7 @@ Here is everything unlocked for all guilds 👇
 * **Blind Ciphertext Relay**: Zero-Knowledge architecture — neither the database nor server admins can read your tactical communications!
 
 ## 🛡️ Multi-Tenant Zero-Trust Governance
-* **Full Multi-Tenant Coverage**: Seamlessly open to all verified leaders across all guild tenants (`ALPHA`, `BABE`, `CLAW`, `DEMO`, `EXPO`, `FED`, `OMEGA`, `SEN`, `YARR`, etc.).
+* **Full Multi-Tenant Coverage**: Seamlessly open to all verified leaders across all active guild spaces, servers, and alliances.
 * **Member Isolation**: Standard guild members remain strictly quarantined in their Player Portal with zero direct access to leader chat or treaty tables.
 
 ---
