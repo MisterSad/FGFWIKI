@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Amiral Gemisi Meta Desteleri",
         "desc": "Kinetik, Işın ve İyon amiral gemisi konfigürasyonları için optimize edilmiş filo ve şampiyon sinerjileri."
+    },
+    "styles": {
+        "kinetic": "Kinetik",
+        "beam": "Işın",
+        "ion": "İyon",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

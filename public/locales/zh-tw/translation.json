@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "旗艦主流陣容配置",
         "desc": "針對動能、光束和離子旗艦配置最佳化的頂級艦隊與英雄協同陣容。"
+    },
+    "styles": {
+        "kinetic": "動能",
+        "beam": "光束",
+        "ion": "離子",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

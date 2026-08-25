@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Lippulaivojen Metapakit",
         "desc": "Parhaat laivasto- ja mestarisynergiat kineettisille, säde- ja ionilippulaivoille."
+    },
+    "styles": {
+        "kinetic": "Kineettinen",
+        "beam": "Sädelaser",
+        "ion": "Ioni",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

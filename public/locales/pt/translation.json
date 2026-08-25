@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Decks Meta de Naves Capitânias",
         "desc": "Composições de frota e sinergias de campeões otimizadas para configurações Cinéticas, de Feixe e Iônicas."
+    },
+    "styles": {
+        "kinetic": "Cinético",
+        "beam": "Rajada",
+        "ion": "Íon",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

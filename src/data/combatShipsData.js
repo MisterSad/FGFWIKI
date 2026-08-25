@@ -4,7 +4,7 @@
 export const STYLES = {
   KINETIC: {
     id: 'kinetic',
-    labelKey: 'styles.kinetic',
+    labelKey: 'common.kinetic',
     color: '#f59e0b',
     beats: 'ion',
     weakTo: 'beam',
@@ -13,7 +13,7 @@ export const STYLES = {
   },
   BEAM: {
     id: 'beam',
-    labelKey: 'styles.beam',
+    labelKey: 'common.beam',
     color: 'var(--accent-teal, #4ECDC4)',
     beats: 'kinetic',
     weakTo: 'ion',
@@ -22,7 +22,7 @@ export const STYLES = {
   },
   ION: {
     id: 'ion',
-    labelKey: 'styles.ion',
+    labelKey: 'common.ion',
     color: 'var(--accent-blue, #60A5FA)',
     beats: 'beam',
     weakTo: 'kinetic',

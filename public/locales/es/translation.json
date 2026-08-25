@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Mazos Meta de Naves Insignia",
         "desc": "Composiciones de flota y sinergias de campeones optimizadas para naves insignia Cinéticas, de Rayo e Iónicas."
+    },
+    "styles": {
+        "kinetic": "Cinética",
+        "beam": "Rayo",
+        "ion": "Ión",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

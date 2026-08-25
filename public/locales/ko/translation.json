@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "기함 메타 덱 구성",
         "desc": "키네틱, 빔, 이온 기함에 최적화된 최상위 함대 및 챔피언 시너지 덱."
+    },
+    "styles": {
+        "kinetic": "키네틱",
+        "beam": "빔",
+        "ion": "이온",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

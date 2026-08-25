@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "تشكيلات السفن الرائدة المتصدرة",
         "desc": "أفضل تشكيلات الأساطيل وتناغم الأبطال المخصصة للسفن الحركية والشعاعية والأيونية."
+    },
+    "styles": {
+        "kinetic": "حركي",
+        "beam": "شعاع",
+        "ion": "أيون",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

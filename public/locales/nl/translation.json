@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Vlaggenschip Meta Decks",
         "desc": "Optimale vloot- en kampioensynergieën voor kinetische, straal- en ionenvlaggenschepen."
+    },
+    "styles": {
+        "kinetic": "Kinetisch",
+        "beam": "Straal",
+        "ion": "Ionisch",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Мета-Колоды Флагманов",
         "desc": "Лучшие составы флота и синергии чемпионов для кинетических, лучевых и ионных флагманов."
+    },
+    "styles": {
+        "kinetic": "Кинетический",
+        "beam": "Фотонный",
+        "ion": "Ионный",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

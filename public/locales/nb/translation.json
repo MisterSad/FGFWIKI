@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Flaggskip Meta-Dekk",
         "desc": "Beste flåtekombinasjoner og heltesynergier for kinetiske, stråle- og ioneflaggskip."
+    },
+    "styles": {
+        "kinetic": "Kinetisk",
+        "beam": "Stråle",
+        "ion": "Ion",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

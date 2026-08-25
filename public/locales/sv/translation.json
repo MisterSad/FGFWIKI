@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Flaggskepps-Meta-Däck",
         "desc": "Bästa flottkombinationer och hjältesynergier optimerade för kinetiska, strål- och jonflaggsskepp."
+    },
+    "styles": {
+        "kinetic": "Kinetisk",
+        "beam": "Stråle",
+        "ion": "Jon",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

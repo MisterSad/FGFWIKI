@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Mazzi Meta Navi Ammiraglie",
         "desc": "Composizioni di flotta e sinergie di campioni ottimizzate per ammiraglie Cinetiche, a Raggio e Ioniche."
+    },
+    "styles": {
+        "kinetic": "Cinetica",
+        "beam": "Raggio",
+        "ion": "Ionica",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

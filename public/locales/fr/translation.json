@@ -2917,5 +2917,13 @@
     "flagship_decks": {
         "title": "Decks Méta Vaisseaux Amiraux",
         "desc": "Compositions de flotte et synergies de champions optimisées pour les configurations de vaisseaux amiraux Cinétiques, Faisceau et Ioniques."
+    },
+    "styles": {
+        "kinetic": "Cinétique",
+        "beam": "Faisceau",
+        "ion": "Ionique",
+        "kinetic_desc": "Armement cinétique spécialisé dans les dégâts balistiques et d'impact lourd.",
+        "beam_desc": "Technologie de faisceau laser focalisée sur la fusion soutenue des boucliers.",
+        "ion_desc": "Perturbation par particules ioniques conçue pour neutraliser les systèmes électroniques."
     }
 }

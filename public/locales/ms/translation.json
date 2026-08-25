@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Dek Meta Kapal Utama",
         "desc": "Susunan armada dan sinergi wira terbaik untuk konfigurasi kapal kinetik, alur, dan ion."
+    },
+    "styles": {
+        "kinetic": "Kinetik",
+        "beam": "Pancaran",
+        "ion": "Ion",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Bộ Đội Hình Soái Hạm Meta",
         "desc": "Đội hình hạm đội và kết hợp tướng tối ưu cho soái hạm Động Năng, Tia Năng Lượng và Ion."
+    },
+    "styles": {
+        "kinetic": "Động Năng",
+        "beam": "Quang Tiễn",
+        "ion": "Ion",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "旗艦メタ編成デッキ",
         "desc": "実体弾、ビーム、イオンの旗艦タイプに最適化された最強艦隊とチャンピオンのシナジー編成。"
+    },
+    "styles": {
+        "kinetic": "実弾",
+        "beam": "ビーム",
+        "ion": "イオン",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

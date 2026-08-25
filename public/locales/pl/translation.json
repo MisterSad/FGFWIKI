@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Talie Meta Okrętów Flagowych",
         "desc": "Optymalne kompozycje floty i synergii czempionów dla konfiguracji Kinetycznych, Promieniowych i Jonowych."
+    },
+    "styles": {
+        "kinetic": "Kinetyczny",
+        "beam": "Laserowy",
+        "ion": "Jonowy",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }

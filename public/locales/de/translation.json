@@ -2919,5 +2919,13 @@
     "flagship_decks": {
         "title": "Flaggschiff-Meta-Decks",
         "desc": "Optimale Flotten- und Champion-Synergie-Decks für Kinetik-, Strahl- und Ionen-Flaggschiffe."
+    },
+    "styles": {
+        "kinetic": "Kinetik",
+        "beam": "Strahlen",
+        "ion": "Ionen",
+        "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
+        "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
+        "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
     }
 }
