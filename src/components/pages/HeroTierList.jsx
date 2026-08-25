@@ -334,11 +334,19 @@ export default function ChampionsGuide() {
                     </div>
 
                     {/* Filters bar */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem', background: 'var(--bg-surface)', padding: '1rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
-                        
-                        {/* Search Input */}
-                        <div style={{ position: 'relative', flex: '1 1 200px' }}>
-                            <Search size={16} style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: '10px', color: 'var(--text-dim)' }} />
+                    <div style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '1rem',
+                        marginBottom: '1.5rem',
+                        background: 'var(--bg-surface)',
+                        padding: '1.25rem',
+                        borderRadius: '4px',
+                        border: '1px solid var(--border)'
+                    }}>
+                        {/* Search Input full width */}
+                        <div style={{ position: 'relative', width: '100%' }}>
+                            <Search size={18} style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: '12px', color: 'var(--text-dim)' }} />
                             <input
                                 type="text"
                                 value={crewSearch}
@@ -346,60 +354,69 @@ export default function ChampionsGuide() {
                                 placeholder={t('crew.search_placeholder')}
                                 style={{
                                     width: '100%',
-                                    padding: '0.6rem 0.6rem 0.6rem 2.2rem',
+                                    boxSizing: 'border-box',
+                                    padding: '0.75rem 0.75rem 0.75rem 2.5rem',
                                     borderRadius: '4px',
                                     background: 'var(--bg-void)',
                                     border: '1px solid var(--border)',
                                     color: '#fff',
-                                    fontSize: '0.9rem'
+                                    fontSize: '0.95rem',
+                                    outline: 'none'
                                 }}
                             />
                         </div>
 
-                        {/* Type Filter */}
-                        <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            {['ALL', 'PIONEER', 'HEROIC'].map(tp => (
-                                <button
-                                    key={tp}
-                                    type="button"
-                                    onClick={() => setCrewTypeFilter(tp)}
-                                    style={{
-                                        padding: '0.5rem 0.8rem',
-                                        borderRadius: '4px',
-                                        border: crewTypeFilter === tp ? '1px solid var(--gold)' : '1px solid var(--border)',
-                                        background: crewTypeFilter === tp ? 'rgba(201, 168, 76, 0.15)' : 'var(--bg-void)',
-                                        color: crewTypeFilter === tp ? 'var(--gold-bright)' : 'var(--text-dim)',
-                                        fontSize: '0.85rem',
-                                        cursor: 'pointer',
-                                        fontWeight: 'bold'
-                                    }}
-                                >
-                                    {tp === 'ALL' ? t('crew.filter_all_types') : (tp === 'PIONEER' ? t('crew.type_pioneer') : t('crew.type_heroic'))}
-                                </button>
-                            ))}
-                        </div>
+                        {/* Filters Row (Role Types & Rarities) */}
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', justifyContent: 'space-between', alignItems: 'center' }}>
+                            {/* Type Filter */}
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontWeight: 'bold' }}>{t('crew.filter_type_label', 'Role')}:</span>
+                                {['ALL', 'PIONEER', 'HEROIC'].map(tp => (
+                                    <button
+                                        key={tp}
+                                        type="button"
+                                        onClick={() => setCrewTypeFilter(tp)}
+                                        style={{
+                                            padding: '0.45rem 0.9rem',
+                                            borderRadius: '4px',
+                                            border: crewTypeFilter === tp ? '1px solid var(--gold)' : '1px solid var(--border)',
+                                            background: crewTypeFilter === tp ? 'rgba(201, 168, 76, 0.15)' : 'var(--bg-void)',
+                                            color: crewTypeFilter === tp ? 'var(--gold-bright)' : 'var(--text-dim)',
+                                            fontSize: '0.85rem',
+                                            cursor: 'pointer',
+                                            fontWeight: 'bold',
+                                            transition: 'all 0.2s ease'
+                                        }}
+                                    >
+                                        {tp === 'ALL' ? t('crew.filter_all_types') : (tp === 'PIONEER' ? `⚙️ ${t('crew.type_pioneer')}` : `⚔️ ${t('crew.type_heroic')}`)}
+                                    </button>
+                                ))}
+                            </div>
 
-                        {/* Rarity Filter */}
-                        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                            {['ALL', 'ELITE', 'EPIC', 'LEGENDARY', 'MYTHIC'].map(rar => (
-                                <button
-                                    key={rar}
-                                    type="button"
-                                    onClick={() => setCrewRarityFilter(rar)}
-                                    style={{
-                                        padding: '0.5rem 0.7rem',
-                                        borderRadius: '4px',
-                                        border: crewRarityFilter === rar ? `1px solid ${CREW_RARITIES[rar]?.color || 'var(--gold)'}` : '1px solid var(--border)',
-                                        background: crewRarityFilter === rar ? (CREW_RARITIES[rar]?.bg || 'rgba(201, 168, 76, 0.15)') : 'var(--bg-void)',
-                                        color: crewRarityFilter === rar ? (CREW_RARITIES[rar]?.color || '#fff') : 'var(--text-dim)',
-                                        fontSize: '0.85rem',
-                                        cursor: 'pointer',
-                                        fontWeight: 'bold'
-                                    }}
-                                >
-                                    {rar === 'ALL' ? t('crew.filter_all_rarities') : t(CREW_RARITIES[rar].labelKey)}
-                                </button>
-                            ))}
+                            {/* Rarity Filter */}
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontWeight: 'bold' }}>{t('crew.filter_rarity_label', 'Rarity')}:</span>
+                                {['ALL', 'ELITE', 'EPIC', 'LEGENDARY', 'MYTHIC'].map(rar => (
+                                    <button
+                                        key={rar}
+                                        type="button"
+                                        onClick={() => setCrewRarityFilter(rar)}
+                                        style={{
+                                            padding: '0.45rem 0.8rem',
+                                            borderRadius: '4px',
+                                            border: crewRarityFilter === rar ? `1px solid ${CREW_RARITIES[rar]?.color || 'var(--gold)'}` : '1px solid var(--border)',
+                                            background: crewRarityFilter === rar ? (CREW_RARITIES[rar]?.bg || 'rgba(201, 168, 76, 0.15)') : 'var(--bg-void)',
+                                            color: crewRarityFilter === rar ? (CREW_RARITIES[rar]?.color || '#fff') : 'var(--text-dim)',
+                                            fontSize: '0.85rem',
+                                            cursor: 'pointer',
+                                            fontWeight: 'bold',
+                                            transition: 'all 0.2s ease'
+                                        }}
+                                    >
+                                        {rar === 'ALL' ? t('crew.filter_all_rarities') : t(CREW_RARITIES[rar].labelKey)}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     </div>
 

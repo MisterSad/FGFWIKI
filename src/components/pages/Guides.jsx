@@ -1367,11 +1367,19 @@ export default function Guides() {
                     </div>
 
                     {/* Search & Category filter */}
-                    <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '4px', border: '1px solid var(--border)', marginBottom: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        
+                    <div style={{
+                        background: 'var(--bg-surface)',
+                        padding: '1.25rem',
+                        borderRadius: '4px',
+                        border: '1px solid var(--border)',
+                        marginBottom: '1.5rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '1rem'
+                    }}>
                         {/* Search Input */}
-                        <div style={{ position: 'relative' }}>
-                            <Search size={16} style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: '10px', color: 'var(--text-dim)' }} />
+                        <div style={{ position: 'relative', width: '100%' }}>
+                            <Search size={18} style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: '12px', color: 'var(--text-dim)' }} />
                             <input
                                 type="text"
                                 value={codexSearch}
@@ -1379,30 +1387,33 @@ export default function Guides() {
                                 placeholder={t('codex.search_placeholder')}
                                 style={{
                                     width: '100%',
-                                    padding: '0.75rem 0.75rem 0.75rem 2.4rem',
+                                    boxSizing: 'border-box',
+                                    padding: '0.75rem 0.75rem 0.75rem 2.5rem',
                                     borderRadius: '4px',
                                     background: 'var(--bg-void)',
                                     border: '1px solid var(--border)',
                                     color: '#fff',
-                                    fontSize: '0.95rem'
+                                    fontSize: '0.95rem',
+                                    outline: 'none'
                                 }}
                             />
                         </div>
 
                         {/* Category Pills */}
-                        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                             <button
                                 type="button"
                                 onClick={() => setSelectedCodexCat('ALL')}
                                 style={{
-                                    padding: '0.4rem 0.8rem',
+                                    padding: '0.45rem 0.9rem',
                                     borderRadius: '4px',
                                     border: selectedCodexCat === 'ALL' ? '1px solid var(--gold)' : '1px solid var(--border)',
                                     background: selectedCodexCat === 'ALL' ? 'rgba(201, 168, 76, 0.15)' : 'var(--bg-void)',
                                     color: selectedCodexCat === 'ALL' ? 'var(--gold-bright)' : 'var(--text-dim)',
                                     fontSize: '0.85rem',
                                     cursor: 'pointer',
-                                    fontWeight: 'bold'
+                                    fontWeight: 'bold',
+                                    transition: 'all 0.2s ease'
                                 }}
                             >
                                 {t('codex.filter_all_cats')}
@@ -1415,14 +1426,15 @@ export default function Guides() {
                                         type="button"
                                         onClick={() => setSelectedCodexCat(catKey)}
                                         style={{
-                                            padding: '0.4rem 0.8rem',
+                                            padding: '0.45rem 0.9rem',
                                             borderRadius: '4px',
                                             border: selectedCodexCat === catKey ? `1px solid ${catMeta.color}` : '1px solid var(--border)',
                                             background: selectedCodexCat === catKey ? 'var(--bg-surface)' : 'var(--bg-void)',
                                             color: selectedCodexCat === catKey ? catMeta.color : 'var(--text-dim)',
                                             fontSize: '0.85rem',
                                             cursor: 'pointer',
-                                            fontWeight: 'bold'
+                                            fontWeight: 'bold',
+                                            transition: 'all 0.2s ease'
                                         }}
                                     >
                                         {t(catMeta.labelKey)}
