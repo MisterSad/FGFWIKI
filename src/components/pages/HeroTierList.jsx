@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { groundTeams } from '../../data/gameData';
 import { CREW_MEMBERS, CREW_RARITIES, CREW_TYPES, CREW_ROLES } from '../../data/crewData';
-import { WEAPON_SERIES, WEAPON_EXP_MODULES } from '../../data/weaponsData';
 import { CHAMPIONS_DETAIL } from '../../data/championsDetailData';
 import TeamDisplay from '../common/TeamDisplay';
 import { Trophy, Star, Shield, Zap, Crosshair, Users, Sparkles, Hammer, Wrench, Utensils, Boxes, FlaskConical, TrendingUp, Cpu, Droplets, Brain, Swords, Crown, Search, X, ChevronRight, Check } from 'lucide-react';
@@ -211,12 +210,6 @@ export default function ChampionsGuide() {
                     onClick={() => setActiveTab('crew')}
                 >
                     <Users size={16} style={{ marginRight: '6px' }} /> {t('navigation.crew')} ({CREW_MEMBERS.length})
-                </button>
-                <button
-                    className={`sub-tab-button ${activeTab === 'weapons' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('weapons')}
-                >
-                    <Crosshair size={16} style={{ marginRight: '6px' }} /> {t('navigation.weapons')}
                 </button>
             </div>
 
@@ -463,65 +456,6 @@ export default function ChampionsGuide() {
                             );
                         })}
                     </div>
-                </div>
-            )}
-
-            {/* 4. WEAPONS (ARMORY) */}
-            {activeTab === 'weapons' && (
-                <div className="reveal" style={{ marginBottom: '4rem' }}>
-                    
-                    {/* Intro Card */}
-                    <div className="card" style={{ padding: '1.5rem', marginBottom: '2rem', borderLeft: '4px solid #f97316' }}>
-                        <h3 style={{ margin: '0 0 0.5rem', color: '#f97316', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <Crosshair size={24} /> {t('weapons.title')}
-                        </h3>
-                        <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                            {t('weapons.subtitle')}
-                        </p>
-                    </div>
-
-                    {/* EXP Modules Info */}
-                    <h4 style={{ color: 'var(--gold-bright)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <Sparkles size={20} /> {t('weapons.exp_modules_title')}
-                    </h4>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
-                        {WEAPON_EXP_MODULES.map(mod => (
-                            <div key={mod.id} className="card" style={{ padding: '1rem', borderLeft: `4px solid ${mod.color}` }}>
-                                <div style={{ fontWeight: 'bold', color: mod.color, marginBottom: '0.3rem', fontSize: '0.95rem' }}>
-                                    {t(mod.nameKey)}
-                                </div>
-                                <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                                    {t(mod.descKey)}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Weapon Series */}
-                    {WEAPON_SERIES.map(series => (
-                        <div key={series.id} style={{ marginBottom: '2.5rem' }}>
-                            <h4 style={{ color: '#fff', fontSize: '1.2rem', marginBottom: '0.4rem' }}>
-                                {t(series.nameKey)}
-                            </h4>
-                            <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem', marginBottom: '1rem' }}>
-                                {t(series.descKey)}
-                            </p>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '0.75rem' }}>
-                                {series.weapons.map(w => (
-                                    <div key={w.id} className="card" style={{ padding: '0.8rem', background: 'var(--bg-void)', border: '1px solid var(--border)' }}>
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                                            <span style={{ fontWeight: 'bold', fontSize: '0.9rem', color: '#fff' }}>Code {w.id}</span>
-                                            <span style={{ fontSize: '0.75rem', padding: '1px 6px', borderRadius: '3px', background: 'rgba(201, 168, 76, 0.2)', color: 'var(--gold)' }}>{w.tier}</span>
-                                        </div>
-                                        <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                                            {t(w.nameKey)}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
                 </div>
             )}
 
