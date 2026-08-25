@@ -215,7 +215,7 @@ export default function FlagshipGuide() {
                 </>
             )}
 
-            {/* 2. HANGAR (12 COMBAT SHIPS & STYLE ADVANTAGE TRIANGLE) */}
+            {/* 2. HANGAR (21 COMBAT SHIPS & STYLE ADVANTAGE TRIANGLE) */}
             {activeTab === 'hangar' && (
                 <div className="reveal" style={{ marginBottom: '4rem' }}>
                     

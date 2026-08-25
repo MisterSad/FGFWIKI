@@ -199,8 +199,8 @@ export function computePageMeta({ pathname, langCode, t, tip = null, event = nul
         description = t('seo.champions.description', { defaultValue: 'Ranked tier list of all heroes, complete 51-member crew directory (Pioneers & Heroics), talent overclocks, energy synergies, and ground team builds for Foundation: Galactic Frontier.' });
         breadcrumbs.push({ name: t('navigation.champions', { defaultValue: 'Heroes & Crew' }), url: canonicalUrl });
     } else if (pathname === '/flagships' || pathname === '/flagship-decks') {
-        pageTitle = t('seo.flagships.title', { defaultValue: 'Flagships, 12 Combat Craft & Meta Decks' });
-        description = t('seo.flagships.description', { defaultValue: 'Complete flagship guide, 12 escort combat craft, weapons arsenal, modular system upgrades, and meta decks (Kinetic, Beam, Ion) for Foundation: Galactic Frontier.' });
+        pageTitle = t('seo.flagships.title', { defaultValue: 'Flagships, 21 Combat Craft (T1-T7) & Meta Decks' });
+        description = t('seo.flagships.description', { defaultValue: 'Complete flagship guide, 21 escort combat craft (T1 to T7), weapons arsenal, modular system upgrades, and meta decks (Kinetic, Beam, Ion) for Foundation: Galactic Frontier.' });
         breadcrumbs.push({ name: t('navigation.flagships', { defaultValue: 'Flagships & Hangar' }), url: canonicalUrl });
     } else if (pathname.startsWith('/evolutions')) {
         pageTitle = t('seo.game_evolutions.title', { defaultValue: 'Game Evolutions & Roadmap' });

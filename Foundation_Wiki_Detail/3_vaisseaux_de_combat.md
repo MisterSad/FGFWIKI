@@ -6,7 +6,7 @@ Les **vaisseaux de combat** sont les unités militaires de votre flotte, produit
 les **chantiers navals** (salles 12, 15 et 16 du vaisseau). Ils sont classés selon :
 
 - **Le type** (genre d'arme) : **Cinétique**, **Faisceau**, **Ionique**.
-- **Le tier** (niveau) : **T1, T2, T3** (plus le tier est élevé, plus le vaisseau est puissant).
+- **Le tier** (niveau) : **T1 à T7** (plus le tier est élevé, plus le vaisseau est puissant).
 
 Chaque combinaison type + tier a un vaisseau spécifique avec un nom unique.
 
@@ -26,9 +26,9 @@ Les trois types de vaisseaux forment un **triangle d'avantages** semblable à «
 ```
 
 Autrement dit :
-- **Cinétique** est **avantageux contre** les vaisseaux **Ioniques**.
-- **Ionique** est **avantageux contre** les vaisseaux **Faisceau**.
-- **Faisceau** est **avantageux contre** les vaisseaux **Cinétiques**.
+- **Cinétique** est **avantageux contre** les vaisseaux **Ioniques** (+5% dégâts).
+- **Ionique** est **avantageux contre** les vaisseaux **Faisceau** (+5% dégâts).
+- **Faisceau** est **avantageux contre** les vaisseaux **Cinétiques** (+5% dégâts).
 
 ### Explication (issue des descriptions des chantiers navals)
 
@@ -49,36 +49,45 @@ Autrement dit :
 ### 🎯 Type FAISCEAU (Beam)
 | Tier | Vaisseau | Notes |
 |------|----------|-------|
-| **T1** | **Verdict** | Vaisseau faisceau de base |
-| **T1** | **Pourfendeur d'énergie** | Variante faisceau T1 |
-| **T2** | **Champ lumineux incrémentiel** | Vaisseau faisceau intermédiaire |
-| **T3** | **Convergence des faisceaux** | Vaisseau faisceau avancé |
+| **T1** | **Spindle K93** | Vaisseau faisceau de base |
+| **T2** | **Gazer G21** | Croiseur faisceau amélioré |
+| **T3** | **Solar Flare T32** | Plateforme laser avancée |
+| **T4** | **Sunspot ZU** | Destroyer solaire lourd |
+| **T5** | **Scarab** | Cuirassé faisceau blindé |
+| **T6** | **Star Fountain** | Dreadnought faisceau radiant |
+| **T7** | **Justicar** | Titan d'escorte suprême |
 
 ### ⚡ Type IONIQUE (Ion)
 | Tier | Vaisseau | Notes |
 |------|----------|-------|
-| **T1** | **Roche dure** | Vaisseau ionique de base |
-| **T1** | **Faisceau ciblé** | Variante ionique T1 |
-| **T2** | **Structure ondulée** | Vaisseau ionique intermédiaire |
-| **T3** | **Configuration ionique** | Vaisseau ionique avancé |
+| **T1** | **Double-edged Sword** | Intercepteur ionique rapide |
+| **T2** | **Garrison** | Frégate défensive ionique |
+| **T3** | **Raven** | Vaisseau disrupteur à impulsions |
+| **T4** | **Nyx 96** | Croiseur à particules furtif |
+| **T5** | **Erebus 67** | Cuirassé du néant lourd |
+| **T6** | **Judgment** | Escorteur EMP de commandement |
+| **T7** | **Hermit** | Dreadnought ionique suprême |
 
 ### 🔩 Type CINÉTIQUE (Kinetic)
 | Tier | Vaisseau | Notes |
 |------|----------|-------|
-| **T1** | **Attaque au missile balistique** | Vaisseau cinétique de base |
-| **T1** | **Fléau ionique** | Variante cinétique T1 |
-| **T2** | **Conduction à l'état solide** | Vaisseau cinétique intermédiaire |
-| **T3** | **Topologie dynamique** | Vaisseau cinétique avancé |
+| **T1** | **Maia** | Raider balistique de base |
+| **T2** | **Beggar** | Croiseur blindé lourd |
+| **T3** | **Flagellant 56** | Plateforme railgun accélérée |
+| **T4** | **Army Ant GI** | Destroyer d'assaut en essaim |
+| **T5** | **Misfortune** | Cuirassé de siège lourd |
+| **T6** | **Fortune** | Escorteur dynamique haute puissance |
+| **T7** | **Warframe** | Machine de guerre cinétique suprême |
 
 ---
 
-## Tableau récapitulatif des 12 vaisseaux
+## Tableau récapitulatif des 21 vaisseaux
 
-| Type | T1 | T1 (variante) | T2 | T3 |
-|------|----|---------------|----|----|
-| **Faisceau** | Verdict | Pourfendeur d'énergie | Champ lumineux incrémentiel | Convergence des faisceaux |
-| **Ionique** | Roche dure | Faisceau ciblé | Structure ondulée | Configuration ionique |
-| **Cinétique** | Attaque au missile balistique | Fléau ionique | Conduction à l'état solide | Topologie dynamique |
+| Type | T1 | T2 | T3 | T4 | T5 | T6 | T7 |
+|------|----|----|----|----|----|----|----|
+| **Faisceau** | Spindle K93 | Gazer G21 | Solar Flare T32 | Sunspot ZU | Scarab | Star Fountain | Justicar |
+| **Ionique** | Double-edged Sword | Garrison | Raven | Nyx 96 | Erebus 67 | Judgment | Hermit |
+| **Cinétique** | Maia | Beggar | Flagellant 56 | Army Ant GI | Misfortune | Fortune | Warframe |
 
 ---
 

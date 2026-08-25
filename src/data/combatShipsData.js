@@ -1,4 +1,4 @@
-// 12 Combat Ships classified by Weapon Style and Tier (T1 to T3)
+// 21 Combat Ships classified by Weapon Style and Tier (T1 to T7)
 // Style Advantage Triangle: Kinetic > Ion > Beam > Kinetic (+5% counter bonus damage)
 
 export const STYLES = {
@@ -34,128 +34,218 @@ export const STYLES = {
 export const COMBAT_SHIPS = [
   // ── 1. BEAM (Faisceau) ──
   {
-    id: 'beam-t1-verdict',
-    name: 'Verdict',
-    nameKey: 'ships.verdict',
+    id: 'beam-t1-spindle-k93',
+    name: 'Spindle K93',
+    nameKey: 'ships.spindle_k93',
     style: 'BEAM',
     tier: 'T1',
     isVariant: false,
-    roleKey: 'ships.role_beam_standard',
-    descKey: 'ships.verdict_desc'
+    roleKey: 'ships.role_beam_t1',
+    descKey: 'ships.spindle_k93_desc'
   },
   {
-    id: 'beam-t1-piercer',
-    name: 'Energy Piercer',
-    nameKey: 'ships.energy_piercer',
-    style: 'BEAM',
-    tier: 'T1',
-    isVariant: true,
-    roleKey: 'ships.role_beam_variant',
-    descKey: 'ships.energy_piercer_desc'
-  },
-  {
-    id: 'beam-t2-lightfield',
-    name: 'Incremental Light Field',
-    nameKey: 'ships.incremental_light_field',
+    id: 'beam-t2-gazer-g21',
+    name: 'Gazer G21',
+    nameKey: 'ships.gazer_g21',
     style: 'BEAM',
     tier: 'T2',
     isVariant: false,
-    roleKey: 'ships.role_beam_inter',
-    descKey: 'ships.incremental_light_field_desc'
+    roleKey: 'ships.role_beam_t2',
+    descKey: 'ships.gazer_g21_desc'
   },
   {
-    id: 'beam-t3-convergence',
-    name: 'Beam Convergence',
-    nameKey: 'ships.beam_convergence',
+    id: 'beam-t3-solar-flare-t32',
+    name: 'Solar Flare T32',
+    nameKey: 'ships.solar_flare_t32',
     style: 'BEAM',
     tier: 'T3',
     isVariant: false,
-    roleKey: 'ships.role_beam_advanced',
-    descKey: 'ships.beam_convergence_desc'
+    roleKey: 'ships.role_beam_t3',
+    descKey: 'ships.solar_flare_t32_desc'
+  },
+  {
+    id: 'beam-t4-sunspot-zu',
+    name: 'Sunspot ZU',
+    nameKey: 'ships.sunspot_zu',
+    style: 'BEAM',
+    tier: 'T4',
+    isVariant: false,
+    roleKey: 'ships.role_beam_t4',
+    descKey: 'ships.sunspot_zu_desc'
+  },
+  {
+    id: 'beam-t5-scarab',
+    name: 'Scarab',
+    nameKey: 'ships.scarab',
+    style: 'BEAM',
+    tier: 'T5',
+    isVariant: false,
+    roleKey: 'ships.role_beam_t5',
+    descKey: 'ships.scarab_desc'
+  },
+  {
+    id: 'beam-t6-star-fountain',
+    name: 'Star Fountain',
+    nameKey: 'ships.star_fountain',
+    style: 'BEAM',
+    tier: 'T6',
+    isVariant: false,
+    roleKey: 'ships.role_beam_t6',
+    descKey: 'ships.star_fountain_desc'
+  },
+  {
+    id: 'beam-t7-justicar',
+    name: 'Justicar',
+    nameKey: 'ships.justicar',
+    style: 'BEAM',
+    tier: 'T7',
+    isVariant: false,
+    roleKey: 'ships.role_beam_t7',
+    descKey: 'ships.justicar_desc'
   },
 
   // ── 2. ION (Ionique) ──
   {
-    id: 'ion-t1-hardrock',
-    name: 'Hard Rock',
-    nameKey: 'ships.hard_rock',
+    id: 'ion-t1-double-edged-sword',
+    name: 'Double-edged Sword',
+    nameKey: 'ships.double_edged_sword',
     style: 'ION',
     tier: 'T1',
     isVariant: false,
-    roleKey: 'ships.role_ion_standard',
-    descKey: 'ships.hard_rock_desc'
+    roleKey: 'ships.role_ion_t1',
+    descKey: 'ships.double_edged_sword_desc'
   },
   {
-    id: 'ion-t1-targetedbeam',
-    name: 'Targeted Beam',
-    nameKey: 'ships.targeted_beam',
-    style: 'ION',
-    tier: 'T1',
-    isVariant: true,
-    roleKey: 'ships.role_ion_variant',
-    descKey: 'ships.targeted_beam_desc'
-  },
-  {
-    id: 'ion-t2-corrugated',
-    name: 'Corrugated Structure',
-    nameKey: 'ships.corrugated_structure',
+    id: 'ion-t2-garrison',
+    name: 'Garrison',
+    nameKey: 'ships.garrison',
     style: 'ION',
     tier: 'T2',
     isVariant: false,
-    roleKey: 'ships.role_ion_inter',
-    descKey: 'ships.corrugated_structure_desc'
+    roleKey: 'ships.role_ion_t2',
+    descKey: 'ships.garrison_desc'
   },
   {
-    id: 'ion-t3-ionicconfig',
-    name: 'Ionic Configuration',
-    nameKey: 'ships.ionic_configuration',
+    id: 'ion-t3-raven',
+    name: 'Raven',
+    nameKey: 'ships.raven',
     style: 'ION',
     tier: 'T3',
     isVariant: false,
-    roleKey: 'ships.role_ion_advanced',
-    descKey: 'ships.ionic_configuration_desc'
+    roleKey: 'ships.role_ion_t3',
+    descKey: 'ships.raven_desc'
+  },
+  {
+    id: 'ion-t4-nyx-96',
+    name: 'Nyx 96',
+    nameKey: 'ships.nyx_96',
+    style: 'ION',
+    tier: 'T4',
+    isVariant: false,
+    roleKey: 'ships.role_ion_t4',
+    descKey: 'ships.nyx_96_desc'
+  },
+  {
+    id: 'ion-t5-erebus-67',
+    name: 'Erebus 67',
+    nameKey: 'ships.erebus_67',
+    style: 'ION',
+    tier: 'T5',
+    isVariant: false,
+    roleKey: 'ships.role_ion_t5',
+    descKey: 'ships.erebus_67_desc'
+  },
+  {
+    id: 'ion-t6-judgment',
+    name: 'Judgment',
+    nameKey: 'ships.judgment',
+    style: 'ION',
+    tier: 'T6',
+    isVariant: false,
+    roleKey: 'ships.role_ion_t6',
+    descKey: 'ships.judgment_desc'
+  },
+  {
+    id: 'ion-t7-hermit',
+    name: 'Hermit',
+    nameKey: 'ships.hermit',
+    style: 'ION',
+    tier: 'T7',
+    isVariant: false,
+    roleKey: 'ships.role_ion_t7',
+    descKey: 'ships.hermit_desc'
   },
 
   // ── 3. KINETIC (Cinétique) ──
   {
-    id: 'kinetic-t1-ballistic',
-    name: 'Ballistic Missile Attack',
-    nameKey: 'ships.ballistic_missile_attack',
+    id: 'kinetic-t1-maia',
+    name: 'Maia',
+    nameKey: 'ships.maia',
     style: 'KINETIC',
     tier: 'T1',
     isVariant: false,
-    roleKey: 'ships.role_kinetic_standard',
-    descKey: 'ships.ballistic_missile_attack_desc'
+    roleKey: 'ships.role_kinetic_t1',
+    descKey: 'ships.maia_desc'
   },
   {
-    id: 'kinetic-t1-ionbane',
-    name: 'Ion Bane',
-    nameKey: 'ships.ion_bane',
-    style: 'KINETIC',
-    tier: 'T1',
-    isVariant: true,
-    roleKey: 'ships.role_kinetic_variant',
-    descKey: 'ships.ion_bane_desc'
-  },
-  {
-    id: 'kinetic-t2-solidstate',
-    name: 'Solid-state Conduction',
-    nameKey: 'ships.solid_state_conduction',
+    id: 'kinetic-t2-beggar',
+    name: 'Beggar',
+    nameKey: 'ships.beggar',
     style: 'KINETIC',
     tier: 'T2',
     isVariant: false,
-    roleKey: 'ships.role_kinetic_inter',
-    descKey: 'ships.solid_state_conduction_desc'
+    roleKey: 'ships.role_kinetic_t2',
+    descKey: 'ships.beggar_desc'
   },
   {
-    id: 'kinetic-t3-topology',
-    name: 'Dynamical Topology',
-    nameKey: 'ships.dynamical_topology',
+    id: 'kinetic-t3-flagellant-56',
+    name: 'Flagellant 56',
+    nameKey: 'ships.flagellant_56',
     style: 'KINETIC',
     tier: 'T3',
     isVariant: false,
-    roleKey: 'ships.role_kinetic_advanced',
-    descKey: 'ships.dynamical_topology_desc'
+    roleKey: 'ships.role_kinetic_t3',
+    descKey: 'ships.flagellant_56_desc'
+  },
+  {
+    id: 'kinetic-t4-army-ant-gi',
+    name: 'Army Ant GI',
+    nameKey: 'ships.army_ant_gi',
+    style: 'KINETIC',
+    tier: 'T4',
+    isVariant: false,
+    roleKey: 'ships.role_kinetic_t4',
+    descKey: 'ships.army_ant_gi_desc'
+  },
+  {
+    id: 'kinetic-t5-misfortune',
+    name: 'Misfortune',
+    nameKey: 'ships.misfortune',
+    style: 'KINETIC',
+    tier: 'T5',
+    isVariant: false,
+    roleKey: 'ships.role_kinetic_t5',
+    descKey: 'ships.misfortune_desc'
+  },
+  {
+    id: 'kinetic-t6-fortune',
+    name: 'Fortune',
+    nameKey: 'ships.fortune',
+    style: 'KINETIC',
+    tier: 'T6',
+    isVariant: false,
+    roleKey: 'ships.role_kinetic_t6',
+    descKey: 'ships.fortune_desc'
+  },
+  {
+    id: 'kinetic-t7-warframe',
+    name: 'Warframe',
+    nameKey: 'ships.warframe',
+    style: 'KINETIC',
+    tier: 'T7',
+    isVariant: false,
+    roleKey: 'ships.role_kinetic_t7',
+    descKey: 'ships.warframe_desc'
   }
 ];
 

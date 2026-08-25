@@ -4,32 +4,41 @@ Les vaisseaux de combat sont vos unités militaires, produits dans les chantiers
 
 ## Combat ships by type and tier
 
-### Kinetic
+### Cinétique (Kinetic)
 
-| Tier | Ship |
-|------|------|
-| T1 | Attaque au missile balistique |
-| T1 | Fléau ionique |
-| T2 | Conduction à l'état solide |
-| T3 | Topologie dynamique |
+| Tier | Vaisseau |
+|------|----------|
+| T1 | Maia |
+| T2 | Beggar |
+| T3 | Flagellant 56 |
+| T4 | Army Ant GI |
+| T5 | Misfortune |
+| T6 | Fortune |
+| T7 | Warframe |
 
-### Beam
+### Faisceau (Beam)
 
-| Tier | Ship |
-|------|------|
-| T1 | Verdict |
-| T1 | Pourfendeur d'énergie |
-| T2 | Champ lumineux incrémentiel |
-| T3 | Convergence des faisceaux |
+| Tier | Vaisseau |
+|------|----------|
+| T1 | Spindle K93 |
+| T2 | Gazer G21 |
+| T3 | Solar Flare T32 |
+| T4 | Sunspot ZU |
+| T5 | Scarab |
+| T6 | Star Fountain |
+| T7 | Justicar |
 
-### Ion
+### Ionique (Ion)
 
-| Tier | Ship |
-|------|------|
-| T1 | Roche dure |
-| T1 | Faisceau ciblé |
-| T2 | Structure ondulée |
-| T3 | Configuration ionique |
+| Tier | Vaisseau |
+|------|----------|
+| T1 | Double-edged Sword |
+| T2 | Garrison |
+| T3 | Raven |
+| T4 | Nyx 96 |
+| T5 | Erebus 67 |
+| T6 | Judgment |
+| T7 | Hermit |
 
 
 > Note : les valeurs numériques exactes (coûts, timers, paliers, pourcentages) ne sont pas accessibles (configs chiffrées du jeu). Ces données proviennent de la localisation officielle du jeu.

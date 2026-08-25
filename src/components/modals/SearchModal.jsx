@@ -164,7 +164,7 @@ export default function SearchModal({ isOpen, onClose }) {
             });
         });
 
-        // 7. Combat Ships & Escort Craft (12 Craft)
+        // 7. Combat Ships & Escort Craft (21 Craft)
         (COMBAT_SHIPS || []).forEach((ship) => {
             items.push({
                 id: `ship-${ship.id}`,

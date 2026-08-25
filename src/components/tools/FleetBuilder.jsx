@@ -116,22 +116,22 @@ export default function FleetBuilder() {
             <Crosshair size={20} /> {t('fleet_builder.step2_escorts')}
           </h3>
 
-          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
-            {['T1', 'T2', 'T3'].map(tier => (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.35rem', marginBottom: '1.5rem' }}>
+            {['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].map(tier => (
               <button
                 key={tier}
                 type="button"
                 onClick={() => setShipTier(tier)}
                 style={{
-                  flex: 1,
-                  padding: '0.75rem',
+                  padding: '0.6rem 0.2rem',
                   borderRadius: '4px',
                   border: shipTier === tier ? '2px solid var(--accent-teal)' : '1px solid var(--border)',
                   background: shipTier === tier ? 'rgba(78, 205, 196, 0.15)' : 'var(--bg-void)',
                   color: shipTier === tier ? 'var(--accent-teal)' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   fontWeight: 'bold',
-                  fontSize: '0.9rem'
+                  fontSize: '0.85rem',
+                  textAlign: 'center'
                 }}
               >
                 {tier}
