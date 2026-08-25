@@ -313,7 +313,7 @@ export default function ChampionsGuide() {
 
                     <div style={{ display: 'grid', gap: '2rem' }}>
                         {groundTeams.map((team, idx) => (
-                            <TeamDisplay key={idx} team={team} />
+                            <TeamDisplay key={idx} team={team} isGround={true} />
                         ))}
                     </div>
                 </div>

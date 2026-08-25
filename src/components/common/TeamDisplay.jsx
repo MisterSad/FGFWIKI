@@ -149,14 +149,19 @@ const GroundMemberCard = ({ member }) => {
     );
 };
 
-export default function TeamDisplay({ deck, isGround = false }) {
+export default function TeamDisplay({ deck, team, isGround = false }) {
     const { t } = useTranslation();
+    const data = deck || team;
+
+    if (!data) return null;
+
+    const isGroundMode = isGround || Boolean(data.members && !data.slots);
 
     const getIcon = () => {
-        if (!isGround) return <Ship size={24} />;
-        if (deck.id === 'early_game') return <Leaf size={24} color="var(--accent-teal)" />;
-        if (deck.id === 'mid_game') return <TrendingUp size={24} color="var(--accent-blue)" />;
-        if (deck.id === 'late_game') return <Crown size={24} color="#FFFFFF" />;
+        if (!isGroundMode) return <Ship size={24} />;
+        if (data.id === 'early_game') return <Leaf size={24} color="var(--accent-teal)" />;
+        if (data.id === 'mid_game') return <TrendingUp size={24} color="var(--accent-blue)" />;
+        if (data.id === 'late_game') return <Crown size={24} color="#FFFFFF" />;
         return <Users size={24} />;
     };
 
@@ -165,26 +170,26 @@ export default function TeamDisplay({ deck, isGround = false }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
                 <h3 style={{ margin: 0, fontSize: 'clamp(1.1rem, 3vw, 1.5rem)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     {getIcon()}
-                    {t(deck.title)}
+                    {t(data.title)}
                 </h3>
-                {!isGround && (
+                {!isGroundMode && (
                     <span style={{
                         padding: '4px 12px',
                         borderRadius: '20px',
-                        background: deck.energyType === 'Kinetic' ? 'var(--gold)' : deck.energyType === 'Beam' ? 'var(--accent-teal)' : 'var(--accent-blue)',
+                        background: data.energyType === 'Kinetic' ? 'var(--gold)' : data.energyType === 'Beam' ? 'var(--accent-teal)' : 'var(--accent-blue)',
                         color: 'var(--bg-void)',
                         fontWeight: 'bold',
                         fontSize: '0.8rem'
                     }}>
-                        {t(`common.${deck.energyType?.toLowerCase()}`)}
+                        {t(`common.${data.energyType?.toLowerCase()}`)}
                     </span>
                 )}
             </div>
 
-            <p style={{ color: 'var(--text-dim)', marginBottom: '2rem' }}>{t(deck.description)}</p>
+            <p style={{ color: 'var(--text-dim)', marginBottom: '2rem' }}>{t(data.description)}</p>
 
             {/* Ship Slots Layout (Flagship Left + 1 -> 2 -> 3) */}
-            {!isGround && (
+            {!isGroundMode && data.slots && (
                 <div style={{ display: 'flex', gap: 'clamp(1rem, 3vw, 2rem)', alignItems: 'flex-start', flexWrap: 'wrap', justifyContent: 'center' }}>
 
                     {/* Flagship SVG Placeholder */}
@@ -215,16 +220,16 @@ export default function TeamDisplay({ deck, isGround = false }) {
                             <Ship size={32} />
                         </div>
                         <div style={{ color: "#FFFFFF", fontWeight: 'bold', fontSize: '1rem' }}>
-                            {deck.energyType === 'Kinetic' ? 'Gram' : deck.energyType === 'Beam' ? 'Opportunity' : 'Demerzel'}
+                            {data.energyType === 'Kinetic' ? 'Gram' : data.energyType === 'Beam' ? 'Opportunity' : 'Demerzel'}
                         </div>
                         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-dim)', marginTop: '0.3rem' }}>
-                            {t(`common.${deck.energyType?.toLowerCase()}`)} {t('common.core')}
+                            {t(`common.${data.energyType?.toLowerCase()}`)} {t('common.core')}
                         </div>
                     </div>
 
                     {/* Heroes Grid */}
                     <div style={{ flex: '1 1 280px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(160px, 100%), 1fr))', gap: '1rem' }}>
-                        {deck.slots.map((slot, idx) => (
+                        {data.slots.map((slot, idx) => (
                             <CyclingHeroSlot key={idx} slot={slot} idx={idx} t={t} />
                         ))}
                     </div>
@@ -232,9 +237,9 @@ export default function TeamDisplay({ deck, isGround = false }) {
             )}
 
             {/* Ground Team Layout (Card Style with Images or SVG Fallback) */}
-            {isGround && (
+            {isGroundMode && data.members && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(120px, 100%), 1fr))', gap: 'clamp(0.75rem, 2.5vw, 1.5rem)' }}>
-                    {deck.members.map((member, idx) => (
+                    {data.members.map((member, idx) => (
                         <GroundMemberCard key={idx} member={member} />
                     ))}
                 </div>
