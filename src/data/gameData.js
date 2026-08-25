@@ -315,6 +315,7 @@ export const tips = [
         text: 'tips.season2_sec1_txt',
         image: '/images/S2_complete_map.webp',
         imageMaxWidth: '800px',
+        disclaimer: 'tips.season2_reveal_map_credit',
         milestones: [
           {
             badge: 'tips.season2_border_badge',
