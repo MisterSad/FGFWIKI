@@ -1463,7 +1463,8 @@
   },
   "ground_guide": {
     "title": "Maajoukkueet",
-    "subtitle": "Optimaaliset tiimikokoonpanot maataisteluun."
+    "desc": "Suositellut mestarikolmikot maataisteluihin, kampanjan edistämiseen ja pomotaisteluihin.",
+    "subtitle": "Suositellut mestarikolmikot maataisteluihin, kampanjan edistämiseen ja pomotaisteluihin."
   },
   "builder_ui": {
     "title": "Työkalut",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Lippulaivojen Metapakit",
+    "desc": "Parhaat laivasto- ja mestarisynergiat kineettisille, säde- ja ionilippulaivoille."
   }
 }

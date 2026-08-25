@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "Наземні команди",
-    "subtitle": "Оптимальні командні композиції для наземного бою."
+    "title": "Наземні Команди",
+    "desc": "Рекомендовані трійки чемпіонів для наземних боїв, кампанії та битв з босами.",
+    "subtitle": "Рекомендовані трійки чемпіонів для наземних боїв, кампанії та битв з босами."
   },
   "builder_ui": {
     "title": "Інструменти",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Мета-Колоди Флагманів",
+    "desc": "Найкращі склади флоту та синергії чемпіонів для кінетичних, променевих та іонних флагманів."
   }
 }

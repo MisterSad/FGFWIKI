@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "지상 부대",
-    "subtitle": "지상 전투를 위한 최적의 팀 구성."
+    "title": "지상 팀 구성",
+    "desc": "지상 탐사 전투, 캠페인 진행 및 보스 처치에 권장되는 챔피언 3인 조합.",
+    "subtitle": "지상 탐사 전투, 캠페인 진행 및 보스 처치에 권장되는 챔피언 3인 조합."
   },
   "builder_ui": {
     "title": "도구",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "기함 메타 덱 구성",
+    "desc": "키네틱, 빔, 이온 기함에 최적화된 최상위 함대 및 챔피언 시너지 덱."
   }
 }

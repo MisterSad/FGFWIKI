@@ -1463,7 +1463,8 @@
   },
   "ground_guide": {
     "title": "Pasukan Darat",
-    "subtitle": "Komposisi pasukan yang optimum untuk pertempuran darat."
+    "desc": "Trio wira yang disyorkan untuk pertempuran darat, kemajuan kempen, dan bos.",
+    "subtitle": "Trio wira yang disyorkan untuk pertempuran darat, kemajuan kempen, dan bos."
   },
   "builder_ui": {
     "title": "Alatan",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Dek Meta Kapal Utama",
+    "desc": "Susunan armada dan sinergi wira terbaik untuk konfigurasi kapal kinetik, alur, dan ion."
   }
 }

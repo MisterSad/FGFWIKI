@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "Bodentruppen",
-    "subtitle": "Optimale Teamkompositionen für Bodenkampf."
+    "title": "Bodenteams",
+    "desc": "Empfohlene Champion-Trios für Bodenkämpfe, Kampagnen-Fortschritt und Bosskämpfe.",
+    "subtitle": "Empfohlene Champion-Trios für Bodenkämpfe, Kampagnen-Fortschritt und Bosskämpfe."
   },
   "builder_ui": {
     "title": "Tools",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Flaggschiff-Meta-Decks",
+    "desc": "Optimale Flotten- und Champion-Synergie-Decks für Kinetik-, Strahl- und Ionen-Flaggschiffe."
   }
 }

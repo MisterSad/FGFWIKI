@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "Squadre di terra",
-    "subtitle": "Composizioni di squadra ottimali per il combattimento di terra."
+    "title": "Squadre di Terra",
+    "desc": "Terzetti di campioni consigliati per il combattimento terrestre, la campagna e i boss.",
+    "subtitle": "Terzetti di campioni consigliati per il combattimento terrestre, la campagna e i boss."
   },
   "builder_ui": {
     "title": "Strumenti",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Mazzi Meta Navi Ammiraglie",
+    "desc": "Composizioni di flotta e sinergie di campioni ottimizzate per ammiraglie Cinetiche, a Raggio e Ioniche."
   }
 }

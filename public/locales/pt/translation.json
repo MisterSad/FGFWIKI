@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "Equipas Terrestres",
-    "subtitle": "Composições de equipa ideais para combate terrestre."
+    "title": "Equipes Terrestres",
+    "desc": "Trios de campeões recomendados para expedições terrestres, campanha e chefes.",
+    "subtitle": "Trios de campeões recomendados para expedições terrestres, campanha e chefes."
   },
   "builder_ui": {
     "title": "Ferramentas",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Decks Meta de Naves Capitânias",
+    "desc": "Composições de frota e sinergias de campeões otimizadas para configurações Cinéticas, de Feixe e Iônicas."
   }
 }

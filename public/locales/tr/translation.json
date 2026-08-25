@@ -1463,7 +1463,8 @@
   },
   "ground_guide": {
     "title": "Kara Ekipleri",
-    "subtitle": "Kara savaşı için en uygun ekip kompozisyonları."
+    "desc": "Kara seferleri, ana hikaye ve bölüm sonu canavarları için önerilen şampiyon üçlüleri.",
+    "subtitle": "Kara seferleri, ana hikaye ve bölüm sonu canavarları için önerilen şampiyon üçlüleri."
   },
   "builder_ui": {
     "title": "Aletler",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Amiral Gemisi Meta Desteleri",
+    "desc": "Kinetik, Işın ve İyon amiral gemisi konfigürasyonları için optimize edilmiş filo ve şampiyon sinerjileri."
   }
 }

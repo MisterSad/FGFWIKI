@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "地面部队",
-    "subtitle": "地面战斗的最佳团队编组。"
+    "title": "地面小队阵容",
+    "desc": "推荐用于地面远征、主线推进及首领战的三人英雄组合。",
+    "subtitle": "推荐用于地面远征、主线推进及首领战的三人英雄组合。"
   },
   "builder_ui": {
     "title": "工具",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "旗舰主流阵容配置",
+    "desc": "针对动能、光束和离子旗舰配置优化的顶级舰队与英雄协同阵容。"
   }
 }

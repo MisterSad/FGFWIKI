@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "地上部隊",
-    "subtitle": "地上戦闘のための最適なチーム編成。"
+    "title": "地上部隊編成",
+    "desc": "地上遠征、ストーリー攻略、ボス討伐に最適な推奨チャンピオン3人組。",
+    "subtitle": "地上遠征、ストーリー攻略、ボス討伐に最適な推奨チャンピオン3人組。"
   },
   "builder_ui": {
     "title": "ツール",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "旗艦メタ編成デッキ",
+    "desc": "実体弾、ビーム、イオンの旗艦タイプに最適化された最強艦隊とチャンピオンのシナジー編成。"
   }
 }

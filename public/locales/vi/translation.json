@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "Đội mặt đất",
-    "subtitle": "Thành phần đội tối ưu cho chiến đấu trên mặt đất."
+    "title": "Đội Hình Mặt Đất",
+    "desc": "Bộ ba tướng khuyên dùng cho chiến đấu mặt đất, vượt ải chiến dịch và diệt trùm.",
+    "subtitle": "Bộ ba tướng khuyên dùng cho chiến đấu mặt đất, vượt ải chiến dịch và diệt trùm."
   },
   "builder_ui": {
     "title": "Công cụ",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Bộ Đội Hình Soái Hạm Meta",
+    "desc": "Đội hình hạm đội và kết hợp tướng tối ưu cho soái hạm Động Năng, Tia Năng Lượng và Ion."
   }
 }

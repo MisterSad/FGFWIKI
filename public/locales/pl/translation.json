@@ -1462,8 +1462,9 @@
     "resonance_desc": "Empower legendary components using Prismatic Cores to unlock photon stream visuals and powerful fleet resonance."
   },
   "ground_guide": {
-    "title": "Drużyny naziemne",
-    "subtitle": "Optymalne kompozycje drużyn do walki naziemnej."
+    "title": "Drużyny Naziemne",
+    "desc": "Rekomendowane trójki bohaterów do walk naziemnych, kampanii i starć z bossami.",
+    "subtitle": "Rekomendowane trójki bohaterów do walk naziemnych, kampanii i starć z bossami."
   },
   "builder_ui": {
     "title": "Narzędzia",
@@ -2752,5 +2753,9 @@
     "generic_dash": "Evasive Propulsion",
     "generic_slg_1": "Fleet Command Protocol",
     "generic_slg_2": "Tactical Synchronization"
+  },
+  "flagship_decks": {
+    "title": "Talie Meta Okrętów Flagowych",
+    "desc": "Optymalne kompozycje floty i synergii czempionów dla konfiguracji Kinetycznych, Promieniowych i Jonowych."
   }
 }
