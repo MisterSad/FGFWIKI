@@ -1,37 +1,23 @@
-# 🏛️ FGF GUILD ERP MAJOR EXPANSION: The Guild Leader Hall & Bilateral Treaties!
+# 🚀 NEW STRATEGY GUIDE: Beacon Fest Breakdown & Gacha Math!
 
-Hey Guild Masters (R5) and Officers (R4)! A massive expansion has officially arrived on the **FGF Guild Management ERP** platform!
+Hey Commanders! The **Beacon Fest** event cycle is in full swing, and everyone's eyeing that shiny **Luminous Expedition** skin for the Gram flagship (+ATK & +INT).
 
-We are introducing the **Guild Leader Hall** — the first unified command & diplomatic hub with **military-grade End-to-End Encryption (Signal Protocol)** designed for cross-server warfare, coalitions, and formal treaties!
-
-Here is everything unlocked for all guilds 👇
+Before you throw your hard-earned cash at the crane lottery, we broke down the exact math, drop rates, and pity systems so you don't get trapped by the numbers!
 
 ---
 
-## 🏛️ 4-Space Command Architecture
-* **🌐 Global Leaders Lounge**: Universal diplomatic hub to connect in real-time with verified R4/R5 leaders across all servers, paired with the live galaxy-wide Treaty Registry.
-* **👤 1:1 Direct Discussions**: Confidential peer-to-peer discussions between any two guild leaders with instant search and zero-knowledge privacy.
-* **👥 Group Discussions**: Multi-guild tactical war rooms & sector councils with 1-click dynamic member management and live room renaming (e.g. *"Sector 4 Defense Pact"*).
-* **👑 R5 Summit Chambers**: High-level strategic council strictly gated to Guild Masters (R5) and Super Admins for server-level governance, NAP rules, and high-stakes SvS diplomacy.
+## 🎯 What's Inside the New Guide?
 
-## 📜 Bilateral Diplomatic Treaties System
-* **Formal Pact Templates**: 1-click drafting for Non-Aggression Pacts (N.A.P.), Mutual Defense Alliances, Ceasefires, and Custom Treaties.
-* **Auto-Standardized Titling**: Automated legal formatting: `Treaty between [Guild A] (Server X) and [Guild B] (Server Y)`.
-* **Instant Standard Clauses**: Mining tile protection (Tier 7+ demilitarized), zero-hit policies, and SvS point trading coordination.
-* **Bilateral Signature Engine**: Proposing leader co-signs instantly. Once the opposing leader reviews and counter-signs, the treaty status immediately becomes **`RATIFIED & PUBLIC`** for the entire galaxy to see!
-
-## 🔒 Military-Grade End-to-End Encryption (Signal Protocol)
-* **Double Ratchet + X3DH**: Complete forward secrecy and break-in recovery for direct 1:1 chats.
-* **Signal Sender Keys (HKDF + AES-256-GCM)**: Scalable group encryption with instant reloads.
-* **X25519 Curve Security & 60-Digit Fingerprints**: Verifiable safety codes defeating MITM interception.
-* **Blind Ciphertext Relay**: Zero-Knowledge architecture — neither the database nor server admins can read your tactical communications!
-
-## 🛡️ Multi-Tenant Zero-Trust Governance
-* **Full Multi-Tenant Coverage**: Seamlessly open to all verified leaders across all active guild spaces, servers, and alliances.
-* **Member Isolation**: Standard guild members remain strictly quarantined in their Player Portal with zero direct access to leader chat or treaty tables.
+* 🎰 **The 0.01% Drop Rate Trap**: What a $p = 0.0001$ rate actually means across 100, 1,000, 6,931, and 46,050 pulls. (Spoiler: do *not* rely on raw luck!).
+* 🪙 **The Guaranteed Pity Math**: Exact coin yields per pull (~5.18 base, ~6 true average with milestone bonuses) and how many pulls you realistically need for the 8,000 Navigation Coin pity threshold.
+* 💳 **The True € Cost Breakdown**: Complete calculation of daily bundles, battle passes, and pack stacks showing why guaranteeing the skin costs **€950 to €1,100**.
+* ⚖️ **Player Tier Verdict**: Actionable advice tailored for F2P / low spenders, mid spenders, and whales so you get maximum account value without wasting money.
 
 ---
 
-🌐 **Explore the full feature showcase on https://fgfwiki.com/guild-tool** 🚀
-✨ **Claim your guild's free isolated workspace on our Discord: https://discord.gg/HH3ds7FpY5**
+📖 **Read the full interactive guide right now**:
+👉 **https://fgfwiki.com/guides/beacon-fest-guide**
+
+*Don't forget to spend all unused Navigation Coins and Starlight Marks before the timer ends, or they will be auto-converted into basic credits & metal!* 💡
+
 

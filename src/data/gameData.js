@@ -11,6 +11,138 @@ export const categories = [
 ];
 
 export const tips = [
+  // Beacon Fest Breakdown: Is the €1,000 Gram Skin Actually Worth It?
+  {
+    id: 'beacon-fest-guide',
+    category: 'events',
+    title: 'tips.beacon_fest_title',
+    content: 'tips.beacon_fest_desc',
+    highlight: true,
+    hasDetails: true,
+    isNew: true,
+    publishDate: '2026-08-28T08:00:00Z',
+    sections: [
+      {
+        callout: {
+          title: 'tips.beacon_fest_briefing_title',
+          text: 'tips.beacon_fest_briefing_txt'
+        }
+      },
+      {
+        header: 'tips.beacon_fest_sec1_hdr',
+        text: 'tips.beacon_fest_sec1_txt',
+        milestones: [
+          {
+            badge: 'tips.beacon_fest_loop1_badge',
+            badgeColor: 'teal',
+            title: 'tips.beacon_fest_loop1_title',
+            bullets: [
+              'tips.beacon_fest_loop1_b1',
+              'tips.beacon_fest_loop1_b2'
+            ]
+          },
+          {
+            badge: 'tips.beacon_fest_loop2_badge',
+            badgeColor: 'purple',
+            title: 'tips.beacon_fest_loop2_title',
+            bullets: [
+              'tips.beacon_fest_loop2_b1',
+              'tips.beacon_fest_loop2_b2'
+            ]
+          },
+          {
+            badge: 'tips.beacon_fest_loop3_badge',
+            badgeColor: 'green',
+            title: 'tips.beacon_fest_loop3_title',
+            bullets: [
+              'tips.beacon_fest_loop3_b1',
+              'tips.beacon_fest_loop3_b2'
+            ]
+          },
+          {
+            badge: 'tips.beacon_fest_loop4_badge',
+            badgeColor: 'teal',
+            title: 'tips.beacon_fest_loop4_title',
+            bullets: [
+              'tips.beacon_fest_loop4_b1',
+              'tips.beacon_fest_loop4_b2'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.beacon_fest_sec2_hdr',
+        text: 'tips.beacon_fest_sec2_txt',
+        grid: {
+          headers: [
+            'tips.beacon_fest_tbl1_c1',
+            'tips.beacon_fest_tbl1_c2',
+            'tips.beacon_fest_tbl1_c3'
+          ],
+          rows: [
+            ['100 pulls', '~1.00%', 'tips.beacon_fest_tbl1_r1'],
+            ['500 pulls', '~4.88%', 'tips.beacon_fest_tbl1_r2'],
+            ['1,000 pulls', '~9.52%', 'tips.beacon_fest_tbl1_r3'],
+            ['6,931 pulls', '50.00%', 'tips.beacon_fest_tbl1_r4'],
+            ['23,025 pulls', '90.00%', 'tips.beacon_fest_tbl1_r5'],
+            ['46,050 pulls', '99.00%', 'tips.beacon_fest_tbl1_r6']
+          ]
+        },
+        note: 'tips.beacon_fest_sec2_note'
+      },
+      {
+        header: 'tips.beacon_fest_sec3_hdr',
+        text: 'tips.beacon_fest_sec3_txt',
+        milestones: [
+          {
+            badge: 'tips.beacon_fest_cost1_badge',
+            badgeColor: 'teal',
+            title: 'tips.beacon_fest_cost1_title',
+            bullets: [
+              'tips.beacon_fest_cost1_b1',
+              'tips.beacon_fest_cost1_b2'
+            ]
+          },
+          {
+            badge: 'tips.beacon_fest_cost2_badge',
+            badgeColor: 'purple',
+            title: 'tips.beacon_fest_cost2_title',
+            bullets: [
+              'tips.beacon_fest_cost2_b1',
+              'tips.beacon_fest_cost2_b2'
+            ]
+          },
+          {
+            badge: 'tips.beacon_fest_cost3_badge',
+            badgeColor: 'green',
+            title: 'tips.beacon_fest_cost3_title',
+            bullets: [
+              'tips.beacon_fest_cost3_b1',
+              'tips.beacon_fest_cost3_b2'
+            ]
+          }
+        ]
+      },
+      {
+        header: 'tips.beacon_fest_sec4_hdr',
+        features: [
+          {
+            title: 'tips.beacon_fest_verdict_f2p_title',
+            desc: 'tips.beacon_fest_verdict_f2p_desc'
+          },
+          {
+            title: 'tips.beacon_fest_verdict_mid_title',
+            desc: 'tips.beacon_fest_verdict_mid_desc'
+          },
+          {
+            title: 'tips.beacon_fest_verdict_whale_title',
+            desc: 'tips.beacon_fest_verdict_whale_desc'
+          }
+        ],
+        note: 'tips.beacon_fest_final_note'
+      }
+    ]
+  },
   // Economy & Recycling Optimization Guide
   {
     id: 'economy-recycling-guide',
