@@ -1,4 +1,5 @@
 import { heroData, shipDecks } from '../data/gameData.js';
+import { DISCORD_INVITE_URL } from './constants.js';
 
 // ============================================================
 // Shared SEO brain — single source of truth for metadata.
@@ -463,7 +464,7 @@ export function buildPageJsonLd({ pathname, langCode, t, tip = null, event = nul
                 "jobTitle": "Content Creator & Strategy Analyst",
                 "sameAs": [
                     "https://www.youtube.com/@mirandusplaysmobile",
-                    "https://discord.gg/HH3ds7FpY5"
+                    DISCORD_INVITE_URL
                 ]
             }
         });

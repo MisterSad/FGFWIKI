@@ -10,10 +10,8 @@ import {
     Landmark, CreditCard, Gift, Lock, Key, Scroll, UserCheck,
     EyeOff, FileText, Fingerprint, Award, Layers
 } from 'lucide-react';
+import { DISCORD_INVITE_URL, GUILD_TOOL_URL } from '../../lib/constants.js';
 import './GuildTool.css';
-
-const TOOL_URL = 'https://guildmanagement.vercel.app/';
-const DISCORD_URL = 'https://discord.gg/HH3ds7FpY5';
 
 const DEMO_ACCOUNTS = [
     {
@@ -97,6 +95,7 @@ const TESTIMONIALS = [
 const FAQ = [
     { qKey: 'guild_tool.q1', aKey: 'guild_tool.a1' },
     { qKey: 'guild_tool.q2', aKey: 'guild_tool.a2' },
+    { qKey: 'guild_tool.q7', aKey: 'guild_tool.a7' },
     { qKey: 'guild_tool.q3', aKey: 'guild_tool.a3' },
     { qKey: 'guild_tool.q4', aKey: 'guild_tool.a4' },
     { qKey: 'guild_tool.q5', aKey: 'guild_tool.a5' },
@@ -195,7 +194,7 @@ export default function GuildTool() {
                             <Play size={18} />
                             <span>{t('guild_tool.hero_cta_demo')}</span>
                         </a>
-                        <a className="gt-btn gt-btn-discord" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                        <a className="gt-btn gt-btn-discord" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
                             <MessageCircle size={18} />
                             <span>{t('guild_tool.hero_cta_discord')}</span>
                         </a>
@@ -207,6 +206,7 @@ export default function GuildTool() {
                         <span className="gt-badge"><Swords size={14} />{t('guild_tool.badge_matrix')}</span>
                         <span className="gt-badge"><Globe size={14} />{t('guild_tool.badge_timezone')}</span>
                         <span className="gt-badge"><LineChart size={14} />{t('guild_tool.badge_portal')}</span>
+                        <span className="gt-badge"><MessageCircle size={14} />{t('guild_tool.badge_bot')}</span>
                     </div>
                 </div>
             </section>
@@ -321,6 +321,20 @@ export default function GuildTool() {
                                     </div>
                                     <p>{t('guild_tool.ocr_events_items')}</p>
                                 </div>
+                                <div className="gt-subfeature-card">
+                                    <div className="gt-subfeature-head">
+                                        <Play size={16} className="gt-icon-purple" />
+                                        <h4>{t('guild_tool.ocr_video_title')}</h4>
+                                    </div>
+                                    <p>{t('guild_tool.ocr_video_desc')}</p>
+                                </div>
+                                <div className="gt-subfeature-card">
+                                    <div className="gt-subfeature-head">
+                                        <Award size={16} className="gt-icon-gold" />
+                                        <h4>{t('guild_tool.ocr_ranks_title')}</h4>
+                                    </div>
+                                    <p>{t('guild_tool.ocr_ranks_desc')}</p>
+                                </div>
                             </div>
 
                             <div className="gt-bento-shield-box">
@@ -415,6 +429,13 @@ export default function GuildTool() {
                                         <p>{t('guild_tool.portal_f4_desc')}</p>
                                     </div>
                                 </div>
+                                <div className="gt-pillar-item">
+                                    <div className="gt-pillar-icon"><Award size={16} /></div>
+                                    <div>
+                                        <h4>{t('guild_tool.portal_f5_title')}</h4>
+                                        <p>{t('guild_tool.portal_f5_desc')}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -458,8 +479,69 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 5. GUILD LEADER HALL: E2EE DIPLOMACY & TREATIES ── */}
-            <section className="gt-section gt-section-alt" id="leader-hall">
+            {/* ── 5. NATIVE DISCORD BOT ── */}
+            <section className="gt-section gt-section-alt" id="discord-bot">
+                <div className="gt-container">
+                    <SectionLabel>{t('guild_tool.bot_section_tag')}</SectionLabel>
+                    <SectionTitle
+                        titleKey="guild_tool.bot_section_title"
+                        subtitleKey="guild_tool.bot_section_subtitle"
+                    />
+
+                    <div className="gt-bot-grid">
+                        <div className="gt-bot-card">
+                            <div className="gt-bot-card-head">
+                                <div className="gt-bot-icon"><Key size={18} /></div>
+                                <code className="gt-bot-cmd">{t('guild_tool.bot_cmd1_name')}</code>
+                            </div>
+                            <p className="gt-bot-desc">{t('guild_tool.bot_cmd1_desc')}</p>
+                        </div>
+                        <div className="gt-bot-card">
+                            <div className="gt-bot-card-head">
+                                <div className="gt-bot-icon"><User size={18} /></div>
+                                <code className="gt-bot-cmd">{t('guild_tool.bot_cmd2_name')}</code>
+                            </div>
+                            <p className="gt-bot-desc">{t('guild_tool.bot_cmd2_desc')}</p>
+                        </div>
+                        <div className="gt-bot-card">
+                            <div className="gt-bot-card-head">
+                                <div className="gt-bot-icon"><Zap size={18} /></div>
+                                <code className="gt-bot-cmd">{t('guild_tool.bot_cmd3_name')}</code>
+                            </div>
+                            <p className="gt-bot-desc">{t('guild_tool.bot_cmd3_desc')}</p>
+                        </div>
+                        <div className="gt-bot-card">
+                            <div className="gt-bot-card-head">
+                                <div className="gt-bot-icon"><Trophy size={18} /></div>
+                                <code className="gt-bot-cmd">{t('guild_tool.bot_cmd4_name')}</code>
+                            </div>
+                            <p className="gt-bot-desc">{t('guild_tool.bot_cmd4_desc')}</p>
+                        </div>
+                        <div className="gt-bot-card">
+                            <div className="gt-bot-card-head">
+                                <div className="gt-bot-icon"><Globe size={18} /></div>
+                                <code className="gt-bot-cmd">{t('guild_tool.bot_cmd5_name')}</code>
+                            </div>
+                            <p className="gt-bot-desc">{t('guild_tool.bot_cmd5_desc')}</p>
+                        </div>
+                        <div className="gt-bot-card">
+                            <div className="gt-bot-card-head">
+                                <div className="gt-bot-icon"><CalendarCheck size={18} /></div>
+                                <code className="gt-bot-cmd">{t('guild_tool.bot_cmd6_name')}</code>
+                            </div>
+                            <p className="gt-bot-desc">{t('guild_tool.bot_cmd6_desc')}</p>
+                        </div>
+                    </div>
+
+                    <div className="gt-bot-banner">
+                        <MessageCircle size={22} className="gt-icon-discord" />
+                        <p>{t('guild_tool.bot_positioning')}</p>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── 6. GUILD LEADER HALL: E2EE DIPLOMACY & TREATIES ── */}
+            <section className="gt-section" id="leader-hall">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.leader_hall_tag')}</SectionLabel>
 
@@ -734,6 +816,11 @@ export default function GuildTool() {
                                     <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r6_tech')}</code></div>
                                     <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r6_guar')}</div>
                                 </div>
+                                <div className="gt-crypto-row">
+                                    <div className="gt-crypto-layer"><Fingerprint size={15} /><strong>{t('guild_tool.lh_sec_r7_layer')}</strong></div>
+                                    <div className="gt-crypto-tech"><code>{t('guild_tool.lh_sec_r7_tech')}</code></div>
+                                    <div className="gt-crypto-guar">{t('guild_tool.lh_sec_r7_guar')}</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -896,7 +983,7 @@ export default function GuildTool() {
                         <div className="gt-demo-cta">
                             <a
                                 className="gt-btn gt-btn-primary gt-btn-lg"
-                                href={TOOL_URL}
+                                href={GUILD_TOOL_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -910,7 +997,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 8. 100% FREE PLATFORM & VOLUNTARY COMMUNITY SUPPORT ── */}
+            {/* ── 9. 100% FREE PLATFORM & VOLUNTARY COMMUNITY SUPPORT ── */}
             <section className="gt-section" id="free-access">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.pricing_tag')}</SectionLabel>
@@ -962,17 +1049,17 @@ export default function GuildTool() {
                                 </div>
                             </div>
 
-                            {/* Discord Fast Activation Banner */}
+                            {/* In-App Self-Service Request Banner */}
                             <div className="gt-free-discord-banner">
                                 <div className="gt-free-discord-text">
-                                    <MessageCircle size={22} className="gt-icon-discord" />
+                                    <Sparkles size={22} className="gt-icon-gold" />
                                     <div>
                                         <strong>{t('guild_tool.pricing_how_title')}</strong>
                                         <p>{t('guild_tool.pricing_how_desc')}</p>
                                     </div>
                                 </div>
-                                <a className="gt-btn gt-btn-discord" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-                                    <MessageCircle size={18} />
+                                <a className="gt-btn gt-btn-primary" href={GUILD_TOOL_URL} target="_blank" rel="noopener noreferrer">
+                                    <Play size={18} />
                                     <span>{t('guild_tool.pricing_cta')}</span>
                                 </a>
                             </div>
@@ -1053,7 +1140,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 9. TESTIMONIALS ── */}
+            {/* ── 10. TESTIMONIALS ── */}
             <section className="gt-section">
                 <div className="gt-container">
                     <SectionLabel>{t('guild_tool.testimonials_tag')}</SectionLabel>
@@ -1075,7 +1162,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 10. FAQ ── */}
+            {/* ── 11. FAQ ── */}
             <section className="gt-section gt-section-alt">
                 <div className="gt-container gt-container-narrow">
                     <SectionLabel>{t('guild_tool.faq_tag')}</SectionLabel>
@@ -1088,7 +1175,7 @@ export default function GuildTool() {
                 </div>
             </section>
 
-            {/* ── 11. FINAL CTA ── */}
+            {/* ── 12. FINAL CTA ── */}
             <section className="gt-final">
                 <div className="gt-final-glow" aria-hidden="true" />
                 <div className="gt-final-inner">
@@ -1103,7 +1190,7 @@ export default function GuildTool() {
                             <Play size={18} />
                             <span>{t('guild_tool.hero_cta_demo')}</span>
                         </a>
-                        <a className="gt-btn gt-btn-discord" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                        <a className="gt-btn gt-btn-discord" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
                             <MessageCircle size={18} />
                             <span>{t('guild_tool.hero_cta_discord')}</span>
                         </a>
