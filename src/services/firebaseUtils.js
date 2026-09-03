@@ -1,5 +1,6 @@
 import { doc, getDoc, setDoc, updateDoc, collection, addDoc, runTransaction, query, orderBy, where, deleteDoc, onSnapshot, serverTimestamp, getDocs, arrayUnion, arrayRemove, increment } from "firebase/firestore";
 import { db } from "./firebase";
+import { DEFAULT_GIFT_CODES, sanitizeGiftCode } from "../lib/giftCodes";
 
 /**
  * Save configuration data for a specific tool for a specific user.
@@ -544,6 +545,264 @@ export const deleteEvolutionComment = async (threadId, commentId) => {
         });
     } catch (error) {
         console.error("Error deleting evolution comment: ", error);
+        throw error;
+    }
+};
+
+// ==========================================
+// GIFT CODES & COMMUNITY VOTING SYSTEM
+// ==========================================
+
+/**
+ * Subscribe to the live list of gift codes.
+ *
+ * @param {(codes: Array<object>) => void} onData
+ * @returns {() => void} Unsubscribe function
+ */
+export const subscribeGiftCodes = (onData) => {
+    if (!db) {
+        const loadLocal = () => {
+            const stored = localStorage.getItem('fgf_gift_codes_list');
+            if (!stored) {
+                localStorage.setItem('fgf_gift_codes_list', JSON.stringify(DEFAULT_GIFT_CODES));
+                onData(DEFAULT_GIFT_CODES);
+            } else {
+                try {
+                    const parsed = JSON.parse(stored);
+                    onData(Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_GIFT_CODES);
+                } catch {
+                    onData(DEFAULT_GIFT_CODES);
+                }
+            }
+        };
+        loadLocal();
+        const handler = () => loadLocal();
+        window.addEventListener('storage_gift_codes_updated', handler);
+        return () => window.removeEventListener('storage_gift_codes_updated', handler);
+    }
+
+    const colRef = collection(db, "gift_codes");
+    const q = query(colRef, orderBy("createdAt", "desc"));
+    return onSnapshot(q, (snapshot) => {
+        if (snapshot.empty) {
+            onData(DEFAULT_GIFT_CODES);
+            return;
+        }
+        const list = snapshot.docs.map((docSnap) => {
+            const data = docSnap.data();
+            const codeString = typeof data.code === 'string' ? data.code : '';
+            return {
+                id: docSnap.id,
+                code: codeString,
+                ...data,
+                upvotesCount: typeof data.upvotesCount === 'number' ? data.upvotesCount : (Array.isArray(data.upvotes) ? data.upvotes.length : 0),
+                downvotesCount: typeof data.downvotesCount === 'number' ? data.downvotesCount : (Array.isArray(data.downvotes) ? data.downvotes.length : 0),
+            };
+        });
+
+        // Ensure default seed codes remain available
+        const firestoreCodeNames = new Set(list.map(item => (item.code || '').toUpperCase()));
+        const missingSeeds = DEFAULT_GIFT_CODES.filter(seed => !firestoreCodeNames.has(seed.code.toUpperCase()));
+
+        onData([...list, ...missingSeeds]);
+    }, (error) => {
+        console.error("Error subscribing to gift codes: ", error);
+        onData(DEFAULT_GIFT_CODES);
+    });
+};
+
+/**
+ * Submit a new community gift code proposal.
+ *
+ * @param {{ code: string, submittedBy?: string, rewards?: string }} payload
+ * @param {string} uid
+ * @returns {Promise<string>}
+ */
+export const submitGiftCode = async ({ code, submittedBy, rewards }, uid) => {
+    if (!uid) throw new Error("Authentication required");
+    const cleanCode = sanitizeGiftCode(code);
+    if (!cleanCode || cleanCode.length < 2 || cleanCode.length > 32) {
+        throw new Error("Invalid gift code format");
+    }
+
+    const authorName = (submittedBy || '').trim().slice(0, 40) || 'Commander';
+    const cleanRewards = (rewards || '').trim().slice(0, 100);
+
+    const newCodeDoc = {
+        code: cleanCode,
+        submittedBy: authorName,
+        submitterUid: uid,
+        rewards: cleanRewards,
+        status: 'pending',
+        upvotes: [uid],
+        downvotes: [],
+        upvotesCount: 1,
+        downvotesCount: 0,
+        createdAt: new Date().toISOString(),
+    };
+
+    if (!db) {
+        const stored = localStorage.getItem('fgf_gift_codes_list');
+        let list;
+        try {
+            list = stored ? JSON.parse(stored) : [...DEFAULT_GIFT_CODES];
+        } catch {
+            list = [...DEFAULT_GIFT_CODES];
+        }
+        const docWithId = { ...newCodeDoc, id: `local-code-${Date.now()}` };
+        list.unshift(docWithId);
+        localStorage.setItem('fgf_gift_codes_list', JSON.stringify(list));
+        window.dispatchEvent(new Event('storage_gift_codes_updated'));
+        return docWithId.id;
+    }
+
+    try {
+        const docRef = await addDoc(collection(db, "gift_codes"), {
+            ...newCodeDoc,
+            createdAt: serverTimestamp(),
+        });
+        return docRef.id;
+    } catch (error) {
+        console.error("Error submitting gift code: ", error);
+        throw error;
+    }
+};
+
+/**
+ * Vote on a gift code (upvote or downvote).
+ *
+ * @param {string} codeId
+ * @param {'up'|'down'} voteType
+ * @param {string} uid
+ */
+export const voteGiftCode = async (codeId, voteType, uid) => {
+    if (!uid) throw new Error("Authentication required");
+
+    if (!db) {
+        const stored = localStorage.getItem('fgf_gift_codes_list');
+        const list = stored ? JSON.parse(stored) : [...DEFAULT_GIFT_CODES];
+        const idx = list.findIndex(c => c.id === codeId);
+        if (idx !== -1) {
+            const item = list[idx];
+            let upvotes = Array.isArray(item.upvotes) ? [...item.upvotes] : [];
+            let downvotes = Array.isArray(item.downvotes) ? [...item.downvotes] : [];
+
+            if (voteType === 'up') {
+                if (upvotes.includes(uid)) {
+                    upvotes = upvotes.filter(id => id !== uid);
+                } else {
+                    upvotes.push(uid);
+                    downvotes = downvotes.filter(id => id !== uid);
+                }
+            } else if (voteType === 'down') {
+                if (downvotes.includes(uid)) {
+                    downvotes = downvotes.filter(id => id !== uid);
+                } else {
+                    downvotes.push(uid);
+                    upvotes = upvotes.filter(id => id !== uid);
+                }
+            }
+
+            item.upvotes = upvotes;
+            item.upvotesCount = upvotes.length;
+            item.downvotes = downvotes;
+            item.downvotesCount = downvotes.length;
+
+            if (item.status === 'pending') {
+                if (item.upvotesCount >= 3 && (item.upvotesCount - item.downvotesCount) >= 2) {
+                    item.status = 'verified';
+                } else if (item.downvotesCount >= 3 && (item.downvotesCount - item.upvotesCount) >= 2) {
+                    item.status = 'expired';
+                }
+            }
+
+            list[idx] = item;
+            localStorage.setItem('fgf_gift_codes_list', JSON.stringify(list));
+            window.dispatchEvent(new Event('storage_gift_codes_updated'));
+        }
+        return;
+    }
+
+    try {
+        const codeRef = doc(db, "gift_codes", codeId);
+        await runTransaction(db, async (tx) => {
+            const snap = await tx.get(codeRef);
+            if (!snap.exists()) return;
+            const data = snap.data();
+
+            let upvotes = Array.isArray(data.upvotes) ? [...data.upvotes] : [];
+            let downvotes = Array.isArray(data.downvotes) ? [...data.downvotes] : [];
+
+            if (voteType === 'up') {
+                if (upvotes.includes(uid)) {
+                    upvotes = upvotes.filter(id => id !== uid);
+                } else {
+                    upvotes.push(uid);
+                    downvotes = downvotes.filter(id => id !== uid);
+                }
+            } else if (voteType === 'down') {
+                if (downvotes.includes(uid)) {
+                    downvotes = downvotes.filter(id => id !== uid);
+                } else {
+                    downvotes.push(uid);
+                    upvotes = upvotes.filter(id => id !== uid);
+                }
+            }
+
+            const upvotesCount = upvotes.length;
+            const downvotesCount = downvotes.length;
+            /** @type {Record<string, any>} */
+            const updates = {
+                upvotes,
+                upvotesCount,
+                downvotes,
+                downvotesCount,
+            };
+
+            if (data.status === 'pending') {
+                if (upvotesCount >= 3 && (upvotesCount - downvotesCount) >= 2) {
+                    updates.status = 'verified';
+                } else if (downvotesCount >= 3 && (downvotesCount - upvotesCount) >= 2) {
+                    updates.status = 'expired';
+                }
+            }
+
+            tx.update(codeRef, updates);
+        });
+    } catch (error) {
+        console.error("Error voting on gift code: ", error);
+        throw error;
+    }
+};
+
+/**
+ * Admin action to set status of a gift code.
+ *
+ * @param {string} codeId
+ * @param {'verified'|'pending'|'expired'} status
+ */
+export const adminSetGiftCodeStatus = async (codeId, status) => {
+    if (!db) return;
+    try {
+        const codeRef = doc(db, "gift_codes", codeId);
+        await updateDoc(codeRef, { status });
+    } catch (error) {
+        console.error("Error updating code status: ", error);
+        throw error;
+    }
+};
+
+/**
+ * Admin action to delete a gift code.
+ *
+ * @param {string} codeId
+ */
+export const adminDeleteGiftCode = async (codeId) => {
+    if (!db) return;
+    try {
+        await deleteDoc(doc(db, "gift_codes", codeId));
+    } catch (error) {
+        console.error("Error deleting gift code: ", error);
         throw error;
     }
 };

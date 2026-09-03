@@ -394,6 +394,56 @@ describe('evolution_comments/{commentId}', () => {
     });
 });
 
+describe('gift_codes collection', () => {
+    const validGiftCodeDoc = (uid, overrides = {}) => ({
+        code: 'TESTCODE2026',
+        submittedBy: 'Commander Shepard',
+        submitterUid: uid,
+        rewards: '500 Diamonds',
+        status: 'pending',
+        upvotes: [uid],
+        downvotes: [],
+        upvotesCount: 1,
+        downvotesCount: 0,
+        createdAt: new Date().toISOString(),
+        ...overrides,
+    });
+
+    it('allows public read for guests and users', async () => {
+        await assertSucceeds(getDoc(doc(asGuest(), 'gift_codes', 'code_1')));
+        await assertSucceeds(getDoc(doc(asUser(ALICE), 'gift_codes', 'code_1')));
+    });
+
+    it('allows authenticated users to submit a pending code with their own uid', async () => {
+        await assertSucceeds(
+            addDoc(collection(asUser(ALICE), 'gift_codes'), validGiftCodeDoc(ALICE))
+        );
+    });
+
+    it('refuses unauthenticated users submitting codes', async () => {
+        await assertFails(
+            addDoc(collection(asGuest(), 'gift_codes'), validGiftCodeDoc('uid_guest'))
+        );
+    });
+
+    it('refuses a user trying to create a verified code directly', async () => {
+        await assertFails(
+            addDoc(collection(asUser(ALICE), 'gift_codes'), validGiftCodeDoc(ALICE, { status: 'verified' }))
+        );
+    });
+
+    it('refuses regular users deleting codes, but allows admin', async () => {
+        // Setup code via admin
+        const codeRef = doc(asAdmin(), 'gift_codes', 'code_del_test');
+        await setDoc(codeRef, validGiftCodeDoc(ALICE));
+
+        // Regular user cannot delete
+        await assertFails(deleteDoc(doc(asUser(ALICE), 'gift_codes', 'code_del_test')));
+        // Admin can delete
+        await assertSucceeds(deleteDoc(codeRef));
+    });
+});
+
 describe('default deny', () => {
     it('refuses reads and writes on any undeclared collection', async () => {
         await assertFails(getDoc(doc(asUser(ALICE), 'secrets', 'x')));

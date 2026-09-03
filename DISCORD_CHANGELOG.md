@@ -1,49 +1,47 @@
-# 🤖 BIG UPDATE: Native Discord Bot, Video AI Scans & In-App Guild Requests!
+# 🎁 HUGE UPDATE: Interactive Gift Codes, Community Voting & Redeem Tracker!
 
-Hey Commanders! We just rolled out a major update to the **FGF Guild Management Tool** and its presentation page on **fgfwiki.com/guild-tool**.
+Hey Commanders! We just deployed a massive overhaul to our **Gift Codes** hub on **fgfwiki.com/gift-codes**! 🚀
 
-Our goal is simple: no more wasted time on spreadsheets, zero admin headaches, and smooth coordination for your alliance. Here is everything live in production right now! 🚀
-
----
-
-## ⚡ Highlights
-
-### 🤖 1. Official Native Discord Bot
-Your guild members can now manage their accounts **directly from Discord** without opening a browser:
-* 🔗 **/link** : Securely pair your Discord profile to your player account via a 6-character code confirmed in your Player Portal.
-* 📊 **/myinfo** : Check your total power, weekly Glory, role, fleet rating, tech power, and timezone in one glance.
-* ⚡ **/power <value>** & **/glory <value>** : Instant real-time stat synchronization with the Command Center and Player Portal.
-* 🌍 **/timezone <offset>** : Set your UTC offset to power our 24/7 night-defense coverage heatmap.
-* 📅 **/challenges** & **/absence** : Track weekly goals (attendance, Glory, seasonal rank) and submit absences without spamming officer DMs!
-
-> *The only solution that combines a full-featured web Command Center and a native Discord bot linked to the exact same live account in real time.*
+Tired of trying 30 expired codes or forgetting which ones you already typed in-game? We rebuilt the entire gift code system from the ground up to be real-time, community-driven, and effortless to use.
 
 ---
 
-### 📹 2. 8-Minute Scroll Video Upload & AI Rank Detection
-* 🎞️ **Record Once, Scan All**: Instead of taking 25 individual screenshots, record a single video scrolling down your in-game roster or leaderboard. Our AI Vision model extracts keyframes and processes everyone in batch (up to 8-minute videos)!
-* 🎖️ **Auto R1 to R4 Ranks**: AI automatically identifies and pre-fills member ranks directly from section headers before you confirm.
+## ⚡ What's New?
+
+### 🎯 1. Smart "Redeemed Codes" Tracker (Local & Private)
+* 📋 **One-Click Auto-Tracking**: Whenever you click **Copy**, the code is instantly placed on your clipboard **and** marked as *"Redeemed"* with a subtle checkmark.
+* 👁️ **Hide Redeemed Codes Toggle**: Filter your view to only show fresh, unredeemed codes. No more wasting time on codes you've already claimed in-game!
+* 💾 Saved safely in your local browser storage — 0 account required to use.
 
 ---
 
-### 🔑 3. Passkeys (WebAuthn / FIDO2) & Signal Protocol Privacy
-* 🛡️ **Zero Passwords Needed**: Sign into your Command Center or Player Portal using **Face ID, Touch ID, or Windows Hello** with one-time backup recovery codes.
-* 🔒 **Encrypted Diplomacy**: Guild Leader Hall direct channels and bilateral treaties remain strictly protected by Signal Double Ratchet and X3DH cryptography.
+### 🤝 2. Community Crowdsourcing — Submit Hidden Codes!
+* 🔍 **Found a new code in alliance chat, Discord, or stream?** Hit the **`+ Submit a Code`** button!
+* 🎖️ **Get Credited**: Add your Commander Name or Discord tag (e.g. *Shepard #1042*) — your handle will be permanently displayed on the code card and in the Community Hall of Fame!
 
 ---
 
-### 🏆 4. Weekly Challenges & Season Tiers
-* 🎯 **Weekly Checklists**: The Player Portal now features weekly objective checklists (attendance, Glory contribution, power checkpoints) paired with Bronze, Silver, and Gold season tiers based on 4-week consistency.
+### 👍 3. Real-Time Community Upvotes & Auto-Verification
+* ⚡ **"Works" vs "Expired" Voting**: When new codes are submitted by players, they enter **Pending Community Verification**.
+* 🛡️ **Autonomous Consensus**:
+  * **+3 Net Upvotes** ➔ Automatically moves to **Verified Codes** with a gold shield!
+  * **-3 Downvotes** ➔ Automatically moves to the **Expired Archive** so nobody wastes their time.
+* 🔒 Protected by Google authentication & strict Firestore rules to guarantee fair 1-person 1-vote integrity.
 
 ---
 
-### 🌐 5. Instant Self-Service Guild Requests
-* 🚀 **In-App Onboarding**: Guild leaders can now request their free, private instance directly from the app login screen (**"Request a Guild"** tab). Fill in your guild tag, server number, admin ID, and Discord contact to get provisioned in under 5 minutes!
+### 📦 4. Collapsible Expired Codes Archive
+* 🧹 Keep your screen clean: older and expired codes are now neatly tucked away into an expandable archive with one-click viewing.
 
 ---
 
-📖 **Explore the updated presentation & try the live sandbox**:
-👉 **https://fgfwiki.com/guild-tool**
+### 🧩 5. Browser Extension Preview Coming Soon!
+* 💻 This real-time database architecture lays the exact foundation for our upcoming **Chrome & Firefox Gift Codes Companion Extension** — featuring instant Alt+Tab copy hotkeys and browser toolbar notifications whenever fresh loot drops!
 
-💬 **Join our official community & get support (Permanent Link)**:
+---
+
+📖 **Claim your loot & vote on active codes right now**:
+👉 **https://fgfwiki.com/gift-codes**
+
+💬 **Have feedback or found a secret code? Share it with us**:
 👉 **https://discord.gg/hpZ3TpKujf**

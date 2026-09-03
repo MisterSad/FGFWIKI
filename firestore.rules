@@ -185,6 +185,100 @@ service cloud.firestore {
         && (resource.data.authorUid == request.auth.uid || isAdmin());
     }
 
+    // Community-driven Gift Codes & Voting System.
+    // Public read; authenticated users can propose codes and vote; admin can moderate.
+    match /gift_codes/{codeId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+              'code', 'submittedBy', 'submitterUid', 'rewards', 'status',
+              'upvotes', 'downvotes', 'upvotesCount', 'downvotesCount', 'createdAt'
+            ])
+        && request.resource.data.submitterUid == request.auth.uid
+        && request.resource.data.code is string
+        && request.resource.data.code.size() >= 2
+        && request.resource.data.code.size() <= 32
+        && (!('submittedBy' in request.resource.data) ||
+            (request.resource.data.submittedBy is string
+              && request.resource.data.submittedBy.size() <= 40))
+        && (!('rewards' in request.resource.data) ||
+            (request.resource.data.rewards is string
+              && request.resource.data.rewards.size() <= 100))
+        && (request.resource.data.status == 'pending'
+            || (request.resource.data.status == 'verified' && isAdmin()))
+        && request.resource.data.upvotes is list
+        && request.resource.data.upvotes.hasOnly([request.auth.uid])
+        && request.resource.data.downvotes is list
+        && request.resource.data.downvotes.size() == 0
+        && request.resource.data.upvotesCount is int
+        && request.resource.data.upvotesCount == 1
+        && request.resource.data.downvotesCount is int
+        && request.resource.data.downvotesCount == 0;
+
+      allow update: if request.auth != null
+        && (
+          isAdmin()
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'upvotes', 'upvotesCount', 'downvotes', 'downvotesCount', 'status'
+            ])
+            && request.resource.data.upvotesCount == request.resource.data.upvotes.size()
+            && request.resource.data.downvotesCount == request.resource.data.downvotes.size()
+            // Cannot be in both upvotes and downvotes
+            && !(request.resource.data.upvotes.hasAny([request.auth.uid]) && request.resource.data.downvotes.hasAny([request.auth.uid]))
+            // Upvotes delta: unchanged, +1 (caller added), or -1 (caller removed)
+            && (
+              request.resource.data.upvotes == resource.data.upvotes
+              || (
+                request.resource.data.upvotes.size() == resource.data.upvotes.size() + 1
+                && request.resource.data.upvotes.hasAll(resource.data.upvotes)
+                && request.resource.data.upvotes.hasAny([request.auth.uid])
+                && !resource.data.upvotes.hasAny([request.auth.uid])
+              )
+              || (
+                request.resource.data.upvotes.size() == resource.data.upvotes.size() - 1
+                && resource.data.upvotes.hasAll(request.resource.data.upvotes)
+                && resource.data.upvotes.hasAny([request.auth.uid])
+                && !request.resource.data.upvotes.hasAny([request.auth.uid])
+              )
+            )
+            // Downvotes delta: unchanged, +1 (caller added), or -1 (caller removed)
+            && (
+              request.resource.data.downvotes == resource.data.downvotes
+              || (
+                request.resource.data.downvotes.size() == resource.data.downvotes.size() + 1
+                && request.resource.data.downvotes.hasAll(resource.data.downvotes)
+                && request.resource.data.downvotes.hasAny([request.auth.uid])
+                && !resource.data.downvotes.hasAny([request.auth.uid])
+              )
+              || (
+                request.resource.data.downvotes.size() == resource.data.downvotes.size() - 1
+                && resource.data.downvotes.hasAll(request.resource.data.downvotes)
+                && resource.data.downvotes.hasAny([request.auth.uid])
+                && !request.resource.data.downvotes.hasAny([request.auth.uid])
+              )
+            )
+            // Status: either unchanged or following consensus thresholds
+            && (
+              request.resource.data.status == resource.data.status
+              || (
+                request.resource.data.status == 'verified'
+                && request.resource.data.upvotesCount >= 3
+                && request.resource.data.upvotesCount - request.resource.data.downvotesCount >= 2
+              )
+              || (
+                request.resource.data.status == 'expired'
+                && request.resource.data.downvotesCount >= 3
+                && request.resource.data.downvotesCount - request.resource.data.upvotesCount >= 2
+              )
+            )
+          )
+        );
+
+      allow delete: if request.auth != null && isAdmin();
+    }
+
     // Default deny everything else.
     match /{document=**} {
       allow read, write: if false;
