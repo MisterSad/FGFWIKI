@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.js && node scripts/generate-llms.js && vite build && node scripts/generate-seo-html.js",
+    "build": "node scripts/generate-sitemap.js && node scripts/generate-llms.js && node scripts/build-extension.js && vite build && node scripts/generate-seo-html.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
