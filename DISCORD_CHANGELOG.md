@@ -1,47 +1,49 @@
-# 🎁 HUGE UPDATE: Interactive Gift Codes, Community Voting & Redeem Tracker!
+# 🎁 HUGE UPDATE: Interactive Gift Codes & Official Chrome / Firefox Extension!
 
-Hey Commanders! We just deployed a massive overhaul to our **Gift Codes** hub on **fgfwiki.com/gift-codes**! 🚀
+Hey Commanders! We just deployed a massive double update to **FGF Wiki**: an interactive, community-driven **Gift Codes** hub on **fgfwiki.com/gift-codes**, and our brand new **FGF Wiki Companion Extension for Chrome & Firefox**! 🚀
 
-Tired of trying 30 expired codes or forgetting which ones you already typed in-game? We rebuilt the entire gift code system from the ground up to be real-time, community-driven, and effortless to use.
+Tired of testing 30 expired codes or forgetting which ones you already typed in-game? We rebuilt everything from the ground up to make claiming rewards effortless and fast.
 
 ---
 
 ## ⚡ What's New?
 
-### 🎯 1. Smart "Redeemed Codes" Tracker (Local & Private)
-* 📋 **One-Click Auto-Tracking**: Whenever you click **Copy**, the code is instantly placed on your clipboard **and** marked as *"Redeemed"* with a subtle checkmark.
-* 👁️ **Hide Redeemed Codes Toggle**: Filter your view to only show fresh, unredeemed codes. No more wasting time on codes you've already claimed in-game!
-* 💾 Saved safely in your local browser storage — 0 account required to use.
+### 🧩 1. Official Chrome & Firefox Companion Extension (Ready to Download!)
+* ⚡ **Ultra-Light & Instant**: Weighing under 40 KB, our Manifest V3 companion opens in under 10ms right from your browser toolbar.
+* 📋 **1-Click Copy & Alt+Tab Flow**: One tap copies any gift code to your clipboard and automatically marks it as redeemed. Switch to the game, paste, done!
+* 🔴 **Live Unredeemed Badge**: A discrete gold badge in your browser toolbar alerts you whenever fresh codes are discovered!
+* 💾 **Direct Download**: Get the ready-to-use packages for Chrome and Firefox directly from the gift codes page on **https://fgfwiki.com/gift-codes** (with a simple 3-step setup guide)!
 
 ---
 
-### 🤝 2. Community Crowdsourcing — Submit Hidden Codes!
+### 🎯 2. Smart "Redeemed Codes" Tracker (Local & Private)
+* 📋 **Auto-Tracking on Web**: Click **Copy** on the site and the code is immediately checked off.
+* 👁️ **Hide Redeemed Toggle**: Filter your view to only display codes you haven't claimed yet.
+* 🔒 100% private, saved safely in your browser without requiring an account.
+
+---
+
+### 🤝 3. Community Crowdsourcing — Submit Hidden Codes!
 * 🔍 **Found a new code in alliance chat, Discord, or stream?** Hit the **`+ Submit a Code`** button!
-* 🎖️ **Get Credited**: Add your Commander Name or Discord tag (e.g. *Shepard #1042*) — your handle will be permanently displayed on the code card and in the Community Hall of Fame!
+* 🎖️ **Get Credited**: Add your Commander Name or Discord tag (e.g. *Shepard #1042*) to get permanent recognition on the code card and in the Community Hall of Fame!
 
 ---
 
-### 👍 3. Real-Time Community Upvotes & Auto-Verification
-* ⚡ **"Works" vs "Expired" Voting**: When new codes are submitted by players, they enter **Pending Community Verification**.
-* 🛡️ **Autonomous Consensus**:
-  * **+3 Net Upvotes** ➔ Automatically moves to **Verified Codes** with a gold shield!
-  * **-3 Downvotes** ➔ Automatically moves to the **Expired Archive** so nobody wastes their time.
-* 🔒 Protected by Google authentication & strict Firestore rules to guarantee fair 1-person 1-vote integrity.
+### 👍 4. Real-Time Community Upvotes & Auto-Verification
+* ⚡ **"Works" vs "Expired" Consensus**:
+  * **+3 Net Upvotes** ➔ Automatically promoted to **Verified Codes** with a gold shield!
+  * **-3 Downvotes** ➔ Moved to the **Expired Archive** so nobody wastes their time.
+* 🛡️ Powered by Google authentication and strict Firestore security rules.
 
 ---
 
-### 📦 4. Collapsible Expired Codes Archive
-* 🧹 Keep your screen clean: older and expired codes are now neatly tucked away into an expandable archive with one-click viewing.
+### 📦 5. Collapsible Expired Codes Archive
+* 🧹 Keep your screen clean: older and expired codes are neatly organized in an expandable archive.
 
 ---
 
-### 🧩 5. Browser Extension Preview Coming Soon!
-* 💻 This real-time database architecture lays the exact foundation for our upcoming **Chrome & Firefox Gift Codes Companion Extension** — featuring instant Alt+Tab copy hotkeys and browser toolbar notifications whenever fresh loot drops!
-
----
-
-📖 **Claim your loot & vote on active codes right now**:
+📖 **Claim your codes & download the extension right now**:
 👉 **https://fgfwiki.com/gift-codes**
 
-💬 **Have feedback or found a secret code? Share it with us**:
+💬 **Have feedback or found a secret code? Let us know in Discord**:
 👉 **https://discord.gg/hpZ3TpKujf**

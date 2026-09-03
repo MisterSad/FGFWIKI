@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-fgf-wiki \"vitest run --config vitest.rules.config.js\""
+    "test:rules": "firebase emulators:exec --only firestore --project demo-fgf-wiki \"vitest run --config vitest.rules.config.js\"",
+    "build:extension": "node scripts/build-extension.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

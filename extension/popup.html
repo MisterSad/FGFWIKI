@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FGF Wiki - Gift Codes Companion</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <img src="icons/icon-32.png" alt="FGF Logo" class="brand-logo" width="24" height="24">
+                <div class="brand-text">
+                    <span class="brand-title">FGF WIKI</span>
+                    <span class="brand-subtitle">GIFT CODES</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="https://fgfwiki.com/gift-codes" target="_blank" rel="noreferrer" class="icon-btn" title="Open Wiki in new tab" aria-label="Open Wiki">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- Stats & Controls Bar -->
+        <div class="controls-bar">
+            <div class="stats-badge" id="stats-badge">
+                <span class="status-dot"></span>
+                <span id="stats-text">Loading codes...</span>
+            </div>
+            <div class="filter-actions">
+                <button id="toggle-redeemed-btn" class="toggle-btn" title="Hide or show redeemed codes">
+                    <svg id="eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="toggle-redeemed-label">Hide Redeemed</span>
+                </button>
+                <a href="https://fgfwiki.com/gift-codes" target="_blank" rel="noreferrer" class="submit-btn" title="Submit a code on FGF Wiki">
+                    + Submit
+                </a>
+            </div>
+        </div>
+
+        <!-- Codes Scrollable List -->
+        <main class="content-scroll" id="codes-container" role="feed">
+            <div class="loading-spinner" id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Synchronizing gift codes...</p>
+            </div>
+            <div class="codes-list" id="codes-list" style="display: none;"></div>
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <p>No active codes found matching your filter.</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="https://fgfwiki.com/gift-codes" target="_blank" rel="noreferrer" class="footer-link">
+                View Full Wiki & Community Votes ↗
+            </a>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -38,3 +38,7 @@ public/llms-full.txt
 
 # Vercel
 .vercel
+
+# Built extension packages
+dist-extension/
+
