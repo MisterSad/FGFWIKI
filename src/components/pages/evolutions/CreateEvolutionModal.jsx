@@ -5,6 +5,32 @@ import {
 import { addEvolutionThread } from '../../../services/firebaseUtils';
 import { CATEGORIES } from '../../../data/evolutionCategories';
 
+// Mirror of the bounds enforced server-side in firestore.rules (evolutions.create).
+// Keeping them in sync means the user is warned while typing instead of hitting a
+// silent Firestore rejection on submit.
+const TITLE_MIN = 3;
+const TITLE_MAX = 120;
+const DESCRIPTION_MIN = 5;
+const DESCRIPTION_MAX = 5000;
+
+function CharCounter({ id, value, max }) {
+    const used = value.length;
+    const nearLimit = used >= max * 0.9;
+    return (
+        <span
+            id={id}
+            style={{
+                fontSize: '0.72rem',
+                fontFamily: 'var(--font-mono)',
+                color: nearLimit ? '#eab308' : 'var(--text-dim)',
+                flexShrink: 0
+            }}
+        >
+            {used} / {max}
+        </span>
+    );
+}
+
 export default function CreateEvolutionModal({
     currentUser,
     isAdmin,
@@ -75,7 +101,20 @@ export default function CreateEvolutionModal({
             return;
         }
 
-        if (!newTitle.trim() || !newDescription.trim() || submitting) return;
+        if (submitting) return;
+
+        const trimmedTitle = newTitle.trim();
+        const trimmedDescription = newDescription.trim();
+
+        if (trimmedTitle.length < TITLE_MIN) {
+            setFormError(`The title must be at least ${TITLE_MIN} characters long.`);
+            return;
+        }
+
+        if (trimmedDescription.length < DESCRIPTION_MIN) {
+            setFormError(`The description must be at least ${DESCRIPTION_MIN} characters long.`);
+            return;
+        }
 
         setSubmitting(true);
         try {
@@ -89,9 +128,9 @@ export default function CreateEvolutionModal({
             }
 
             await addEvolutionThread({
-                title: newTitle,
+                title: trimmedTitle,
                 category: newCategory,
-                description: newDescription,
+                description: trimmedDescription,
                 displayName: trimmedAuthor,
                 serverNumber: parsedServer,
             }, currentUser.uid, isAdmin);
@@ -317,12 +356,18 @@ export default function CreateEvolutionModal({
 
                     {/* Title Field */}
                     <div style={{ marginBottom: '1rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 'bold' }}>
-                            Evolution Title *
-                        </label>
+                        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                            <label htmlFor="evolution-title" style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 'bold' }}>
+                                Evolution Title *
+                            </label>
+                            <CharCounter id="evolution-title-count" value={newTitle} max={TITLE_MAX} />
+                        </div>
                         <input
+                            id="evolution-title"
+                            aria-describedby="evolution-title-count"
                             type="text"
                             required
+                            maxLength={TITLE_MAX}
                             value={newTitle}
                             onChange={(e) => setNewTitle(e.target.value)}
                             placeholder='e.g. Add a "Claim All" button for mailbox rewards'
@@ -418,12 +463,18 @@ export default function CreateEvolutionModal({
 
                     {/* Detailed Description */}
                     <div style={{ marginBottom: '1.25rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 'bold' }}>
-                            Detailed Problem & Proposed Solution *
-                        </label>
+                        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                            <label htmlFor="evolution-description" style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 'bold' }}>
+                                Detailed Problem &amp; Proposed Solution *
+                            </label>
+                            <CharCounter id="evolution-description-count" value={newDescription} max={DESCRIPTION_MAX} />
+                        </div>
                         <textarea
+                            id="evolution-description"
+                            aria-describedby="evolution-description-count"
                             required
                             rows={4}
+                            maxLength={DESCRIPTION_MAX}
                             value={newDescription}
                             onChange={(e) => setNewDescription(e.target.value)}
                             placeholder="Describe the current issue in detail and how you suggest resolving or improving it..."

@@ -111,17 +111,45 @@ service cloud.firestore {
         && request.resource.data.votesCount is int
         && request.resource.data.votesCount == request.resource.data.votes.size()
         && request.resource.data.commentCount == 0;
+      // Regular users may only toggle their own vote, or move the comment counter
+      // by one. Both branches are deliberately narrow:
+      //   - votes: exactly one uid added OR removed, and it must be the caller's.
+      //     hasAll() forces every other voter to be preserved, so a client cannot
+      //     swap the list for fabricated uids of the same length (which the older
+      //     size-only check allowed).
+      //   - commentCount: a strict +/-1 delta with nothing else changing, so it can
+      //     only follow a real evolution_comments create/delete round-trip.
       allow update: if request.auth != null
         && (
           isAdmin()
           || (
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes', 'votesCount', 'commentCount'])
-            // Counters must stay consistent with the actual vote list...
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes', 'votesCount'])
             && request.resource.data.votesCount == request.resource.data.votes.size()
-            // ...and a single write may only add or remove one vote at a time,
-            // which prevents mass vote stuffing from a compromised client.
-            && request.resource.data.votes.size() <= resource.data.votes.size() + 1
-            && request.resource.data.votes.size() >= resource.data.votes.size() - 1
+            && (
+              // Adding the caller's own vote.
+              (
+                request.resource.data.votes.size() == resource.data.votes.size() + 1
+                && request.resource.data.votes.hasAll(resource.data.votes)
+                && request.resource.data.votes.hasAny([request.auth.uid])
+                && !resource.data.votes.hasAny([request.auth.uid])
+              )
+              // Removing the caller's own vote.
+              || (
+                request.resource.data.votes.size() == resource.data.votes.size() - 1
+                && resource.data.votes.hasAll(request.resource.data.votes)
+                && resource.data.votes.hasAny([request.auth.uid])
+                && !request.resource.data.votes.hasAny([request.auth.uid])
+              )
+            )
+          )
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentCount'])
+            // get() with a default keeps legacy documents (created before the
+            // counter existed) writable instead of erroring out on a missing field.
+            && (
+              request.resource.data.commentCount == resource.data.get('commentCount', 0) + 1
+              || request.resource.data.commentCount == resource.data.get('commentCount', 0) - 1
+            )
           )
         );
       allow delete: if request.auth != null

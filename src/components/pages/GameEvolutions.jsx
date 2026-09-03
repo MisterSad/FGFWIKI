@@ -14,11 +14,11 @@ import {
 } from '../../services/firebaseUtils';
 import ProfileSetupModal from '../modals/ProfileSetupModal';
 import { CATEGORIES } from '../../data/evolutionCategories';
+import { isAdminEmail } from '../../lib/constants.js';
 import {
     calculateCommunityScore,
     getDynamicDemandTier
 } from '../../lib/evolutions';
-import { exportEvolutionsToPDF } from '../../lib/pdfExport';
 import EvolutionCard from './evolutions/EvolutionCard';
 import CreateEvolutionModal from './evolutions/CreateEvolutionModal';
 import EvolutionDetailModal from './evolutions/EvolutionDetailModal';
@@ -27,18 +27,12 @@ export default function GameEvolutions() {
     const { threadId: routeThreadId } = useParams();
     const { currentUser, userProfile, saveProfile, signInWithGoogle } = useAuth();
 
-    // Admin detection: strictly authenticated admin email
-    const isAdmin = useMemo(() => {
-        if (!currentUser) return false;
-        const email = (currentUser.email || '').trim().toLowerCase();
-        const adminList = [
-            'fgfwiki@gmail.com',
-            'fgfwiki@google.com',
-            'fgfwiwi@gmail.com',
-            'vieira.andre@proton.me'
-        ];
-        return adminList.includes(email);
-    }, [currentUser]);
+    // Admin detection: strictly authenticated admin email.
+    // Cosmetic only — moderation writes are re-validated by firestore.rules.
+    const isAdmin = useMemo(
+        () => isAdminEmail(currentUser?.email),
+        [currentUser]
+    );
 
     const [threads, setThreads] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -220,6 +214,9 @@ export default function GameEvolutions() {
         setIsExportingPDF(true);
         setExportProgress({ current: 1, total: threads.length });
         try {
+            // jsPDF is ~140 kB gzipped and only ever used by admins, so it is pulled
+            // in on demand instead of shipping inside the /evolutions route chunk.
+            const { exportEvolutionsToPDF } = await import('../../lib/pdfExport');
             const targetThreads = sortedThreads.length > 0 ? sortedThreads : threads;
             await exportEvolutionsToPDF(
                 targetThreads,

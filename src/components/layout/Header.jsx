@@ -3,23 +3,18 @@ import { User, LogOut, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
+import { isAdminEmail } from '../../lib/constants.js';
 import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Header({ onLoginClick, onSearchClick, onProfileClick }) {
     const { currentUser, userProfile, logout } = useAuth();
     const { t } = useTranslation();
 
-    const isAdmin = React.useMemo(() => {
-        if (!currentUser) return false;
-        const email = (currentUser.email || '').trim().toLowerCase();
-        const adminList = [
-            'fgfwiki@gmail.com',
-            'fgfwiki@google.com',
-            'fgfwiwi@gmail.com',
-            'vieira.andre@proton.me'
-        ];
-        return adminList.includes(email);
-    }, [currentUser]);
+    // Cosmetic only: gates the ADMIN badge. Real authority is firestore.rules.
+    const isAdmin = React.useMemo(
+        () => isAdminEmail(currentUser?.email),
+        [currentUser]
+    );
 
     // Format user display name with server number if configured
     const userDisplayName = React.useMemo(() => {
