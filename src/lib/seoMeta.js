@@ -119,6 +119,25 @@ export function buildCanonicalUrl(pathname, langCode) {
  * URLs are constructed by path (never string-replaced), so the home
  * route gets a correct, distinct URL per language.
  */
+/**
+ * A news or guide entry from `gameData.js`, as resolved for a dynamic route.
+ * `title` and `content` hold i18n keys, not literal text.
+ *
+ * @typedef {object} SeoTip
+ * @property {string} title
+ * @property {string} content
+ * @property {Array<{image?: string}>} [sections] Used to pick an OpenGraph image.
+ */
+
+/**
+ * An event entry from `gameData.js`, as resolved for a dynamic route.
+ *
+ * @typedef {object} SeoEvent
+ * @property {string} title
+ * @property {string} description
+ * @property {string} [image] Absolute-from-root path, used as the OpenGraph image.
+ */
+
 export function buildHreflangLinks(pathname) {
     const path = pathname === '/' ? '' : pathname;
     const links = SUPPORTED_LANGS.map((code) => ({
@@ -139,8 +158,8 @@ export function buildHreflangLinks(pathname) {
  * @param {string} params.pathname SPA route path (e.g. '/guides/beginner-guide')
  * @param {string} params.langCode One of the 23 URL language codes
  * @param {(key: string, options?: {defaultValue?: string}) => string} params.t Translation function
- * @param {object|null} [params.tip] Resolved news/guide entry from gameData (if dynamic route)
- * @param {object|null} [params.event] Resolved event entry from gameData (if dynamic route)
+ * @param {SeoTip|null} [params.tip] Resolved news/guide entry from gameData (if dynamic route)
+ * @param {SeoEvent|null} [params.event] Resolved event entry from gameData (if dynamic route)
  */
 export function computePageMeta({ pathname, langCode, t, tip = null, event = null }) {
     const canonicalUrl = buildCanonicalUrl(pathname, langCode);

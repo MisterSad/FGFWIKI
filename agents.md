@@ -87,10 +87,12 @@ Tout nouveau fichier doit être placé dans le bon sous-dossier selon sa respons
 ### 10. 🧪 La Triade de Validation Obligatoire Avant Commit
 Aucun commit ni push ne peut être effectué si l'une des trois commandes suivantes échoue :
 ```bash
-npm test          # 1. Tous les tests Vitest doivent passer (100%)
-npm run lint      # 2. 0 erreur et 0 warning ESLint
-npm run build     # 3. Compilation Vite propre sans erreur ni warning
+npm test           # 1. Tous les tests Vitest doivent passer (100%)
+npm run lint       # 2. 0 erreur et 0 warning ESLint
+npm run typecheck  # 3. TypeScript checkJs sur src/lib + src/services : 0 erreur
+npm run build      # 4. Compilation Vite propre sans erreur ni warning
 ```
+Le `typecheck` n'exige **aucune** migration vers TypeScript : il vérifie les annotations JSDoc déjà présentes. Quand tu ajoutes une fonction dans `src/lib/` ou `src/services/`, annote ses paramètres et son retour — c'est ce qui rend la vérification utile plutôt que décorative.
 **Quatrième commande, obligatoire dès que `firestore.rules` est touché** (nécessite Java) :
 ```bash
 npm run test:rules   # 34 assertions d'autorisation sur l'émulateur Firestore

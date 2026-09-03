@@ -32,7 +32,7 @@ export const saveUserToolData = async (uid, toolId, data) => {
  * 
  * @param {string} uid User ID
  * @param {string} toolId Unique identifier for the tool
- * @returns {object|null} The saved configuration, or null if it doesn't exist
+ * @returns {Promise<object|null>} The saved configuration, or null if it doesn't exist
  */
 export const loadUserToolData = async (uid, toolId) => {
     if (!uid) return null;
@@ -234,7 +234,10 @@ export const subscribeEvolutionThreads = (onData) => {
 export const addEvolutionThread = async ({ title, category, description, displayName, serverNumber }, uid, isAdmin = false) => {
     if (!uid) throw new Error("Authentication required");
     const authorName = (displayName || '').trim() || 'Commander';
-    const serverNum = parseInt(serverNumber, 10) || 1;
+    // Callers pass the raw form value, which is a string, but a number is just as
+    // valid a caller contract — String() makes both paths explicit rather than
+    // relying on parseInt coercing whatever it is handed.
+    const serverNum = parseInt(String(serverNumber), 10) || 1;
 
     const newThread = {
         title: title.trim(),

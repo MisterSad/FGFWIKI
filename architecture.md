@@ -42,7 +42,7 @@ graph TD
 - **Internationalisation** : `i18next` + `react-i18next` avec **23 langues supportées à 100% de parité**
 - **Iconographie** : `lucide-react`
 - **Hébergement & CDN** : Vercel Edge Network avec middleware Edge natif
-- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (4 suites, 25 tests unitaires + 34 tests de règles Firestore sur émulateur) + GitHub Actions (`npm audit` bloquant en high/critical + Dependabot)
+- **Qualité & Tests** : ESLint 10 (Flat Config) + TypeScript en mode `checkJs` sur la logique pure (`npm run typecheck`, sans migration `.ts`) + Vitest 4 (4 suites, 25 tests unitaires + 34 tests de règles Firestore sur émulateur) + GitHub Actions (`npm audit` bloquant en high/critical + Dependabot)
 
 ---
 
@@ -304,13 +304,15 @@ FGF WIKI propose une expérience traduite dans 23 langues avec **100% de complé
 ## 9. Pipeline de Build, CI/CD & Déploiement Edge
 
 ```bash
-# Triade de validation locale (obligatoire avant tout commit)
-npm run lint      # ESLint : 0 erreur, 0 warning
-npm test          # Vitest : 21 tests, 100% de succès
-npm run build     # Génération du sitemap + compilation Vite/Rolldown propre
+# Validation locale (obligatoire avant tout commit)
+npm run lint       # ESLint : 0 erreur, 0 warning
+npm run typecheck  # TypeScript checkJs sur src/lib + src/services : 0 erreur
+npm test           # Vitest : 25 tests unitaires, 100% de succès
+npm run build      # Génération du sitemap + compilation Vite/Rolldown propre
+npm run test:rules # Si firestore.rules a changé (nécessite Java)
 ```
 
-- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → `npm audit --audit-level=high` → lint → test → build sur Node 20. Aucune fusion ne passe si l'une des étapes échoue (garantie zéro régression côté qualité et zéro CVE high/critical connue).
+- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → `npm audit --audit-level=high` → lint → typecheck → test → build sur Node 20. Aucune fusion ne passe si l'une des étapes échoue (garantie zéro régression côté qualité et zéro CVE high/critical connue).
 - **Dependabot (`.github/dependabot.yml`)** : PR hebdomadaires groupées pour npm (patch/minor), mensuelles pour les GitHub Actions épinglées.
 - **Déploiement Continu** : Tout push sur `main` déclenche le déploiement automatique sur Vercel Edge. Le middleware (`middleware.js`) intercepte les requêtes pour exclure les assets statiques et renvoyer un véritable code HTTP 404 sur les URLs inexistantes.
 - **Déploiement Firestore (manuel)** : Les modifications de `firestore.rules` et `firestore.indexes.json` ne sont **pas** déployées par Vercel :

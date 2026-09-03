@@ -27,6 +27,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # JSDoc-driven type checking over the pure logic (src/lib, src/services).
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Test
         run: npm run test
 

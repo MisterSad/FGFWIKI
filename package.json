@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "node scripts/generate-sitemap.js && node scripts/generate-llms.js && vite build && node scripts/generate-seo-html.js",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
     "test:rules": "firebase emulators:exec --only firestore --project demo-fgf-wiki \"vitest run --config vitest.rules.config.js\""
@@ -38,6 +39,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "sharp": "^0.35.3",
+    "typescript": "^7.0.2",
     "vite": "^8.0.11",
     "vitest": "^4.1.10"
   }

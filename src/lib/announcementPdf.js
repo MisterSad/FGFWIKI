@@ -250,7 +250,9 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
     doc.text(thanksMsg, margin + 5, y + 18);
 
     // --- 8. FOOTERS & PAGINATION ON ALL PAGES ---
-    const totalPages = doc.internal.getNumberOfPages();
+    // Public jsPDF API rather than reaching into `doc.internal`, which is
+    // undocumented, untyped, and free to change between releases.
+    const totalPages = doc.getNumberOfPages();
     for (let p = 1; p <= totalPages; p++) {
         doc.setPage(p);
 
