@@ -42,7 +42,7 @@ graph TD
 - **Internationalisation** : `i18next` + `react-i18next` avec **23 langues supportées à 100% de parité**
 - **Iconographie** : `lucide-react`
 - **Hébergement & CDN** : Vercel Edge Network avec middleware Edge natif
-- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (4 suites, 21 tests automatisés) + GitHub Actions
+- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (4 suites, 25 tests automatisés) + GitHub Actions (`npm audit` bloquant en high/critical + Dependabot)
 
 ---
 
@@ -64,9 +64,11 @@ FGF WIKI/
 ├── .nvmrc                    # 📌 Version Node.js requise (20.x)
 ├── package.json
 │
-├── .github/workflows/        # 🤖 Pipeline CI GitHub Actions
-│   ├── ci.yml                # lint + test + build sur chaque push/PR
-│   └── update-videos.yml     # Rafraîchissement automatisé des vidéos Mirandus
+├── .github/
+│   ├── dependabot.yml        # 🔍 Veille CVE npm (hebdo) + GitHub Actions (mensuel)
+│   └── workflows/            # 🤖 Pipeline CI GitHub Actions
+│       ├── ci.yml            # audit + lint + test + build sur chaque push/PR
+│       └── update-videos.yml # Rafraîchissement automatisé des vidéos Mirandus
 │
 ├── public/                   # 📦 Assets publics statiques distribués tels quels
 │   ├── locales/              # 🌐 23 répertoires de langues (en, fr, de, es, zh, etc.)
@@ -113,6 +115,7 @@ FGF WIKI/
 │   │   │   ├── GuildTool.jsx        # Vitrine de l'outil de gestion de guilde (100% gratuit)
 │   │   │   ├── Builder.jsx          # Portail des calculateurs du jeu
 │   │   │   ├── Terms.jsx            # Conditions d'utilisation
+│   │   │   ├── Privacy.jsx          # Politique de confidentialité (RGPD)
 │   │   │   └── NotFound.jsx         # Page d'erreur 404 spatiale
 │   │   │
 │   │   ├── tools/            # Calculateurs de jeu modulaires
@@ -135,6 +138,7 @@ FGF WIKI/
 │   │       ├── CommentSection.jsx   # Espace commentaires temps réel Firestore
 │   │       ├── TranslatableText.jsx # Composant de traduction automatique (Google Cloud)
 │   │       ├── InstantGamingBanner.jsx # Bannière partenaire dynamique
+│   │       ├── ConsentBanner.jsx    # Bandeau de consentement RGPD/ePrivacy
 │   │       └── AmbientSignal.jsx    # Effet sonore d'ambiance et signal radio
 │   │
 │   ├── services/             # Couche d'accès aux données & API
@@ -148,6 +152,8 @@ FGF WIKI/
 │   │   └── useAmbientSignal.js # Gestion de l'audio synthétisé
 │   │
 │   ├── lib/                  # Logique pure de calcul (sans JSX ni dépendance DOM)
+│   │   ├── consent.js        # Lecture/écriture du consentement + événement de réouverture
+│   │   ├── constants.js      # URLs officielles + ADMIN_EMAILS (source unique côté client)
 │   │   ├── evolutions.js     # Algorithme de scoring d'engagement, tiers & labels catégories
 │   │   ├── championCost.js   # Tables et formules d'expérience des champions
 │   │   ├── partnerUtils.js   # Logique partenaire Instant Gaming
@@ -222,10 +228,23 @@ firebase deploy --only firestore:rules,firestore:indexes
 ### Rôle Administrateur Strict
 - Les comptes administrateurs officiels sont : **`fgfwiki@gmail.com`**, **`fgfwiki@google.com`**, **`fgfwiwi@gmail.com`**, **`vieira.andre@proton.me`**.
 - **Règles Firestore** : La fonction serveur `isAdmin()` valide strictement l'email du token d'authentification (`request.auth.token.email`). C'est la seule source d'autorité.
-- **Client React** : La variable `isAdmin` dans `GameEvolutions.jsx` et `Header.jsx` est purement cosmétique (affichage des outils de modération). Aucune vérification par nom d'affichage (`displayName`) n'est autorisée.
+- **Client React** : `isAdmin` provient de la source unique `ADMIN_EMAILS` / `isAdminEmail()` dans `src/lib/constants.js`, importée par `GameEvolutions.jsx` et `Header.jsx`. Elle est purement cosmétique (affichage des outils de modération). Aucune vérification par nom d'affichage (`displayName`) n'est autorisée.
+- ⚠️ **Deux endroits à synchroniser** pour ajouter un admin : `src/lib/constants.js` (client) **et** `firestore.rules` (autorité serveur). Les règles Firestore ne peuvent pas importer de JS.
+
+### Écritures Communautaires Strictement Bornées
+La règle `evolutions.update` n'autorise un utilisateur non-admin qu'à deux choses, et rien d'autre :
+- **Vote** : ajouter ou retirer **son propre** `uid` (un seul par écriture). Les `hasAll()` imposent que tous les autres votants soient préservés — un client ne peut donc pas remplacer la liste par des uid fabriqués de même longueur.
+- **`commentCount`** : un delta strict de ±1, sans qu'aucun autre champ ne change.
+
+### Consentement & RGPD
+- `src/lib/consent.js` conserve la décision du visiteur (`fgfwiki_consent`) **uniquement en localStorage** ; elle n'est jamais envoyée à un serveur ni rattachée à un compte.
+- **Vercel Web Analytics n'est monté qu'après opt-in explicite** (`App.jsx`). Aucune mesure ne démarre tant qu'aucune décision n'a été prise.
+- Refuser est aussi simple qu'accepter (même taille, même proéminence), la fermeture ne vaut jamais consentement, et le choix est révocable depuis le footer ou `/privacy` via l'événement `CONSENT_OPEN_EVENT`.
+- Bumper `CONSENT_VERSION` invalide les décisions antérieures et redemande le consentement : à faire dès que le périmètre des traitements change.
+- **Toute nouvelle fonctionnalité qui collecte ou transmet des données doit être ajoutée à `Privacy.jsx`** (et à ses clés dans les 23 langues) avant d'être livrée.
 
 ### Défense en Profondeur
-- **Firebase App Check (reCAPTCHA v3)** : initialisé dans `src/services/firebase.js` derrière la variable `VITE_FIREBASE_RECAPTCHA_SITE_KEY`, chargé par import dynamique pour ne pas alourdir le chunk critique. Protège Firestore et Auth contre les abus scriptés.
+- **Firebase App Check (reCAPTCHA v3)** : initialisé dans `src/services/firebase.js` derrière la variable `VITE_FIREBASE_RECAPTCHA_SITE_KEY`, chargé par import dynamique pour ne pas alourdir le chunk critique. Protège Firestore et Auth contre les abus scriptés. ⚠️ **Le bloc est purement conditionnel : si la variable n'est pas définie côté Vercel au build, App Check ne s'initialise jamais, silencieusement.** Vérifier son activation réelle en production via la présence de `window.grecaptcha` et d'une requête vers `recaptcha` dans l'onglet réseau.
 - **Content Security Policy** : définie dans `vercel.json` — `script-src` sans `'unsafe-inline'` (le bloc JSON-LD de `index.html` est autorisé par son hash SHA-256), `object-src 'none'`, `frame-ancestors 'none'`, `connect-src` restreint aux domaines nécessaires.
 - **Headers de sécurité** : HSTS (`preload`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` restrictive.
 - **Clés API** : aucune clé en dur dans le dépôt. La clé Google Translation est transmise via le header `x-goog-api-key` (jamais dans l'URL, pour éviter les fuites par referer/logs) et doit être restreinte par referrer dans la console Google Cloud.
@@ -284,7 +303,8 @@ npm test          # Vitest : 21 tests, 100% de succès
 npm run build     # Génération du sitemap + compilation Vite/Rolldown propre
 ```
 
-- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → lint → test → build sur Node 20. Aucune fusion ne passe si l'une des trois étapes échoue (garantie zéro régression côté qualité).
+- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → `npm audit --audit-level=high` → lint → test → build sur Node 20. Aucune fusion ne passe si l'une des étapes échoue (garantie zéro régression côté qualité et zéro CVE high/critical connue).
+- **Dependabot (`.github/dependabot.yml`)** : PR hebdomadaires groupées pour npm (patch/minor), mensuelles pour les GitHub Actions épinglées.
 - **Déploiement Continu** : Tout push sur `main` déclenche le déploiement automatique sur Vercel Edge. Le middleware (`middleware.js`) intercepte les requêtes pour exclure les assets statiques et renvoyer un véritable code HTTP 404 sur les URLs inexistantes.
 - **Déploiement Firestore (manuel)** : Les modifications de `firestore.rules` et `firestore.indexes.json` ne sont **pas** déployées par Vercel :
   ```bash

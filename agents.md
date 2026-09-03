@@ -61,14 +61,22 @@ Tout nouveau fichier doit être placé dans le bon sous-dossier selon sa respons
 
 ### 7. 🔒 Sécurité Firestore & Authentification Admin
 - **Compte Administrateur Officiel** : Les emails administrateurs stricts sont **`fgfwiki@gmail.com`**, **`fgfwiki@google.com`**, **`fgfwiwi@gmail.com`**, et **`vieira.andre@proton.me`**.
+- **Source unique côté client** : la liste vit dans `ADMIN_EMAILS` / `isAdminEmail()` (`src/lib/constants.js`). Ne jamais recopier la liste dans un composant. Ajouter un admin impose de modifier **deux** endroits, et seulement deux : `src/lib/constants.js` (cosmétique) et `firestore.rules` (autorité réelle).
 - Ne jamais utiliser le pseudonyme (`displayName`) pour octroyer des privilèges administrateur (faille d'usurpation).
 - Toute modification des structures de données Firestore doit s'accompagner de la mise à jour des règles dans `firestore.rules` (whitelists de champs `hasOnly`, bornes de taille, immutabilité des commentaires).
+- **Borner le contenu, pas seulement la taille** : une règle qui ne contrôle que `size()` d'un tableau laisse un client en remplacer intégralement le contenu. Pour toute liste modifiable par un utilisateur (votes, membres…), imposer `hasAll()` sur l'état précédent et vérifier que l'élément ajouté ou retiré est bien `request.auth.uid`. Pour un compteur, imposer un delta strict de ±1.
 
 ### 8. 🌐 Parité Absolue des 23 Langues (i18n)
 - Toute nouvelle clé de traduction ajoutée dans `public/locales/en/translation.json` **DOIT être obligatoirement propagée dans les 22 autres langues** :
   `ar`, `de`, `es`, `fi`, `fr`, `id`, `it`, `ja`, `ko`, `ms`, `nb`, `nl`, `pl`, `pt`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh`, `zh-tw`.
 - Le test `npm test` vérifie cette complétude automatiquement (`tests/seo.test.js`).
 - **⚠️ Cache-Buster Obligatoire** : Toute modification du **contenu** d'un ou plusieurs fichiers `translation.json` (pas seulement l'ajout de clés) impose de bump le paramètre `?v=YYYYMMDD-N` du `loadPath` dans `src/i18n.js`. Sans cela, le Service Worker et les caches HTTP continuent de servir les anciennes traductions de façon invisible (incident Guild Tool du 23/08/2026).
+
+### 8bis. 🔏 Confidentialité & Consentement (RGPD)
+- **Toute fonctionnalité qui collecte, stocke ou transmet une donnée à un tiers doit être documentée dans `src/components/pages/Privacy.jsx`** avant livraison, avec ses clés propagées dans les 23 langues.
+- **Aucune mesure d'audience ni appel tiers non essentiel ne doit démarrer sans opt-in explicite.** Vercel Analytics n'est monté que si `consent.analytics === true` (`App.jsx`) ; tout nouveau traceur suit la même règle.
+- Refuser doit rester aussi simple qu'accepter (même taille, même proéminence) et la fermeture du bandeau ne vaut jamais consentement.
+- Si le périmètre des traitements change, bumper `CONSENT_VERSION` dans `src/lib/consent.js` : les décisions antérieures sont invalidées et le consentement est redemandé.
 
 ### 9. 🎨 Accessibilité (WCAG 2.2 AA) & Design System
 - Utiliser systématiquement les variables du thème Asimov-Gold (`--gold`, `--text-primary`, `--text-secondary`, `--text-dim: #5E5B50`, `--bg-void`, `--bg-surface`, `--bg-elevated`).
@@ -123,6 +131,8 @@ Les modifications d'infrastructure suivent des protocoles stricts, appris des in
 - [ ] Toutes les nouvelles clés de traduction sont-elles présentes dans les 23 fichiers de langue ?
 - [ ] Ai-je bump le cache-buster `?v=` de `src/i18n.js` si le contenu des traductions a changé ?
 - [ ] Les règles Firestore sont-elles à jour et sécurisées pour `fgfwiwi@gmail.com` ?
+- [ ] Une nouvelle liste ou un compteur modifiable est-il borné en **contenu** (`hasAll` + `request.auth.uid`), pas seulement en taille ?
+- [ ] Toute nouvelle collecte de données est-elle documentée dans `Privacy.jsx` et soumise au consentement si elle n'est pas essentielle ?
 - [ ] Ai-je déployé règles/index Firestore (`firebase deploy --only firestore:rules,firestore:indexes`) si impactés ?
 - [ ] Toute nouvelle requête `where + orderBy` a-t-elle son index composite ?
 - [ ] Ai-je recalculé le hash CSP si le JSON-LD de `index.html` a changé ?
