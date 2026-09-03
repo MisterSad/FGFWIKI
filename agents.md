@@ -91,6 +91,11 @@ npm test          # 1. Tous les tests Vitest doivent passer (100%)
 npm run lint      # 2. 0 erreur et 0 warning ESLint
 npm run build     # 3. Compilation Vite propre sans erreur ni warning
 ```
+**Quatrième commande, obligatoire dès que `firestore.rules` est touché** (nécessite Java) :
+```bash
+npm run test:rules   # 34 assertions d'autorisation sur l'émulateur Firestore
+```
+Toute nouvelle règle permissive doit s'accompagner d'un test du chemin de **refus** : prouver qu'un autre utilisateur ne peut pas en abuser vaut mieux que prouver que le cas nominal fonctionne.
 
 ### 11. 📢 Maintenance Systématique du `DISCORD_CHANGELOG.md`
 - Toute mise à jour ou évolution du site doit **obligatoirement s'accompagner de la réécriture intégrale du fichier `DISCORD_CHANGELOG.md`**.

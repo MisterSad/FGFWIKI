@@ -42,7 +42,7 @@ graph TD
 - **Internationalisation** : `i18next` + `react-i18next` avec **23 langues supportées à 100% de parité**
 - **Iconographie** : `lucide-react`
 - **Hébergement & CDN** : Vercel Edge Network avec middleware Edge natif
-- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (4 suites, 25 tests automatisés) + GitHub Actions (`npm audit` bloquant en high/critical + Dependabot)
+- **Qualité & Tests** : ESLint 10 (Flat Config) + Vitest 4 (4 suites, 25 tests unitaires + 34 tests de règles Firestore sur émulateur) + GitHub Actions (`npm audit` bloquant en high/critical + Dependabot)
 
 ---
 
@@ -230,6 +230,13 @@ firebase deploy --only firestore:rules,firestore:indexes
 - **Règles Firestore** : La fonction serveur `isAdmin()` valide strictement l'email du token d'authentification (`request.auth.token.email`). C'est la seule source d'autorité.
 - **Client React** : `isAdmin` provient de la source unique `ADMIN_EMAILS` / `isAdminEmail()` dans `src/lib/constants.js`, importée par `GameEvolutions.jsx` et `Header.jsx`. Elle est purement cosmétique (affichage des outils de modération). Aucune vérification par nom d'affichage (`displayName`) n'est autorisée.
 - ⚠️ **Deux endroits à synchroniser** pour ajouter un admin : `src/lib/constants.js` (client) **et** `firestore.rules` (autorité serveur). Les règles Firestore ne peuvent pas importer de JS.
+
+### Tests des Règles (garde-fou obligatoire)
+Les règles étant l'unique couche d'autorisation, elles ont leur propre suite exécutée sur l'émulateur Firestore :
+```bash
+npm run test:rules   # démarre l'émulateur, joue 34 assertions, l'éteint
+```
+Prérequis : Java (`brew install openjdk`, puis préfixer avec `PATH="/opt/homebrew/opt/openjdk/bin:$PATH"`). La CI a son propre job `firestore-rules` : un échec là-bas signale une **régression d'autorisation**, pas un problème de build. Les tests marqués `regression:` rejouent des failles réellement exploitables avant l'audit de septembre 2026 — ils échouent contre l'ancienne règle et passent contre la nouvelle. Ne jamais les supprimer.
 
 ### Écritures Communautaires Strictement Bornées
 La règle `evolutions.update` n'autorise un utilisateur non-admin qu'à deux choses, et rien d'autre :

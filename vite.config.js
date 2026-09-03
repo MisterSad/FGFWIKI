@@ -29,5 +29,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.js'],
+    // Rules tests need the Firestore emulator (and therefore Java), so they run
+    // through their own config via `npm run test:rules`.
+    exclude: ['**/node_modules/**', '**/dist/**', 'tests/rules/**'],
   },
 })
