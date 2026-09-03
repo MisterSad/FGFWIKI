@@ -61,7 +61,7 @@ FGF WIKI/
 ├── vite.config.js            # ⚙️ Compilation Vite/Rolldown & découpage des chunks
 ├── eslint.config.js          # 🧹 Configuration ESLint 10 Flat Config
 ├── .env.example              # 🔑 Modèle documenté des variables d'environnement VITE_*
-├── .nvmrc                    # 📌 Version Node.js requise (20.x)
+├── .nvmrc                    # 📌 Version Node.js requise (24.x, LTS actif) — lue aussi par Vercel
 ├── package.json
 │
 ├── .github/
@@ -312,7 +312,8 @@ npm run build      # Génération du sitemap + compilation Vite/Rolldown propre
 npm run test:rules # Si firestore.rules a changé (nécessite Java)
 ```
 
-- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → `npm audit --audit-level=high` → lint → typecheck → test → build sur Node 20. Aucune fusion ne passe si l'une des étapes échoue (garantie zéro régression côté qualité et zéro CVE high/critical connue).
+- **CI GitHub Actions (`.github/workflows/ci.yml`)** : Chaque push et chaque PR exécutent `npm ci` → `npm audit --audit-level=high` → lint → typecheck → test → build sur Node 24. Aucune fusion ne passe si l'une des étapes échoue (garantie zéro régression côté qualité et zéro CVE high/critical connue).
+- **Version de Node** : le plancher réel de la chaîne de développement est fixé par `jsdom` (`^22.22.2 || ^24.15.0 || >=26`) et `undici` (`>=22.19`), d'où `engines: >=22.22.2`. Node 20 est en fin de vie depuis avril 2026 et ne peut plus faire tourner la suite de tests composants.
 - **Dependabot (`.github/dependabot.yml`)** : PR hebdomadaires groupées pour npm (patch/minor), mensuelles pour les GitHub Actions épinglées.
 - **Déploiement Continu** : Tout push sur `main` déclenche le déploiement automatique sur Vercel Edge. Le middleware (`middleware.js`) intercepte les requêtes pour exclure les assets statiques et renvoyer un véritable code HTTP 404 sur les URLs inexistantes.
 - **Déploiement Firestore (manuel)** : Les modifications de `firestore.rules` et `firestore.indexes.json` ne sont **pas** déployées par Vercel :
