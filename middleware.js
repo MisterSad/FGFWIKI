@@ -21,6 +21,7 @@ const SPA_ROUTES = [
     '/ground-teams',
     '/terms',
     '/terms-and-conditions',
+    '/privacy',
 ];
 
 export default function middleware(request) {

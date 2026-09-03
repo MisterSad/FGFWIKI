@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Slik håndterer FGF WIKI dataene dine: hva som samles inn, hvem som behandler det, hvor lenge det lagres og hvordan du bruker GDPR-rettighetene dine."
     },
     "navigation": {
         "home": "Hjem",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Personvern",
+        "privacy_choice": "Personvernvalg"
     },
     "common": {
         "kinetic": "Kinetisk",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Ditt personvernvalg",
+        "desc": "Vi bruker anonym besøksmåling for å se hvilke guider som er nyttige. Den kjører bare hvis du godtar. Alt annet på wikien fungerer uansett.",
+        "essential_note": "Innlogging, språket ditt og lagrede verktøyinnstillinger ligger på enheten din fordi nettstedet trenger dem. De brukes aldri til sporing.",
+        "learn_more": "Les personvernerklæringen",
+        "accept": "Godta",
+        "refuse": "Avslå"
+    },
+    "privacy_page": {
+        "back_btn": "Tilbake",
+        "badge": "Personvern og data",
+        "title": "Personvernerklæring",
+        "last_updated": "Sist oppdatert: 3. september 2026",
+        "intro": "FGF WIKI er et gratis, ikke-kommersielt fanprosjekt. Vi samler inn så lite som mulig: du kan lese hver guide, tier-liste og kalkulator uten konto og uten å bli sporet. Denne siden forklarer nøyaktig hva som skjer med de få dataene vi faktisk håndterer.",
+        "controller_title": "1. Hvem som er ansvarlig",
+        "controller_desc": "FGF WIKI drives av én frivillig spiller fra fellesskapet, uten selskap bak og uten inntekter utover en partnerlenke som bidrar til å dekke hostingen. Spørsmål om dataene dine: skriv til fgfwiki@gmail.com.",
+        "data_title": "2. Hva vi samler inn",
+        "data_intro": "Ingenting i det hele tatt hvis du bare leser wikien uten å logge inn og avslår måling. Alt nedenfor skjer bare når du velger en funksjon som krever det.",
+        "data_account_title": "Kontoen din",
+        "data_account_desc": "Hvis du logger inn, gir Google Firebase Authentication oss e-postadressen din og, ved Google-innlogging, visningsnavn og profilbilde. Vi bruker det bare for å vite hvem som publiserer.",
+        "data_profile_title": "Kommandantprofilen din",
+        "data_profile_desc": "Kallenavnet og servernummeret du velger, pluss kalkulatorinnstillingene du lagrer. Kallenavn og servernummer vises offentlig ved siden av kommentarene og forslagene dine.",
+        "data_analytics_title": "Besøksmåling",
+        "data_analytics_desc": "Bare hvis du godtar det: Vercel Web Analytics teller sidevisninger uten informasjonskapsler og uten å bygge en profil om deg. Å avslå endrer ingenting annet på nettstedet.",
+        "data_storage_title": "Data som blir på enheten din",
+        "data_storage_desc": "Språket ditt, favorittene dine, personvernvalget ditt og en hurtigbuffer med oversettelser blir i nettleseren. De når aldri serverne våre, og du kan slette dem når som helst i nettleserinnstillingene.",
+        "third_title": "3. Hvem andre er involvert",
+        "third_desc": "Google (Firebase) drifter innlogging og database. Vercel hoster nettstedet og måler, med ditt samtykke, besøk. Instant Gaming leverer partnerbanneret. Vi selger aldri dataene dine og deler dem aldri til annonsering.",
+        "translation_title": "4. Oversett-knappen",
+        "translation_desc": "Når du trykker Oversett under en kommentar, sendes teksten i den kommentaren til Google Cloud Translation for å bli oversatt. Ingenting sendes før du trykker, og resultatet mellomlagres i din egen nettleser.",
+        "retention_title": "5. Hvor lenge vi lagrer",
+        "retention_desc": "Profilen og innleggene dine blir så lenge kontoen finnes, fordi kommentarer og forslag er del av en offentlig diskusjon. Sletter du en kommentar, forsvinner den umiddelbart. Ber du oss slette kontoen, forsvinner alt som hører til den.",
+        "rights_title": "6. Rettighetene dine",
+        "rights_desc": "Du kan be om en kopi av dataene dine, få dem rettet eller slettet, og protestere mot bruken. Skriv til fgfwiki@gmail.com, så svarer vi innen en måned. Bor du i EU eller Storbritannia og er misfornøyd med svaret, kan du klage til din nasjonale datatilsynsmyndighet.",
+        "cookies_title": "7. Informasjonskapsler og valget ditt",
+        "cookies_desc": "Vi bruker ingen annonsekapsler og ingen tredjepartssporere. Det vi lagrer på enheten din er enten nødvendig for at nettstedet skal virke, eller underlagt samtykket ditt, som målingen. Du kan ombestemme deg når som helst.",
+        "cookies_manage": "Endre personvernvalget mitt",
+        "changes_title": "8. Endringer i erklæringen",
+        "changes_desc": "Hvis vi legger til en funksjon som behandler data annerledes, oppdaterer vi denne siden og endrer datoen øverst. Påvirker endringen det du samtykket til, spør vi deg på nytt.",
+        "contact_title": "9. Kontakt",
+        "contact_desc": "Spørsmål, rettelser, sletteforespørsler: fgfwiki@gmail.com. Du når oss også på fellesskapets Discord."
     }
 }

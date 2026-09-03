@@ -23,8 +23,10 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
     const [currentUser, setCurrentUser] = useState(null);
-    // If Firebase isn't configured, there's nothing to load — render immediately.
-    const [loading, setLoading] = useState(() => !auth);
+    // Only block the first render while a real Firebase session is being restored.
+    // Without Firebase configured there is nothing to wait for, so the wiki renders
+    // immediately with auth-dependent features disabled (see README, local setup).
+    const [loading, setLoading] = useState(() => Boolean(auth));
     // Community profile (nickname + server number), persisted in Firestore.
     const [userProfile, setUserProfile] = useState(null);
     const [profileLoaded, setProfileLoaded] = useState(false);

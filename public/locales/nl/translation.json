@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Hoe FGF WIKI met je gegevens omgaat: wat er wordt verzameld, wie het verwerkt, hoe lang het wordt bewaard en hoe je je AVG-rechten uitoefent."
     },
     "navigation": {
         "home": "Thuis",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Privacy",
+        "privacy_choice": "Privacykeuze"
     },
     "common": {
         "kinetic": "Kinetisch",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Jouw privacykeuze",
+        "desc": "We gebruiken anonieme bezoekersmeting om te zien welke gidsen nuttig zijn. Die draait alleen als je akkoord gaat. De rest van de wiki werkt hoe dan ook.",
+        "essential_note": "Inloggen, je taal en je opgeslagen instellingen staan op je apparaat omdat de site ze nodig heeft. Ze worden nooit gebruikt om je te volgen.",
+        "learn_more": "Lees het privacybeleid",
+        "accept": "Accepteren",
+        "refuse": "Weigeren"
+    },
+    "privacy_page": {
+        "back_btn": "Terug",
+        "badge": "Privacy & gegevens",
+        "title": "Privacybeleid",
+        "last_updated": "Laatst bijgewerkt: 3 september 2026",
+        "intro": "FGF WIKI is een gratis, niet-commercieel fanproject. We verzamelen zo min mogelijk: je kunt elke gids, tierlijst en rekentool lezen zonder account en zonder gevolgd te worden. Deze pagina legt precies uit wat er gebeurt met de weinige gegevens die we wel verwerken.",
+        "controller_title": "1. Wie verantwoordelijk is",
+        "controller_desc": "FGF WIKI wordt beheerd door één vrijwillige speler uit de community, zonder bedrijf erachter en zonder inkomsten behalve een partnerlink die helpt de hosting te betalen. Vragen over je gegevens? Mail naar fgfwiki@gmail.com.",
+        "data_title": "2. Wat we verzamelen",
+        "data_intro": "Helemaal niets als je de wiki alleen leest zonder in te loggen en de meting weigert. Alles hieronder gebeurt alleen als je een functie kiest die het nodig heeft.",
+        "data_account_title": "Je account",
+        "data_account_desc": "Als je inlogt, geeft Google Firebase Authentication ons je e-mailadres en, bij inloggen met Google, je weergavenaam en profielfoto. We gebruiken dit alleen om te weten wie er plaatst.",
+        "data_profile_title": "Je commandantprofiel",
+        "data_profile_desc": "De bijnaam en het servernummer die je kiest, plus de rekentool-instellingen die je opslaat. Je bijnaam en servernummer staan openbaar bij je reacties en voorstellen.",
+        "data_analytics_title": "Bezoekersmeting",
+        "data_analytics_desc": "Alleen als je akkoord gaat: Vercel Web Analytics telt paginaweergaven zonder cookies en zonder een profiel van je op te bouwen. Weigeren verandert verder niets aan de site.",
+        "data_storage_title": "Gegevens op je apparaat",
+        "data_storage_desc": "Je taal, je favorieten, je privacykeuze en een vertaalcache blijven in je browser. Ze bereiken onze servers nooit en je kunt ze altijd wissen via je browserinstellingen.",
+        "third_title": "3. Wie er nog meer bij betrokken is",
+        "third_desc": "Google (Firebase) host het inlogsysteem en de database. Vercel host de site en meet met jouw toestemming het bezoek. Instant Gaming levert de partnerbanner. We verkopen je gegevens nooit en delen ze nooit voor advertenties.",
+        "translation_title": "4. De knop Vertalen",
+        "translation_desc": "Als je onder een reactie op Vertalen drukt, wordt de tekst van die reactie naar Google Cloud Translation gestuurd om vertaald te worden. Er wordt niets verstuurd voordat je op de knop drukt, en het resultaat blijft in je eigen browser.",
+        "retention_title": "5. Hoe lang we het bewaren",
+        "retention_desc": "Je profiel en je berichten blijven zolang je account bestaat, omdat reacties en voorstellen deel uitmaken van een openbare discussie. Verwijder je een reactie, dan is die meteen weg. Vraag je ons je account te verwijderen, dan verdwijnt alles wat eraan hangt mee.",
+        "rights_title": "6. Je rechten",
+        "rights_desc": "Je kunt een kopie van je gegevens vragen, ze laten corrigeren of wissen, en bezwaar maken tegen het gebruik ervan. Mail naar fgfwiki@gmail.com en we antwoorden binnen een maand. Woon je in de EU of het VK en ben je niet tevreden met ons antwoord, dan kun je klagen bij je nationale toezichthouder.",
+        "cookies_title": "7. Cookies en jouw keuze",
+        "cookies_desc": "We gebruiken geen advertentiecookies en geen trackers van derden. Wat we op je apparaat opslaan is nodig om de site te laten werken of valt, zoals de meting, onder jouw toestemming. Je kunt altijd van gedachten veranderen.",
+        "cookies_manage": "Mijn privacykeuze wijzigen",
+        "changes_title": "8. Wijzigingen in dit beleid",
+        "changes_desc": "Als we een functie toevoegen die gegevens anders verwerkt, werken we deze pagina bij en passen we de datum bovenaan aan. Raakt de wijziging waar je toestemming voor gaf, dan vragen we het je opnieuw.",
+        "contact_title": "9. Contact",
+        "contact_desc": "Vragen, correcties, verwijderverzoeken: fgfwiki@gmail.com. Je kunt ons ook bereiken op de community-Discord."
     }
 }

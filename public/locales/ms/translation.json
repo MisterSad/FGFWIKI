@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Cara FGF WIKI mengendalikan data anda: apa yang dikumpul, siapa yang memprosesnya, berapa lama disimpan dan cara menggunakan hak GDPR anda."
     },
     "navigation": {
         "home": "Rumah",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Privasi",
+        "privacy_choice": "Pilihan privasi"
     },
     "common": {
         "kinetic": "Kinetik",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Pilihan privasi anda",
+        "desc": "Kami menggunakan pengukuran audiens tanpa nama untuk mengetahui panduan mana yang berguna. Ia hanya berjalan jika anda setuju. Semua perkara lain di wiki tetap berfungsi.",
+        "essential_note": "Log masuk, bahasa anda dan tetapan alat yang disimpan berada pada peranti anda kerana laman ini memerlukannya. Ia tidak pernah digunakan untuk menjejaki anda.",
+        "learn_more": "Baca dasar privasi",
+        "accept": "Terima",
+        "refuse": "Tolak"
+    },
+    "privacy_page": {
+        "back_btn": "Kembali",
+        "badge": "Privasi & data",
+        "title": "Dasar privasi",
+        "last_updated": "Kemas kini terakhir: 3 September 2026",
+        "intro": "FGF WIKI ialah projek peminat percuma dan bukan komersial. Kami mengumpul sesedikit mungkin: anda boleh membaca setiap panduan, senarai tier dan kalkulator tanpa akaun dan tanpa dijejaki. Halaman ini menerangkan dengan tepat apa yang berlaku kepada sedikit data yang kami kendalikan.",
+        "controller_title": "1. Siapa yang bertanggungjawab",
+        "controller_desc": "FGF WIKI dikendalikan oleh seorang pemain sukarelawan daripada komuniti, tanpa syarikat di belakangnya dan tanpa pendapatan selain pautan rakan kongsi yang membantu menampung kos hosting. Untuk sebarang soalan tentang data anda, tulis ke fgfwiki@gmail.com.",
+        "data_title": "2. Apa yang kami kumpul",
+        "data_intro": "Tiada apa-apa langsung jika anda hanya membaca wiki tanpa log masuk dan menolak pengukuran. Semua di bawah hanya berlaku apabila anda memilih ciri yang memerlukannya.",
+        "data_account_title": "Akaun anda",
+        "data_account_desc": "Jika anda log masuk, Google Firebase Authentication memberi kami alamat e-mel anda dan, bagi log masuk Google, nama paparan serta gambar profil anda. Kami menggunakannya hanya untuk mengetahui siapa yang menyiarkan.",
+        "data_profile_title": "Profil komander anda",
+        "data_profile_desc": "Nama samaran dan nombor pelayan yang anda pilih, serta tetapan kalkulator yang anda simpan. Nama samaran dan nombor pelayan anda dipaparkan secara awam di sebelah komen dan cadangan anda.",
+        "data_analytics_title": "Pengukuran audiens",
+        "data_analytics_desc": "Hanya jika anda menerimanya: Vercel Web Analytics mengira paparan halaman tanpa kuki dan tanpa membina profil tentang anda. Menolaknya tidak mengubah apa-apa lagi di laman ini.",
+        "data_storage_title": "Data yang disimpan pada peranti anda",
+        "data_storage_desc": "Bahasa, kegemaran, pilihan privasi dan cache terjemahan anda kekal dalam pelayar. Ia tidak pernah sampai ke pelayan kami dan anda boleh memadamkannya bila-bila masa melalui tetapan pelayar.",
+        "third_title": "3. Siapa lagi yang terlibat",
+        "third_desc": "Google (Firebase) mengendalikan sistem log masuk dan pangkalan data. Vercel menghoskan laman ini dan, dengan kebenaran anda, mengukur audiens. Instant Gaming menyediakan sepanduk rakan kongsi. Kami tidak pernah menjual data anda dan tidak berkongsinya untuk pengiklanan.",
+        "translation_title": "4. Butang Terjemah",
+        "translation_desc": "Apabila anda menekan Terjemah di bawah sesuatu komen, teks komen itu dihantar ke perkhidmatan Google Cloud Translation untuk diterjemahkan. Tiada apa-apa dihantar sebelum anda menekan butang, dan hasilnya disimpan dalam pelayar anda sendiri.",
+        "retention_title": "5. Berapa lama kami menyimpannya",
+        "retention_desc": "Profil dan siaran anda kekal selagi akaun anda wujud, kerana komen dan cadangan adalah sebahagian daripada perbincangan awam. Komen yang anda padam hilang serta-merta. Jika anda meminta akaun dipadam, semua yang berkaitan turut hilang.",
+        "rights_title": "6. Hak anda",
+        "rights_desc": "Anda boleh meminta salinan data anda, membetulkannya atau memadamkannya, dan boleh membantah penggunaannya. Tulis ke fgfwiki@gmail.com dan kami akan menjawab dalam tempoh sebulan. Jika anda tinggal di EU atau UK dan tidak berpuas hati dengan jawapan kami, anda boleh mengadu kepada pihak berkuasa perlindungan data negara anda.",
+        "cookies_title": "7. Kuki dan pilihan anda",
+        "cookies_desc": "Kami tidak menggunakan kuki pengiklanan mahupun penjejak pihak ketiga. Apa yang kami simpan pada peranti anda sama ada diperlukan untuk laman ini berfungsi atau, seperti pengukuran, tertakluk pada kebenaran anda. Anda boleh menukar fikiran bila-bila masa.",
+        "cookies_manage": "Tukar pilihan privasi saya",
+        "changes_title": "8. Perubahan pada dasar ini",
+        "changes_desc": "Jika kami menambah ciri yang mengendalikan data secara berbeza, kami akan mengemas kini halaman ini dan menukar tarikh di atas. Jika perubahan itu menjejaskan apa yang anda persetujui, kami akan bertanya semula.",
+        "contact_title": "9. Hubungi kami",
+        "contact_desc": "Soalan, pembetulan, permintaan pemadaman: fgfwiki@gmail.com. Anda juga boleh menghubungi kami di Discord komuniti."
     }
 }

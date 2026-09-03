@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Cara FGF WIKI menangani data Anda: apa yang dikumpulkan, siapa yang memprosesnya, berapa lama disimpan, dan cara menggunakan hak GDPR Anda."
     },
     "navigation": {
         "home": "Rumah",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Privasi",
+        "privacy_choice": "Pilihan privasi"
     },
     "common": {
         "kinetic": "Kinetic",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Pilihan privasi Anda",
+        "desc": "Kami memakai pengukuran audiens anonim untuk tahu panduan mana yang berguna. Ini hanya berjalan jika Anda setuju. Semua hal lain di wiki tetap berfungsi.",
+        "essential_note": "Login, bahasa, dan pengaturan alat yang tersimpan berada di perangkat Anda karena situs membutuhkannya. Semua itu tidak pernah dipakai untuk melacak Anda.",
+        "learn_more": "Baca kebijakan privasi",
+        "accept": "Terima",
+        "refuse": "Tolak"
+    },
+    "privacy_page": {
+        "back_btn": "Kembali",
+        "badge": "Privasi & data",
+        "title": "Kebijakan privasi",
+        "last_updated": "Terakhir diperbarui: 3 September 2026",
+        "intro": "FGF WIKI adalah proyek penggemar gratis dan nonkomersial. Kami mengumpulkan sesedikit mungkin: Anda bisa membaca setiap panduan, tier list, dan kalkulator tanpa akun dan tanpa dilacak. Halaman ini menjelaskan persis apa yang terjadi pada sedikit data yang kami tangani.",
+        "controller_title": "1. Siapa yang bertanggung jawab",
+        "controller_desc": "FGF WIKI dikelola oleh satu pemain sukarelawan dari komunitas, tanpa perusahaan di belakangnya dan tanpa pendapatan selain tautan mitra yang membantu menutup biaya hosting. Untuk pertanyaan soal data Anda, tulis ke fgfwiki@gmail.com.",
+        "data_title": "2. Apa yang kami kumpulkan",
+        "data_intro": "Tidak ada sama sekali jika Anda hanya membaca wiki tanpa masuk dan menolak pengukuran. Semua di bawah ini hanya terjadi saat Anda memilih fitur yang membutuhkannya.",
+        "data_account_title": "Akun Anda",
+        "data_account_desc": "Jika Anda masuk, Google Firebase Authentication memberi kami alamat email Anda dan, untuk login Google, nama tampilan serta foto profil. Kami memakainya hanya untuk tahu siapa yang memposting.",
+        "data_profile_title": "Profil komandan Anda",
+        "data_profile_desc": "Nama panggilan dan nomor server yang Anda pilih, ditambah pengaturan kalkulator yang Anda simpan. Nama panggilan dan nomor server tampil publik di samping komentar dan usulan Anda.",
+        "data_analytics_title": "Pengukuran audiens",
+        "data_analytics_desc": "Hanya jika Anda menyetujuinya: Vercel Web Analytics menghitung tampilan halaman tanpa cookie dan tanpa membangun profil tentang Anda. Menolaknya tidak mengubah apa pun yang lain di situs.",
+        "data_storage_title": "Data yang tersimpan di perangkat Anda",
+        "data_storage_desc": "Bahasa, favorit, pilihan privasi, dan cache terjemahan tetap di peramban Anda. Semua itu tidak pernah sampai ke server kami dan bisa Anda hapus kapan saja lewat pengaturan peramban.",
+        "third_title": "3. Siapa lagi yang terlibat",
+        "third_desc": "Google (Firebase) menjalankan sistem login dan basis data. Vercel meng-hosting situs dan, dengan persetujuan Anda, mengukur audiens. Instant Gaming menyediakan banner mitra. Kami tidak pernah menjual data Anda dan tidak membagikannya untuk iklan.",
+        "translation_title": "4. Tombol Terjemahkan",
+        "translation_desc": "Saat Anda menekan Terjemahkan di bawah sebuah komentar, teks komentar itu dikirim ke layanan Google Cloud Translation untuk diterjemahkan. Tidak ada yang dikirim sebelum Anda menekan tombolnya, dan hasilnya disimpan di peramban Anda sendiri.",
+        "retention_title": "5. Berapa lama kami menyimpannya",
+        "retention_desc": "Profil dan kiriman Anda bertahan selama akun Anda ada, karena komentar dan usulan adalah bagian dari diskusi publik. Komentar yang Anda hapus langsung hilang. Jika Anda minta akun dihapus, semua yang terkait ikut terhapus.",
+        "rights_title": "6. Hak Anda",
+        "rights_desc": "Anda bisa meminta salinan data Anda, memperbaikinya, atau menghapusnya, dan bisa menolak penggunaannya. Tulis ke fgfwiki@gmail.com dan kami menjawab dalam satu bulan. Jika Anda tinggal di UE atau Inggris dan tidak puas dengan jawaban kami, Anda dapat mengadu ke otoritas perlindungan data negara Anda.",
+        "cookies_title": "7. Cookie dan pilihan Anda",
+        "cookies_desc": "Kami tidak memakai cookie iklan maupun pelacak pihak ketiga. Yang kami simpan di perangkat Anda memang dibutuhkan agar situs berjalan, atau, seperti pengukuran, tunduk pada persetujuan Anda. Anda bisa berubah pikiran kapan saja.",
+        "cookies_manage": "Ubah pilihan privasi saya",
+        "changes_title": "8. Perubahan kebijakan ini",
+        "changes_desc": "Jika kami menambah fitur yang menangani data secara berbeda, kami akan memperbarui halaman ini dan mengubah tanggal di atas. Jika perubahan menyangkut persetujuan Anda, kami akan bertanya lagi.",
+        "contact_title": "9. Kontak",
+        "contact_desc": "Pertanyaan, koreksi, permintaan penghapusan: fgfwiki@gmail.com. Anda juga bisa menghubungi kami di Discord komunitas."
     }
 }

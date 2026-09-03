@@ -9,6 +9,8 @@ import Terms from './components/pages/Terms';
 import LoginModal from './components/modals/LoginModal';
 import SearchModal from './components/modals/SearchModal';
 import ProfileSetupModal from './components/modals/ProfileSetupModal';
+import ConsentBanner from './components/common/ConsentBanner';
+import { readConsent, writeConsent, CONSENT_OPEN_EVENT } from './lib/consent.js';
 
 // Language-prefixed URLs (/fr/guides, /de/news/...) share a single SPA:
 // the prefix is detected at startup and used as the router basename.
@@ -47,12 +49,31 @@ const GiftCodes = lazyWithRetry(() => import('./components/pages/GiftCodes'));
 const CreatorsCorner = lazyWithRetry(() => import('./components/pages/CreatorsCorner'));
 const GuildTool = lazyWithRetry(() => import('./components/pages/GuildTool'));
 const GameEvolutions = lazyWithRetry(() => import('./components/pages/GameEvolutions'));
+const Privacy = lazyWithRetry(() => import('./components/pages/Privacy'));
 const NotFound = lazyWithRetry(() => import('./components/pages/NotFound'));
 
 function App() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  // Consent for non-essential processing. `null` means "not decided yet", which
+  // is the only state that forces the banner open on load.
+  const [consent, setConsent] = useState(readConsent);
+  const [isConsentOpen, setIsConsentOpen] = useState(consent === null);
+
+  // The footer and the privacy policy page re-open the banner through this event,
+  // so a decision can be withdrawn as easily as it was given.
+  useEffect(() => {
+    const openConsent = () => setIsConsentOpen(true);
+    window.addEventListener(CONSENT_OPEN_EVENT, openConsent);
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, openConsent);
+  }, []);
+
+  const decideConsent = (analytics) => {
+    setConsent(writeConsent(analytics));
+    setIsConsentOpen(false);
+  };
 
   // Global keyboard shortcut for Spotlight Search (Cmd+K, Ctrl+K)
   useEffect(() => {
@@ -107,12 +128,22 @@ function App() {
                 <Route path="/game-evolutions" element={<Navigate to="/evolutions" replace />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+                <Route path="/privacy" element={<Privacy />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </Layout>
         </Suspense>
-        <Analytics />
+        {/* Measurement is mounted only after an explicit opt-in (GDPR/ePrivacy). */}
+        {consent?.analytics && <Analytics />}
+        {isConsentOpen && (
+          <ConsentBanner
+            canDismiss={consent !== null}
+            onAccept={() => decideConsent(true)}
+            onRefuse={() => decideConsent(false)}
+            onClose={() => setIsConsentOpen(false)}
+          />
+        )}
         <LoginModal
           isOpen={isLoginModalOpen}
           onClose={() => setIsLoginModalOpen(false)}

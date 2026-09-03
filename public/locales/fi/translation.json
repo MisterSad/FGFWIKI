@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Näin FGF WIKI käsittelee tietojasi: mitä kerätään, kuka käsittelee, kuinka kauan säilytetään ja miten käytät GDPR-oikeuksiasi."
     },
     "navigation": {
         "home": "Etusivu",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Tietosuoja",
+        "privacy_choice": "Tietosuojavalinta"
     },
     "common": {
         "kinetic": "Kineettinen",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Tietosuojavalintasi",
+        "desc": "Käytämme anonyymiä kävijämittausta nähdäksemme, mitkä oppaat ovat hyödyllisiä. Se käynnistyy vain, jos hyväksyt. Kaikki muu wikissä toimii joka tapauksessa.",
+        "essential_note": "Kirjautuminen, kielesi ja tallennetut työkaluasetukset ovat laitteellasi, koska sivusto tarvitsee niitä. Niitä ei koskaan käytetä seurantaan.",
+        "learn_more": "Lue tietosuojakäytäntö",
+        "accept": "Hyväksy",
+        "refuse": "Hylkää"
+    },
+    "privacy_page": {
+        "back_btn": "Takaisin",
+        "badge": "Tietosuoja ja tiedot",
+        "title": "Tietosuojakäytäntö",
+        "last_updated": "Viimeksi päivitetty: 3. syyskuuta 2026",
+        "intro": "FGF WIKI on ilmainen, ei-kaupallinen fanihanke. Keräämme mahdollisimman vähän: voit lukea jokaisen oppaan, tier-listan ja laskurin ilman tiliä ja ilman seurantaa. Tämä sivu kertoo tarkalleen, mitä niille harvoille tiedoille tapahtuu, joita käsittelemme.",
+        "controller_title": "1. Kuka on vastuussa",
+        "controller_desc": "FGF WIKIä ylläpitää yksi vapaaehtoinen pelaaja yhteisöstä, ilman yritystä taustalla ja ilman tuloja lukuun ottamatta kumppanilinkkiä, joka auttaa kattamaan palvelinkulut. Kysymykset tiedoistasi: fgfwiki@gmail.com.",
+        "data_title": "2. Mitä keräämme",
+        "data_intro": "Emme mitään, jos vain luet wikiä kirjautumatta ja hylkäät mittauksen. Kaikki alla oleva tapahtuu vain, kun valitset toiminnon, joka sitä edellyttää.",
+        "data_account_title": "Tilisi",
+        "data_account_desc": "Jos kirjaudut, Google Firebase Authentication välittää meille sähköpostiosoitteesi ja Google-kirjautumisessa myös näyttönimesi ja profiilikuvasi. Käytämme sitä vain tietääksemme, kuka julkaisee.",
+        "data_profile_title": "Komentajaprofiilisi",
+        "data_profile_desc": "Valitsemasi nimimerkki ja palvelinnumero sekä tallentamasi laskuriasetukset. Nimimerkkisi ja palvelinnumerosi näkyvät julkisesti kommenttiesi ja ehdotustesi vieressä.",
+        "data_analytics_title": "Kävijämittaus",
+        "data_analytics_desc": "Vain jos hyväksyt sen: Vercel Web Analytics laskee sivunäyttöjä ilman evästeitä ja rakentamatta sinusta profiilia. Hylkääminen ei muuta sivustolla mitään muuta.",
+        "data_storage_title": "Laitteellasi säilyvät tiedot",
+        "data_storage_desc": "Kielesi, suosikkisi, tietosuojavalintasi ja käännösten välimuisti pysyvät selaimessasi. Ne eivät koskaan päädy palvelimillemme, ja voit tyhjentää ne milloin tahansa selaimen asetuksista.",
+        "third_title": "3. Ketkä muut ovat mukana",
+        "third_desc": "Google (Firebase) ylläpitää kirjautumista ja tietokantaa. Vercel isännöi sivustoa ja mittaa suostumuksellasi kävijämäärää. Instant Gaming tarjoaa kumppanibannerin. Emme koskaan myy tietojasi emmekä jaa niitä mainontaan.",
+        "translation_title": "4. Käännä-painike",
+        "translation_desc": "Kun painat kommentin alla Käännä, kyseisen kommentin teksti lähetetään Google Cloud Translation -palveluun käännettäväksi. Mitään ei lähetetä ennen painallusta, ja tulos tallentuu oman selaimesi välimuistiin.",
+        "retention_title": "5. Kuinka kauan säilytämme",
+        "retention_desc": "Profiilisi ja julkaisusi säilyvät niin kauan kuin tilisi on olemassa, koska kommentit ja ehdotukset ovat osa julkista keskustelua. Poistamasi kommentti häviää heti. Jos pyydät tilisi poistoa, kaikki siihen liittyvä katoaa sen mukana.",
+        "rights_title": "6. Oikeutesi",
+        "rights_desc": "Voit pyytää kopion tiedoistasi, oikaista ne tai poistattaa ne, ja voit vastustaa niiden käyttöä. Kirjoita osoitteeseen fgfwiki@gmail.com, niin vastaamme kuukauden kuluessa. Jos asut EU:ssa tai Britanniassa etkä ole tyytyväinen vastaukseemme, voit tehdä valituksen kansalliselle tietosuojaviranomaiselle.",
+        "cookies_title": "7. Evästeet ja valintasi",
+        "cookies_desc": "Emme käytä mainosevästeitä emmekä kolmansien osapuolten seurantaa. Laitteellesi tallentamamme tiedot ovat joko välttämättömiä sivuston toiminnalle tai, kuten mittaus, suostumuksesi alaisia. Voit muuttaa mieltäsi milloin tahansa.",
+        "cookies_manage": "Muuta tietosuojavalintaani",
+        "changes_title": "8. Muutokset tähän käytäntöön",
+        "changes_desc": "Jos lisäämme toiminnon, joka käsittelee tietoja eri tavalla, päivitämme tämän sivun ja muutamme ylhäällä olevan päivämäärän. Jos muutos koskee antamaasi suostumusta, kysymme sinulta uudelleen.",
+        "contact_title": "9. Yhteystiedot",
+        "contact_desc": "Kysymykset, korjaukset ja poistopyynnöt: fgfwiki@gmail.com. Tavoitat meidät myös yhteisön Discordista."
     }
 }

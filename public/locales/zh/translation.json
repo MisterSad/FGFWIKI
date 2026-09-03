@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "FGF WIKI 如何处理你的数据：收集什么、由谁处理、保存多久，以及如何行使 GDPR 权利。"
     },
     "navigation": {
         "home": "首页",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "隐私",
+        "privacy_choice": "隐私选择"
     },
     "common": {
         "kinetic": "动能",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "你的隐私选择",
+        "desc": "我们使用匿名访问量统计来了解哪些攻略更有用。只有你同意后才会启用。无论选择哪一项，维基的其他功能都照常使用。",
+        "essential_note": "登录状态、语言和已保存的工具设置存放在你的设备上，因为网站运行需要它们。它们绝不会用于追踪你。",
+        "learn_more": "阅读隐私政策",
+        "accept": "同意",
+        "refuse": "拒绝"
+    },
+    "privacy_page": {
+        "back_btn": "返回",
+        "badge": "隐私与数据",
+        "title": "隐私政策",
+        "last_updated": "最后更新：2026年9月3日",
+        "intro": "FGF WIKI 是一个免费、非商业的粉丝项目。我们尽可能少地收集数据：无需账号、也不会被追踪，你就能阅读所有攻略、梯度榜和计算器。本页明确说明我们确实处理的那一小部分数据会发生什么。",
+        "controller_title": "1. 谁负责",
+        "controller_desc": "FGF WIKI 由社区中一位志愿玩家独自运营，背后没有公司，除了一个帮助分担托管费用的合作伙伴链接外没有任何收入。如对数据有疑问，请写信至 fgfwiki@gmail.com。",
+        "data_title": "2. 我们收集什么",
+        "data_intro": "如果你只是浏览维基而不登录，并拒绝统计，那么我们什么都不收集。以下所有情况仅在你选择需要相应数据的功能时才会发生。",
+        "data_account_title": "你的账号",
+        "data_account_desc": "登录后，Google Firebase Authentication 会向我们提供你的电子邮箱；使用 Google 登录时还包括显示名称和头像。我们仅用它来知道是谁发布了内容。",
+        "data_profile_title": "你的指挥官资料",
+        "data_profile_desc": "你选择的昵称和服务器编号，以及你保存的计算器设置。昵称和服务器编号会公开显示在你的评论和提案旁边。",
+        "data_analytics_title": "访问量统计",
+        "data_analytics_desc": "仅在你同意时启用：Vercel Web Analytics 不使用 Cookie、也不建立关于你的画像，只统计页面浏览量。拒绝不会改变网站的其他任何部分。",
+        "data_storage_title": "保存在你设备上的数据",
+        "data_storage_desc": "你的语言、收藏、隐私选择以及翻译缓存都留在浏览器中。它们从不发送到我们的服务器，你可以随时在浏览器设置中清除。",
+        "third_title": "3. 还有谁参与",
+        "third_desc": "Google（Firebase）提供登录系统和数据库。Vercel 托管网站，并在你同意时统计访问量。Instant Gaming 提供合作横幅。我们从不出售你的数据，也不会为广告目的共享。",
+        "translation_title": "4. 翻译按钮",
+        "translation_desc": "当你点击评论下方的翻译按钮时，该评论的文本会被发送到 Google Cloud Translation 服务进行翻译。在你点击之前不会发送任何内容，结果会缓存在你自己的浏览器中。",
+        "retention_title": "5. 保存多久",
+        "retention_desc": "由于评论和提案属于公开讨论的一部分，你的资料和发布内容会在账号存在期间一直保留。删除评论会立即生效。若你要求删除账号，与之关联的一切都会随之删除。",
+        "rights_title": "6. 你的权利",
+        "rights_desc": "你可以索取数据副本、要求更正或删除，也可以反对我们使用这些数据。请写信至 fgfwiki@gmail.com，我们将在一个月内答复。如果你居住在欧盟或英国且对答复不满意，可向所在国的数据保护机构投诉。",
+        "cookies_title": "7. Cookie 与你的选择",
+        "cookies_desc": "我们不使用广告 Cookie，也没有第三方追踪器。保存在你设备上的内容要么是网站运行所必需，要么像访问统计那样以你的同意为前提。你随时可以改变主意。",
+        "cookies_manage": "更改我的隐私选择",
+        "changes_title": "8. 本政策的变更",
+        "changes_desc": "如果我们新增以不同方式处理数据的功能，我们会更新本页并修改顶部日期。若变更涉及你已同意的内容，我们会再次征求你的同意。",
+        "contact_title": "9. 联系方式",
+        "contact_desc": "问题、更正、删除请求：fgfwiki@gmail.com。你也可以在社区 Discord 上联系我们。"
     }
 }

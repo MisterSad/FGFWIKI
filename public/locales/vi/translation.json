@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Cách FGF WIKI xử lý dữ liệu của bạn: những gì được thu thập, ai xử lý, lưu giữ bao lâu và cách thực hiện quyền GDPR của bạn."
     },
     "navigation": {
         "home": "Trang chủ",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Quyền riêng tư",
+        "privacy_choice": "Lựa chọn quyền riêng tư"
     },
     "common": {
         "kinetic": "Động Năng",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Lựa chọn quyền riêng tư của bạn",
+        "desc": "Chúng tôi dùng phép đo lượt truy cập ẩn danh để biết hướng dẫn nào hữu ích. Nó chỉ chạy nếu bạn đồng ý. Mọi thứ khác trên wiki vẫn hoạt động bình thường.",
+        "essential_note": "Đăng nhập, ngôn ngữ và các thiết lập công cụ đã lưu nằm trên thiết bị của bạn vì trang web cần chúng để hoạt động. Chúng không bao giờ được dùng để theo dõi bạn.",
+        "learn_more": "Đọc chính sách quyền riêng tư",
+        "accept": "Đồng ý",
+        "refuse": "Từ chối"
+    },
+    "privacy_page": {
+        "back_btn": "Quay lại",
+        "badge": "Quyền riêng tư & dữ liệu",
+        "title": "Chính sách quyền riêng tư",
+        "last_updated": "Cập nhật lần cuối: 3 tháng 9, 2026",
+        "intro": "FGF WIKI là một dự án của người hâm mộ, miễn phí và phi thương mại. Chúng tôi thu thập ít nhất có thể: bạn có thể đọc mọi hướng dẫn, bảng xếp hạng và công cụ tính mà không cần tài khoản và không bị theo dõi. Trang này giải thích chính xác điều gì xảy ra với số ít dữ liệu mà chúng tôi thực sự xử lý.",
+        "controller_title": "1. Ai chịu trách nhiệm",
+        "controller_desc": "FGF WIKI do một người chơi tình nguyện duy nhất trong cộng đồng vận hành, không có công ty đứng sau và không có doanh thu ngoài một liên kết đối tác giúp trang trải chi phí lưu trữ. Mọi câu hỏi về dữ liệu của bạn, hãy viết tới fgfwiki@gmail.com.",
+        "data_title": "2. Chúng tôi thu thập gì",
+        "data_intro": "Hoàn toàn không gì cả nếu bạn chỉ đọc wiki mà không đăng nhập và từ chối phép đo. Mọi mục dưới đây chỉ xảy ra khi bạn chọn một tính năng cần đến nó.",
+        "data_account_title": "Tài khoản của bạn",
+        "data_account_desc": "Nếu bạn đăng nhập, Google Firebase Authentication cung cấp cho chúng tôi địa chỉ email của bạn và, với đăng nhập Google, tên hiển thị cùng ảnh đại diện. Chúng tôi chỉ dùng để biết ai đang đăng bài.",
+        "data_profile_title": "Hồ sơ chỉ huy của bạn",
+        "data_profile_desc": "Biệt danh và số máy chủ bạn chọn, cùng các thiết lập công cụ tính mà bạn lưu. Biệt danh và số máy chủ hiển thị công khai bên cạnh bình luận và đề xuất của bạn.",
+        "data_analytics_title": "Đo lượt truy cập",
+        "data_analytics_desc": "Chỉ khi bạn đồng ý: Vercel Web Analytics đếm lượt xem trang mà không dùng cookie và không xây dựng hồ sơ về bạn. Từ chối không làm thay đổi bất cứ điều gì khác trên trang.",
+        "data_storage_title": "Dữ liệu lưu trên thiết bị của bạn",
+        "data_storage_desc": "Ngôn ngữ, mục yêu thích, lựa chọn quyền riêng tư và bộ nhớ đệm bản dịch nằm trong trình duyệt của bạn. Chúng không bao giờ đến máy chủ của chúng tôi và bạn có thể xóa bất cứ lúc nào trong cài đặt trình duyệt.",
+        "third_title": "3. Còn ai tham gia",
+        "third_desc": "Google (Firebase) vận hành hệ thống đăng nhập và cơ sở dữ liệu. Vercel lưu trữ trang web và, khi bạn đồng ý, đo lượt truy cập. Instant Gaming cung cấp biểu ngữ đối tác. Chúng tôi không bao giờ bán dữ liệu của bạn và không chia sẻ cho quảng cáo.",
+        "translation_title": "4. Nút Dịch",
+        "translation_desc": "Khi bạn nhấn Dịch dưới một bình luận, nội dung bình luận đó được gửi tới dịch vụ Google Cloud Translation để dịch. Không có gì được gửi đi trước khi bạn nhấn nút, và kết quả được lưu đệm trong chính trình duyệt của bạn.",
+        "retention_title": "5. Chúng tôi lưu giữ bao lâu",
+        "retention_desc": "Hồ sơ và bài đăng của bạn còn khi tài khoản còn, vì bình luận và đề xuất là một phần của thảo luận công khai. Xóa một bình luận thì nó biến mất ngay. Yêu cầu chúng tôi xóa tài khoản thì mọi thứ gắn với nó sẽ đi cùng.",
+        "rights_title": "6. Quyền của bạn",
+        "rights_desc": "Bạn có thể yêu cầu bản sao dữ liệu, sửa hoặc xóa dữ liệu, và phản đối cách chúng tôi sử dụng. Hãy viết tới fgfwiki@gmail.com, chúng tôi sẽ trả lời trong vòng một tháng. Nếu bạn sống ở EU hoặc Vương quốc Anh và không hài lòng với câu trả lời, bạn có thể khiếu nại lên cơ quan bảo vệ dữ liệu quốc gia.",
+        "cookies_title": "7. Cookie và lựa chọn của bạn",
+        "cookies_desc": "Chúng tôi không dùng cookie quảng cáo và không có trình theo dõi của bên thứ ba. Những gì lưu trên thiết bị của bạn hoặc là cần thiết để trang chạy, hoặc, như phép đo, phụ thuộc vào sự đồng ý của bạn. Bạn có thể đổi ý bất cứ lúc nào.",
+        "cookies_manage": "Thay đổi lựa chọn quyền riêng tư của tôi",
+        "changes_title": "8. Thay đổi chính sách này",
+        "changes_desc": "Nếu chúng tôi thêm tính năng xử lý dữ liệu theo cách khác, chúng tôi sẽ cập nhật trang này và đổi ngày ở trên. Nếu thay đổi ảnh hưởng đến điều bạn đã đồng ý, chúng tôi sẽ hỏi lại bạn.",
+        "contact_title": "9. Liên hệ",
+        "contact_desc": "Câu hỏi, đính chính, yêu cầu xóa: fgfwiki@gmail.com. Bạn cũng có thể liên hệ chúng tôi trên Discord cộng đồng."
     }
 }

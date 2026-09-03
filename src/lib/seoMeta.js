@@ -39,6 +39,7 @@ export const ROUTE_KEYS = {
     '/ground-teams': 'champions',
     '/terms': 'terms',
     '/terms-and-conditions': 'terms',
+    '/privacy': 'privacy',
     '*': 'not_found',
 };
 
@@ -227,6 +228,10 @@ export function computePageMeta({ pathname, langCode, t, tip = null, event = nul
         pageTitle = t('terms_page.title', { defaultValue: 'Terms and Conditions' });
         description = t('seo.terms_desc', { defaultValue: 'Official Terms and Conditions of FGF WIKI: disclaimer of endorsement, fair use, intellectual property, and acceptable use policies.' });
         breadcrumbs.push({ name: t('navigation.terms', { defaultValue: 'Terms & Conditions' }), url: canonicalUrl });
+    } else if (pathname === '/privacy') {
+        pageTitle = t('privacy_page.title', { defaultValue: 'Privacy Policy' });
+        description = t('seo.privacy_desc', { defaultValue: 'How FGF WIKI handles your data: what is collected, who processes it, how long it is kept, and how to exercise your GDPR rights.' });
+        breadcrumbs.push({ name: t('navigation.privacy', { defaultValue: 'Privacy' }), url: canonicalUrl });
     } else {
         const baseRouteKey = ROUTE_KEYS[pathname] || 'home';
         pageTitle = t(`seo.${baseRouteKey}.title`, { defaultValue: SITE_NAME });

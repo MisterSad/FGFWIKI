@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "كيف يتعامل FGF WIKI مع بياناتك: ما الذي يُجمع، ومن يعالجه، وكم يُحفظ، وكيف تمارس حقوقك بموجب اللائحة العامة لحماية البيانات."
     },
     "navigation": {
         "home": "بيت",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "الخصوصية",
+        "privacy_choice": "خيار الخصوصية"
     },
     "common": {
         "kinetic": "حركي",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "خيار الخصوصية الخاص بك",
+        "desc": "نستخدم قياسًا مجهول الهوية لعدد الزيارات لمعرفة أي الأدلة مفيد. لا يعمل إلا إذا وافقت. أما بقية الويكي فتعمل في الحالتين.",
+        "essential_note": "تسجيل الدخول ولغتك وإعدادات الأدوات المحفوظة تبقى على جهازك لأن الموقع يحتاجها للعمل. ولا تُستخدم أبدًا لتتبعك.",
+        "learn_more": "اقرأ سياسة الخصوصية",
+        "accept": "أوافق",
+        "refuse": "أرفض"
+    },
+    "privacy_page": {
+        "back_btn": "رجوع",
+        "badge": "الخصوصية والبيانات",
+        "title": "سياسة الخصوصية",
+        "last_updated": "آخر تحديث: 3 سبتمبر 2026",
+        "intro": "FGF WIKI مشروع مجاني غير تجاري من صنع المعجبين. نجمع أقل قدر ممكن: يمكنك قراءة كل دليل وقائمة تصنيف وحاسبة دون حساب ودون أن تُتتبع. توضح هذه الصفحة بالضبط ما يحدث للقدر القليل من البيانات الذي نتعامل معه.",
+        "controller_title": "١. من المسؤول",
+        "controller_desc": "يدير FGF WIKI لاعب متطوع واحد من المجتمع، دون أي شركة خلفه ودون أي إيراد سوى رابط شريك يساعد على تغطية تكاليف الاستضافة. لأي سؤال عن بياناتك، راسلنا على fgfwiki@gmail.com.",
+        "data_title": "٢. ما الذي نجمعه",
+        "data_intro": "لا شيء على الإطلاق إذا اكتفيت بقراءة الويكي دون تسجيل الدخول ورفضت القياس. كل ما يلي لا يحدث إلا عندما تختار ميزة تحتاج إليه.",
+        "data_account_title": "حسابك",
+        "data_account_desc": "إذا سجّلت الدخول، يزوّدنا Google Firebase Authentication ببريدك الإلكتروني، ومع تسجيل الدخول عبر Google باسمك المعروض وصورتك الشخصية. نستخدم ذلك فقط لمعرفة من ينشر.",
+        "data_profile_title": "ملف القائد الخاص بك",
+        "data_profile_desc": "الاسم المستعار ورقم الخادم اللذان تختارهما، إضافة إلى إعدادات الحاسبات التي تحفظها. يظهر اسمك المستعار ورقم خادمك علنًا بجوار تعليقاتك ومقترحاتك.",
+        "data_analytics_title": "قياس الزيارات",
+        "data_analytics_desc": "فقط إذا وافقت: يحصي Vercel Web Analytics مشاهدات الصفحات دون ملفات تعريف ارتباط ودون بناء ملف عنك. الرفض لا يغيّر أي شيء آخر في الموقع.",
+        "data_storage_title": "بيانات تبقى على جهازك",
+        "data_storage_desc": "لغتك ومفضلاتك وخيار الخصوصية وذاكرة الترجمة المؤقتة تبقى في متصفحك. لا تصل أبدًا إلى خوادمنا، ويمكنك مسحها في أي وقت من إعدادات المتصفح.",
+        "third_title": "٣. من يشارك أيضًا",
+        "third_desc": "تدير Google (Firebase) نظام تسجيل الدخول وقاعدة البيانات. وتستضيف Vercel الموقع وتقيس الزيارات بموافقتك. وتوفّر Instant Gaming لافتة الشريك. لا نبيع بياناتك أبدًا ولا نشاركها لأغراض إعلانية.",
+        "translation_title": "٤. زر الترجمة",
+        "translation_desc": "عند الضغط على زر الترجمة أسفل تعليق، يُرسل نص ذلك التعليق إلى خدمة Google Cloud Translation لترجمته. لا يُرسل أي شيء قبل ضغطك على الزر، وتُحفظ النتيجة مؤقتًا في متصفحك أنت.",
+        "retention_title": "٥. مدة الاحتفاظ",
+        "retention_desc": "يبقى ملفك ومنشوراتك ما دام حسابك قائمًا، لأن التعليقات والمقترحات جزء من نقاش عام. وإذا حذفت تعليقًا اختفى فورًا. وإذا طلبت حذف حسابك، يُحذف معه كل ما يرتبط به.",
+        "rights_title": "٦. حقوقك",
+        "rights_desc": "يمكنك طلب نسخة من بياناتك أو تصحيحها أو محوها، ويمكنك الاعتراض على استخدامها. راسلنا على fgfwiki@gmail.com وسنرد خلال شهر. وإذا كنت تقيم في الاتحاد الأوروبي أو المملكة المتحدة ولم يرضك ردنا، يمكنك تقديم شكوى إلى هيئة حماية البيانات في بلدك.",
+        "cookies_title": "٧. ملفات تعريف الارتباط وخيارك",
+        "cookies_desc": "لا نستخدم ملفات تعريف ارتباط إعلانية ولا أدوات تتبع من أطراف ثالثة. وما نحفظه على جهازك إما ضروري لعمل الموقع أو خاضع لموافقتك كما في حالة القياس. ويمكنك تغيير رأيك متى شئت.",
+        "cookies_manage": "تغيير خيار الخصوصية الخاص بي",
+        "changes_title": "٨. تعديلات هذه السياسة",
+        "changes_desc": "إذا أضفنا ميزة تتعامل مع البيانات بطريقة مختلفة، فسنحدّث هذه الصفحة ونغيّر التاريخ في الأعلى. وإذا مسّ التغيير ما وافقت عليه، فسنسألك من جديد.",
+        "contact_title": "٩. التواصل",
+        "contact_desc": "الأسئلة والتصحيحات وطلبات الحذف: fgfwiki@gmail.com. ويمكنك أيضًا التواصل معنا عبر ديسكورد المجتمع."
     }
 }

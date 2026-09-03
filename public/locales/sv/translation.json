@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Så hanterar FGF WIKI dina uppgifter: vad som samlas in, vem som behandlar det, hur länge det sparas och hur du utövar dina GDPR-rättigheter."
     },
     "navigation": {
         "home": "Hem",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Integritet",
+        "privacy_choice": "Integritetsval"
     },
     "common": {
         "kinetic": "Kinetisk",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Ditt integritetsval",
+        "desc": "Vi använder anonym besöksmätning för att se vilka guider som är användbara. Den körs bara om du godkänner. Allt annat på wikin fungerar oavsett.",
+        "essential_note": "Inloggning, ditt språk och dina sparade verktygsinställningar ligger på din enhet eftersom sajten behöver dem. De används aldrig för spårning.",
+        "learn_more": "Läs integritetspolicyn",
+        "accept": "Godkänn",
+        "refuse": "Neka"
+    },
+    "privacy_page": {
+        "back_btn": "Tillbaka",
+        "badge": "Integritet och data",
+        "title": "Integritetspolicy",
+        "last_updated": "Senast uppdaterad: 3 september 2026",
+        "intro": "FGF WIKI är ett gratis, icke-kommersiellt fanprojekt. Vi samlar in så lite som möjligt: du kan läsa varje guide, tier-lista och kalkylator utan konto och utan att spåras. Den här sidan förklarar exakt vad som händer med de få uppgifter vi faktiskt hanterar.",
+        "controller_title": "1. Vem som ansvarar",
+        "controller_desc": "FGF WIKI drivs av en enda frivillig spelare från communityn, utan företag bakom och utan intäkter utöver en partnerlänk som hjälper till att täcka hostingen. Vid frågor om dina uppgifter, skriv till fgfwiki@gmail.com.",
+        "data_title": "2. Vad vi samlar in",
+        "data_intro": "Ingenting alls om du bara läser wikin utan att logga in och nekar mätning. Allt nedan sker bara när du väljer en funktion som kräver det.",
+        "data_account_title": "Ditt konto",
+        "data_account_desc": "Om du loggar in ger Google Firebase Authentication oss din e-postadress och, vid Google-inloggning, ditt visningsnamn och din profilbild. Vi använder det enbart för att veta vem som publicerar.",
+        "data_profile_title": "Din befälhavarprofil",
+        "data_profile_desc": "Smeknamnet och servernumret du väljer, plus de kalkylatorinställningar du sparar. Ditt smeknamn och servernummer visas offentligt intill dina kommentarer och förslag.",
+        "data_analytics_title": "Besöksmätning",
+        "data_analytics_desc": "Endast om du godkänner: Vercel Web Analytics räknar sidvisningar utan cookies och utan att bygga en profil om dig. Att neka ändrar inget annat på sajten.",
+        "data_storage_title": "Data som stannar på din enhet",
+        "data_storage_desc": "Ditt språk, dina favoriter, ditt integritetsval och en cache med översättningar stannar i din webbläsare. De når aldrig våra servrar och du kan rensa dem när som helst i webbläsarens inställningar.",
+        "third_title": "3. Vilka andra är inblandade",
+        "third_desc": "Google (Firebase) driver inloggningen och databasen. Vercel hostar sajten och mäter, med ditt samtycke, besök. Instant Gaming levererar partnerbannern. Vi säljer aldrig dina uppgifter och delar dem aldrig för annonsering.",
+        "translation_title": "4. Översätt-knappen",
+        "translation_desc": "När du trycker på Översätt under en kommentar skickas kommentarens text till Google Cloud Translation för att översättas. Inget skickas innan du trycker, och resultatet cachas i din egen webbläsare.",
+        "retention_title": "5. Hur länge vi sparar",
+        "retention_desc": "Din profil och dina inlägg finns kvar så länge kontot finns, eftersom kommentarer och förslag ingår i en offentlig diskussion. Raderar du en kommentar försvinner den direkt. Ber du oss radera kontot försvinner allt som hör till det.",
+        "rights_title": "6. Dina rättigheter",
+        "rights_desc": "Du kan begära en kopia av dina uppgifter, få dem rättade eller raderade, och invända mot hur vi använder dem. Skriv till fgfwiki@gmail.com så svarar vi inom en månad. Bor du i EU eller Storbritannien och är missnöjd med vårt svar kan du klaga hos din nationella dataskyddsmyndighet.",
+        "cookies_title": "7. Cookies och ditt val",
+        "cookies_desc": "Vi använder inga annonscookies och inga tredjepartsspårare. Det vi lagrar på din enhet behövs antingen för att sajten ska fungera eller omfattas, som mätningen, av ditt samtycke. Du kan ändra dig när du vill.",
+        "cookies_manage": "Ändra mitt integritetsval",
+        "changes_title": "8. Ändringar i policyn",
+        "changes_desc": "Om vi lägger till en funktion som hanterar data annorlunda uppdaterar vi sidan och ändrar datumet högst upp. Påverkar ändringen det du samtyckt till frågar vi dig igen.",
+        "contact_title": "9. Kontakt",
+        "contact_desc": "Frågor, rättelser, raderingsbegäranden: fgfwiki@gmail.com. Du når oss även på communityns Discord."
     }
 }

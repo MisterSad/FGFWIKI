@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "How FGF WIKI handles your data: what is collected, who processes it, how long it is kept, and how to exercise your GDPR rights."
     },
     "navigation": {
         "home": "Home",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Privacy",
+        "privacy_choice": "Privacy choice"
     },
     "common": {
         "kinetic": "Kinetic",
@@ -3084,5 +3087,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Your privacy choice",
+        "desc": "We use anonymous audience measurement to understand which guides are useful. It only runs if you accept. Everything else on the wiki works either way.",
+        "essential_note": "Sign-in, your language and your saved tool settings are stored on your device because the site needs them to work. They are never used for tracking.",
+        "learn_more": "Read the privacy policy",
+        "accept": "Accept",
+        "refuse": "Refuse"
+    },
+    "privacy_page": {
+        "back_btn": "Back",
+        "badge": "Privacy & data",
+        "title": "Privacy policy",
+        "last_updated": "Last updated: September 3, 2026",
+        "intro": "FGF WIKI is a free, non-commercial fan project. We collect as little as possible: you can read every guide, tier list and calculator without an account and without being tracked. This page explains exactly what happens to the little data we do handle.",
+        "controller_title": "1. Who is responsible",
+        "controller_desc": "FGF WIKI is run by a single volunteer player from the community, with no company behind it and no revenue beyond a partner link that helps cover hosting. For any question about your data, write to fgfwiki@gmail.com.",
+        "data_title": "2. What we collect",
+        "data_intro": "Nothing at all if you just read the wiki without signing in and refuse measurement. Everything below only happens when you choose a feature that needs it.",
+        "data_account_title": "Your account",
+        "data_account_desc": "If you sign in, Google Firebase Authentication gives us your email address and, for Google sign-in, your display name and profile picture. We use it only to know who you are when you post.",
+        "data_profile_title": "Your commander profile",
+        "data_profile_desc": "The nickname and server number you choose, plus any calculator settings you save. Your nickname and server number appear publicly next to your comments and proposals.",
+        "data_analytics_title": "Audience measurement",
+        "data_analytics_desc": "Only if you accept it: Vercel Web Analytics counts page views without cookies and without building a profile of you. Refusing it changes nothing else on the site.",
+        "data_storage_title": "Data kept on your device",
+        "data_storage_desc": "Your language, your favourites, your privacy choice and a cache of translations stay in your browser. They never reach our servers and you can clear them at any time from your browser settings.",
+        "third_title": "3. Who else is involved",
+        "third_desc": "Google (Firebase) hosts the sign-in system and the database. Vercel hosts the site and, with your consent, measures audience. Instant Gaming provides the partner banner. We never sell your data and we never share it for advertising.",
+        "translation_title": "4. The Translate button",
+        "translation_desc": "When you press Translate under a comment, the text of that comment is sent to the Google Cloud Translation service so it can be translated. Nothing is sent until you press the button, and the result is cached in your own browser.",
+        "retention_title": "5. How long we keep it",
+        "retention_desc": "Your profile and your posts stay as long as your account exists, because comments and proposals are part of a public discussion. Delete a comment and it is removed immediately. Ask us to delete your account and everything attached to it goes with it.",
+        "rights_title": "6. Your rights",
+        "rights_desc": "You can ask for a copy of your data, correct it, or have it erased, and you can object to how we use it. Write to fgfwiki@gmail.com and we will answer within one month. If you live in the EU or the UK and you are unhappy with our answer, you can complain to your national data protection authority.",
+        "cookies_title": "7. Cookies and your choice",
+        "cookies_desc": "We use no advertising cookies and no third-party trackers. What we store on your device is either needed to run the site or, in the case of measurement, subject to your consent. You can change your mind whenever you like.",
+        "cookies_manage": "Change my privacy choice",
+        "changes_title": "8. Changes to this policy",
+        "changes_desc": "If we add a feature that handles data differently, we will update this page and change the date at the top. If the change affects what you consented to, we will ask you again.",
+        "contact_title": "9. Contact",
+        "contact_desc": "Questions, corrections, deletion requests: fgfwiki@gmail.com. You can also reach us on the community Discord."
     }
 }

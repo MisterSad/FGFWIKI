@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "FGF WIKI におけるデータの扱い方：何を収集し、誰が処理し、どのくらい保管し、GDPR上の権利をどう行使するか。"
     },
     "navigation": {
         "home": "ホーム",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "プライバシー",
+        "privacy_choice": "プライバシー設定"
     },
     "common": {
         "kinetic": "実弾",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "プライバシーの選択",
+        "desc": "どのガイドが役立っているかを把握するため、匿名のアクセス測定を利用しています。同意した場合のみ動作します。ウィキのそれ以外の機能はどちらでも同じように使えます。",
+        "essential_note": "ログイン、言語、保存したツール設定は、サイトの動作に必要なためお使いの端末に保存されます。追跡に使われることはありません。",
+        "learn_more": "プライバシーポリシーを読む",
+        "accept": "同意する",
+        "refuse": "拒否する"
+    },
+    "privacy_page": {
+        "back_btn": "戻る",
+        "badge": "プライバシーとデータ",
+        "title": "プライバシーポリシー",
+        "last_updated": "最終更新：2026年9月3日",
+        "intro": "FGF WIKI は無料・非営利のファンプロジェクトです。収集は最小限にとどめています。アカウントなしで、追跡されることもなく、すべてのガイド・ティアリスト・計算ツールを利用できます。このページでは、私たちが扱うわずかなデータに何が起きるかを正確に説明します。",
+        "controller_title": "1. 責任者",
+        "controller_desc": "FGF WIKI は、背後に企業を持たないコミュニティの一人のボランティアプレイヤーが運営しており、ホスティング費用の一部を賄うパートナーリンク以外に収益はありません。データに関するお問い合わせは fgfwiki@gmail.com までご連絡ください。",
+        "data_title": "2. 収集する情報",
+        "data_intro": "ログインせずにウィキを読み、測定を拒否する場合は一切収集しません。以下はすべて、それを必要とする機能をあなたが選んだ場合にのみ発生します。",
+        "data_account_title": "アカウント",
+        "data_account_desc": "ログインすると、Google Firebase Authentication からメールアドレスが提供されます。Google ログインの場合は表示名とプロフィール画像も含まれます。これは誰が投稿したかを把握するためだけに使用します。",
+        "data_profile_title": "指揮官プロフィール",
+        "data_profile_desc": "あなたが選んだニックネームとサーバー番号、および保存した計算ツールの設定です。ニックネームとサーバー番号は、コメントや提案の横に公開表示されます。",
+        "data_analytics_title": "アクセス測定",
+        "data_analytics_desc": "同意した場合のみ：Vercel Web Analytics が Cookie を使わず、あなたのプロフィールを作成することもなくページビューを集計します。拒否してもサイトの他の部分は何も変わりません。",
+        "data_storage_title": "端末に保存されるデータ",
+        "data_storage_desc": "言語、お気に入り、プライバシーの選択、翻訳キャッシュはブラウザ内に留まります。当方のサーバーに送信されることはなく、ブラウザの設定からいつでも削除できます。",
+        "third_title": "3. 関与する第三者",
+        "third_desc": "Google（Firebase）がログインとデータベースを提供します。Vercel がサイトをホストし、同意があればアクセスを測定します。Instant Gaming がパートナーバナーを提供します。データを販売することも、広告目的で共有することもありません。",
+        "translation_title": "4. 「翻訳」ボタン",
+        "translation_desc": "コメントの下にある翻訳ボタンを押すと、そのコメントの本文が翻訳のため Google Cloud Translation に送信されます。押すまでは何も送信されず、結果はご自身のブラウザにキャッシュされます。",
+        "retention_title": "5. 保管期間",
+        "retention_desc": "コメントや提案は公開された議論の一部であるため、プロフィールと投稿はアカウントが存在する限り保持されます。コメントを削除すれば直ちに消えます。アカウント削除をご依頼いただければ、それに紐づくすべてが一緒に削除されます。",
+        "rights_title": "6. あなたの権利",
+        "rights_desc": "データの写しの請求、訂正、削除を求めることができ、利用に異議を唱えることもできます。fgfwiki@gmail.com までご連絡ください。1か月以内に回答します。EU または英国にお住まいで回答にご不満がある場合は、各国のデータ保護当局に申し立てることができます。",
+        "cookies_title": "7. Cookie とあなたの選択",
+        "cookies_desc": "広告 Cookie も第三者トラッカーも使用していません。端末に保存するものは、サイトの動作に必要なものか、測定のように同意に基づくもののいずれかです。いつでも選択を変更できます。",
+        "cookies_manage": "プライバシーの選択を変更する",
+        "changes_title": "8. 本ポリシーの変更",
+        "changes_desc": "データの扱いが異なる機能を追加する場合は、このページを更新し上部の日付を変更します。変更が同意内容に影響する場合は、改めてお伺いします。",
+        "contact_title": "9. お問い合わせ",
+        "contact_desc": "ご質問、訂正、削除のご依頼は fgfwiki@gmail.com まで。コミュニティ Discord からもご連絡いただけます。"
     }
 }

@@ -59,7 +59,8 @@
             "keywords": "FGF Game Evolutions, Foundation Galactic Frontier feedback, feature requests, game suggestions, FGF wiki"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "FGF WIKI verilerinizi nasıl işliyor: neler toplanıyor, kim işliyor, ne kadar saklanıyor ve GDPR haklarınızı nasıl kullanırsınız."
     },
     "navigation": {
         "home": "Ev",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Gizlilik",
+        "privacy_choice": "Gizlilik tercihi"
     },
     "common": {
         "kinetic": "Kinetik",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Gizlilik tercihiniz",
+        "desc": "Hangi rehberlerin işe yaradığını anlamak için anonim ziyaretçi ölçümü kullanıyoruz. Yalnızca kabul ederseniz çalışır. Wiki'deki her şey iki durumda da çalışır.",
+        "essential_note": "Giriş, diliniz ve kayıtlı araç ayarlarınız cihazınızda tutulur çünkü site bunlara ihtiyaç duyar. Asla takip için kullanılmaz.",
+        "learn_more": "Gizlilik politikasını oku",
+        "accept": "Kabul et",
+        "refuse": "Reddet"
+    },
+    "privacy_page": {
+        "back_btn": "Geri",
+        "badge": "Gizlilik ve veriler",
+        "title": "Gizlilik politikası",
+        "last_updated": "Son güncelleme: 3 Eylül 2026",
+        "intro": "FGF WIKI ücretsiz, ticari olmayan bir hayran projesidir. Mümkün olan en azını topluyoruz: her rehberi, tier listesini ve hesaplayıcıyı hesap açmadan ve takip edilmeden okuyabilirsiniz. Bu sayfa, işlediğimiz az sayıdaki veriye tam olarak ne olduğunu açıklar.",
+        "controller_title": "1. Kim sorumlu",
+        "controller_desc": "FGF WIKI, arkasında herhangi bir şirket olmadan, topluluktan tek bir gönüllü oyuncu tarafından yürütülür; barındırma masrafına katkı sağlayan bir ortak bağlantı dışında geliri yoktur. Verilerinizle ilgili sorular için fgfwiki@gmail.com adresine yazın.",
+        "data_title": "2. Neler topluyoruz",
+        "data_intro": "Giriş yapmadan wiki'yi okuyup ölçümü reddediyorsanız hiçbir şey. Aşağıdakilerin tamamı yalnızca bunu gerektiren bir özelliği seçtiğinizde olur.",
+        "data_account_title": "Hesabınız",
+        "data_account_desc": "Giriş yaparsanız Google Firebase Authentication bize e-posta adresinizi, Google ile girişte ise görünen adınızı ve profil fotoğrafınızı verir. Bunu yalnızca kimin paylaşım yaptığını bilmek için kullanırız.",
+        "data_profile_title": "Komutan profiliniz",
+        "data_profile_desc": "Seçtiğiniz takma ad ve sunucu numarası ile kaydettiğiniz hesaplayıcı ayarları. Takma adınız ve sunucu numaranız yorumlarınızın ve önerilerinizin yanında herkese görünür.",
+        "data_analytics_title": "Ziyaretçi ölçümü",
+        "data_analytics_desc": "Yalnızca kabul ederseniz: Vercel Web Analytics, çerez kullanmadan ve hakkınızda profil oluşturmadan sayfa görüntülemelerini sayar. Reddetmek sitede başka hiçbir şeyi değiştirmez.",
+        "data_storage_title": "Cihazınızda kalan veriler",
+        "data_storage_desc": "Diliniz, favorileriniz, gizlilik tercihiniz ve bir çeviri önbelleği tarayıcınızda kalır. Sunucularımıza asla ulaşmaz ve tarayıcı ayarlarınızdan istediğiniz zaman silebilirsiniz.",
+        "third_title": "3. Başka kimler dahil",
+        "third_desc": "Google (Firebase) giriş sistemini ve veritabanını barındırır. Vercel siteyi barındırır ve izniniz varsa ziyaretçi ölçümü yapar. Instant Gaming ortak banner'ını sağlar. Verilerinizi asla satmayız ve reklam için paylaşmayız.",
+        "translation_title": "4. Çevir düğmesi",
+        "translation_desc": "Bir yorumun altındaki Çevir düğmesine bastığınızda, o yorumun metni çevrilmek üzere Google Cloud Translation hizmetine gönderilir. Siz basana kadar hiçbir şey gönderilmez ve sonuç kendi tarayıcınızda saklanır.",
+        "retention_title": "5. Ne kadar süre saklıyoruz",
+        "retention_desc": "Profiliniz ve paylaşımlarınız hesabınız var olduğu sürece kalır, çünkü yorumlar ve öneriler herkese açık bir tartışmanın parçasıdır. Sildiğiniz yorum anında kaybolur. Hesabınızın silinmesini isterseniz, ona bağlı her şey onunla birlikte gider.",
+        "rights_title": "6. Haklarınız",
+        "rights_desc": "Verilerinizin bir kopyasını isteyebilir, düzelttirebilir veya sildirebilir, kullanımına itiraz edebilirsiniz. fgfwiki@gmail.com adresine yazın, bir ay içinde yanıtlayalım. AB veya Birleşik Krallık'ta yaşıyorsanız ve yanıtımızdan memnun kalmadıysanız ulusal veri koruma kurumunuza şikâyette bulunabilirsiniz.",
+        "cookies_title": "7. Çerezler ve tercihiniz",
+        "cookies_desc": "Reklam çerezi ve üçüncü taraf takipçisi kullanmıyoruz. Cihazınızda sakladıklarımız ya sitenin çalışması için gereklidir ya da ölçümde olduğu gibi iznize tabidir. İstediğiniz zaman fikrinizi değiştirebilirsiniz.",
+        "cookies_manage": "Gizlilik tercihimi değiştir",
+        "changes_title": "8. Bu politikadaki değişiklikler",
+        "changes_desc": "Verileri farklı işleyen bir özellik eklersek bu sayfayı güncelleyip yukarıdaki tarihi değiştiririz. Değişiklik onay verdiğiniz konuyu etkiliyorsa size tekrar sorarız.",
+        "contact_title": "9. İletişim",
+        "contact_desc": "Sorular, düzeltmeler, silme talepleri: fgfwiki@gmail.com. Topluluk Discord'undan da ulaşabilirsiniz."
     }
 }

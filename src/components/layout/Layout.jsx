@@ -8,6 +8,30 @@ import AmbientSignal from '../common/AmbientSignal';
 import InstantGamingBanner from '../common/InstantGamingBanner';
 import useSEO from '../../hooks/useSEO';
 import { getInstantGamingAffiliateUrl } from '../../lib/partnerUtils';
+import { CONSENT_OPEN_EVENT } from '../../lib/consent.js';
+
+// Shared look for the three footer links, so the dashed-gold treatment is
+// declared once instead of being copy-pasted per link.
+const FOOTER_LINK_STYLE = {
+    color: 'var(--text-dim)',
+    textDecoration: 'none',
+    transition: 'all 0.2s ease',
+    borderBottom: '1px dashed rgba(212, 175, 55, 0.3)',
+    paddingBottom: '2px',
+    textTransform: 'uppercase',
+    fontSize: 'clamp(0.62rem, 1.4vw, 0.72rem)',
+    letterSpacing: '1px'
+};
+
+const highlightFooterLink = (e) => {
+    e.currentTarget.style.color = 'var(--gold)';
+    e.currentTarget.style.borderBottomColor = 'var(--gold)';
+};
+
+const resetFooterLink = (e) => {
+    e.currentTarget.style.color = 'var(--text-dim)';
+    e.currentTarget.style.borderBottomColor = 'rgba(212, 175, 55, 0.3)';
+};
 
 export default function Layout({ children, onLoginClick, onSearchClick, onProfileClick }) {
     const location = useLocation();
@@ -132,50 +156,48 @@ export default function Layout({ children, onLoginClick, onSearchClick, onProfil
                     }}>
                         <Link
                             to="/terms"
-                            style={{
-                                color: 'var(--text-dim)',
-                                textDecoration: 'none',
-                                transition: 'all 0.2s ease',
-                                borderBottom: '1px dashed rgba(212, 175, 55, 0.3)',
-                                paddingBottom: '2px',
-                                textTransform: 'uppercase',
-                                fontSize: 'clamp(0.62rem, 1.4vw, 0.72rem)',
-                                letterSpacing: '1px'
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.color = 'var(--gold)';
-                                e.currentTarget.style.borderBottomColor = 'var(--gold)';
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.color = 'var(--text-dim)';
-                                e.currentTarget.style.borderBottomColor = 'rgba(212, 175, 55, 0.3)';
-                            }}
+                            style={FOOTER_LINK_STYLE}
+                            onMouseEnter={highlightFooterLink}
+                            onMouseLeave={resetFooterLink}
                         >
                             {t('navigation.terms', 'Terms & conditions')}
                         </Link>
+                        <span style={{ opacity: 0.3 }}>•</span>
+                        <Link
+                            to="/privacy"
+                            style={FOOTER_LINK_STYLE}
+                            onMouseEnter={highlightFooterLink}
+                            onMouseLeave={resetFooterLink}
+                        >
+                            {t('navigation.privacy', 'Privacy')}
+                        </Link>
+                        <span style={{ opacity: 0.3 }}>•</span>
+                        <button
+                            type="button"
+                            onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+                            style={{
+                                ...FOOTER_LINK_STYLE,
+                                background: 'transparent',
+                                border: 'none',
+                                borderBottom: '1px dashed rgba(212, 175, 55, 0.3)',
+                                cursor: 'pointer',
+                                fontFamily: 'inherit',
+                                padding: 0,
+                                paddingBottom: '2px'
+                            }}
+                            onMouseEnter={highlightFooterLink}
+                            onMouseLeave={resetFooterLink}
+                        >
+                            {t('navigation.privacy_choice', 'Privacy choice')}
+                        </button>
                         <span style={{ opacity: 0.3 }}>•</span>
                         <a
                             href={getInstantGamingAffiliateUrl()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{
-                                color: 'var(--text-dim)',
-                                textDecoration: 'none',
-                                transition: 'all 0.2s ease',
-                                borderBottom: '1px dashed rgba(212, 175, 55, 0.3)',
-                                paddingBottom: '2px',
-                                textTransform: 'uppercase',
-                                fontSize: 'clamp(0.62rem, 1.4vw, 0.72rem)',
-                                letterSpacing: '1px'
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.color = 'var(--gold)';
-                                e.currentTarget.style.borderBottomColor = 'var(--gold)';
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.color = 'var(--text-dim)';
-                                e.currentTarget.style.borderBottomColor = 'rgba(212, 175, 55, 0.3)';
-                            }}
+                            style={FOOTER_LINK_STYLE}
+                            onMouseEnter={highlightFooterLink}
+                            onMouseLeave={resetFooterLink}
                         >
                             {t('partner.badge', 'Official Partner')} : Instant Gaming
                         </a>

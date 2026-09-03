@@ -59,7 +59,8 @@
             "keywords": "Spiel-Evolutionen, Community Feedback, Roadmap, Foundation Galactic Frontier, Vorschläge"
         },
         "terms_title": "Terms and Conditions | FGF WIKI",
-        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies."
+        "terms_desc": "Read the official Terms and Conditions of FGF WIKI, detailing disclaimer of endorsement, fair use of game assets, intellectual property, and acceptable use policies.",
+        "privacy_desc": "Wie FGF WIKI mit deinen Daten umgeht: was erhoben wird, wer es verarbeitet, wie lange es gespeichert bleibt und wie du deine DSGVO-Rechte ausübst."
     },
     "navigation": {
         "home": "Startseite",
@@ -86,7 +87,9 @@
         "components": "Components & Resonance",
         "technologies": "Technologies",
         "codex": "Game Codex",
-        "fleet_builder": "Fleet Builder"
+        "fleet_builder": "Fleet Builder",
+        "privacy": "Datenschutz",
+        "privacy_choice": "Datenschutz-Auswahl"
     },
     "common": {
         "kinetic": "Kinetik",
@@ -3086,5 +3089,47 @@
         "kinetic_desc": "Kinetic weaponry specialized in high-impact physical ballistic damage.",
         "beam_desc": "Beam laser technology focused on sustained thermal shield melting.",
         "ion_desc": "Ion particle disruption engineered to disable enemy systems and electronics."
+    },
+    "consent_banner": {
+        "title": "Deine Datenschutz-Auswahl",
+        "desc": "Wir nutzen eine anonyme Reichweitenmessung, um zu erkennen, welche Guides hilfreich sind. Sie läuft nur, wenn du zustimmst. Alles andere im Wiki funktioniert so oder so.",
+        "essential_note": "Anmeldung, Sprache und gespeicherte Tool-Einstellungen liegen auf deinem Gerät, weil die Seite sie zum Funktionieren braucht. Sie werden nie zum Tracking verwendet.",
+        "learn_more": "Datenschutzerklärung lesen",
+        "accept": "Zustimmen",
+        "refuse": "Ablehnen"
+    },
+    "privacy_page": {
+        "back_btn": "Zurück",
+        "badge": "Datenschutz & Daten",
+        "title": "Datenschutzerklärung",
+        "last_updated": "Zuletzt aktualisiert: 3. September 2026",
+        "intro": "FGF WIKI ist ein kostenloses, nicht kommerzielles Fan-Projekt. Wir erheben so wenig wie möglich: Du kannst jeden Guide, jede Tier-Liste und jeden Rechner ohne Konto und ohne Tracking lesen. Diese Seite erklärt genau, was mit den wenigen Daten passiert, die wir verarbeiten.",
+        "controller_title": "1. Wer verantwortlich ist",
+        "controller_desc": "FGF WIKI wird von einem einzelnen ehrenamtlichen Spieler aus der Community betrieben, ohne Firma dahinter und ohne Einnahmen außer einem Partnerlink, der beim Hosting hilft. Bei Fragen zu deinen Daten schreib an fgfwiki@gmail.com.",
+        "data_title": "2. Was wir erheben",
+        "data_intro": "Gar nichts, wenn du das Wiki nur liest, dich nicht anmeldest und die Messung ablehnst. Alles Folgende passiert nur, wenn du eine Funktion wählst, die es erfordert.",
+        "data_account_title": "Dein Konto",
+        "data_account_desc": "Wenn du dich anmeldest, übermittelt uns Google Firebase Authentication deine E-Mail-Adresse und bei der Google-Anmeldung deinen Anzeigenamen und dein Profilbild. Wir nutzen das nur, um zu wissen, wer etwas veröffentlicht.",
+        "data_profile_title": "Dein Kommandanten-Profil",
+        "data_profile_desc": "Der Nickname und die Servernummer, die du wählst, sowie gespeicherte Rechner-Einstellungen. Nickname und Servernummer erscheinen öffentlich neben deinen Kommentaren und Vorschlägen.",
+        "data_analytics_title": "Reichweitenmessung",
+        "data_analytics_desc": "Nur mit deiner Zustimmung: Vercel Web Analytics zählt Seitenaufrufe ohne Cookies und ohne ein Profil über dich anzulegen. Eine Ablehnung ändert sonst nichts auf der Seite.",
+        "data_storage_title": "Daten auf deinem Gerät",
+        "data_storage_desc": "Deine Sprache, deine Favoriten, deine Datenschutz-Auswahl und ein Übersetzungs-Cache bleiben in deinem Browser. Sie erreichen nie unsere Server und du kannst sie jederzeit in den Browsereinstellungen löschen.",
+        "third_title": "3. Wer sonst beteiligt ist",
+        "third_desc": "Google (Firebase) betreibt Anmeldung und Datenbank. Vercel hostet die Seite und misst mit deiner Zustimmung die Reichweite. Instant Gaming liefert das Partner-Banner. Wir verkaufen deine Daten nie und geben sie nie für Werbung weiter.",
+        "translation_title": "4. Die Übersetzen-Schaltfläche",
+        "translation_desc": "Wenn du unter einem Kommentar auf Übersetzen drückst, wird der Text dieses Kommentars an Google Cloud Translation gesendet, um ihn zu übersetzen. Vorher wird nichts gesendet, und das Ergebnis wird in deinem eigenen Browser zwischengespeichert.",
+        "retention_title": "5. Wie lange wir speichern",
+        "retention_desc": "Profil und Beiträge bleiben, solange dein Konto existiert, denn Kommentare und Vorschläge sind Teil einer öffentlichen Diskussion. Löschst du einen Kommentar, ist er sofort weg. Bittest du uns, dein Konto zu löschen, verschwindet alles, was daran hängt.",
+        "rights_title": "6. Deine Rechte",
+        "rights_desc": "Du kannst eine Kopie deiner Daten verlangen, sie berichtigen oder löschen lassen und der Nutzung widersprechen. Schreib an fgfwiki@gmail.com, wir antworten innerhalb eines Monats. Wenn du in der EU oder im Vereinigten Königreich lebst und mit unserer Antwort unzufrieden bist, kannst du dich bei deiner nationalen Datenschutzbehörde beschweren.",
+        "cookies_title": "7. Cookies und deine Auswahl",
+        "cookies_desc": "Wir setzen keine Werbe-Cookies und keine Tracker von Dritten ein. Was wir auf deinem Gerät speichern, ist entweder für den Betrieb nötig oder unterliegt, wie die Messung, deiner Zustimmung. Du kannst es jederzeit ändern.",
+        "cookies_manage": "Meine Datenschutz-Auswahl ändern",
+        "changes_title": "8. Änderungen dieser Erklärung",
+        "changes_desc": "Wenn wir eine Funktion ergänzen, die Daten anders verarbeitet, aktualisieren wir diese Seite und ändern das Datum oben. Betrifft die Änderung deine Zustimmung, fragen wir dich erneut.",
+        "contact_title": "9. Kontakt",
+        "contact_desc": "Fragen, Korrekturen, Löschanfragen: fgfwiki@gmail.com. Du erreichst uns auch über den Community-Discord."
     }
 }
