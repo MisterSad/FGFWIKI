@@ -27,9 +27,17 @@ export default defineConfig([
     },
   },
   {
-    files: ['scripts/**/*.js', 'tests/**/*.{js,jsx}'],
+    files: ['scripts/**/*.js'],
     languageOptions: {
       globals: globals.node,
+    },
+  },
+  {
+    // Tests run in Node, but the jsdom ones also touch browser globals
+    // (localStorage, document) — both sets are legitimate here.
+    files: ['tests/**/*.{js,jsx}'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
     },
   },
   {
