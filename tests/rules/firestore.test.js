@@ -433,14 +433,15 @@ describe('gift_codes collection', () => {
     });
 
     it('refuses regular users deleting codes, but allows admin', async () => {
-        // Setup code via admin
-        const codeRef = doc(asAdmin(), 'gift_codes', 'code_del_test');
-        await setDoc(codeRef, validGiftCodeDoc(ALICE));
+        // Setup code using disabled rules
+        await testEnv.withSecurityRulesDisabled(async (ctx) => {
+            await setDoc(doc(ctx.firestore(), 'gift_codes/code_del_test'), validGiftCodeDoc(ALICE));
+        });
 
         // Regular user cannot delete
         await assertFails(deleteDoc(doc(asUser(ALICE), 'gift_codes', 'code_del_test')));
         // Admin can delete
-        await assertSucceeds(deleteDoc(codeRef));
+        await assertSucceeds(deleteDoc(doc(asAdmin(), 'gift_codes', 'code_del_test')));
     });
 });
 
