@@ -972,13 +972,69 @@ export const tips = [
     ]
   },
   {
+    id: 'editorial-the-great-recycling',
+    category: 'news',
+    title: 'tips.editorial_recycling_title',
+    content: 'tips.editorial_recycling_desc',
+    highlight: true,
+    hasDetails: true,
+    isNew: true,
+    publishDate: '2026-09-04T11:00:00Z',
+    credit: 'tips.editorial_recycling_author',
+    sections: [
+      {
+        text: 'tips.editorial_recycling_intro'
+      },
+      {
+        header: 'tips.editorial_recycling_sec1_title',
+        text: 'tips.editorial_recycling_sec1_text',
+        methods: [
+          { title: 'tips.editorial_recycling_sec1_card1_title', desc: 'tips.editorial_recycling_sec1_card1_desc', icon: 'Calendar' },
+          { title: 'tips.editorial_recycling_sec1_card2_title', desc: 'tips.editorial_recycling_sec1_card2_desc', icon: 'CheckCircle' },
+          { title: 'tips.editorial_recycling_sec1_card3_title', desc: 'tips.editorial_recycling_sec1_card3_desc', icon: 'Sparkles' },
+          { title: 'tips.editorial_recycling_sec1_card4_title', desc: 'tips.editorial_recycling_sec1_card4_desc', icon: 'Coins' }
+        ],
+        note: 'tips.editorial_recycling_sec1_outro'
+      },
+      {
+        header: 'tips.editorial_recycling_sec2_title',
+        text: 'tips.editorial_recycling_sec2_text'
+      },
+      {
+        header: 'tips.editorial_recycling_sec3_title',
+        text: 'tips.editorial_recycling_sec3_text',
+        methods: [
+          { title: 'tips.editorial_recycling_sec3_card1_title', desc: 'tips.editorial_recycling_sec3_card1_desc', icon: 'AlertTriangle' },
+          { title: 'tips.editorial_recycling_sec3_card2_title', desc: 'tips.editorial_recycling_sec3_card2_desc', icon: 'Swords' },
+          { title: 'tips.editorial_recycling_sec3_card3_title', desc: 'tips.editorial_recycling_sec3_card3_desc', icon: 'Gift' },
+          { title: 'tips.editorial_recycling_sec3_card4_title', desc: 'tips.editorial_recycling_sec3_card4_desc', icon: 'Shield' }
+        ]
+      },
+      {
+        header: 'tips.editorial_recycling_sec4_title',
+        text: 'tips.editorial_recycling_sec4_text'
+      },
+      {
+        header: 'tips.editorial_recycling_sec5_title',
+        text: 'tips.editorial_recycling_sec5_text',
+        methods: [
+          { title: 'tips.editorial_recycling_sec5_card1_title', desc: 'tips.editorial_recycling_sec5_card1_desc', icon: 'Sparkles' },
+          { title: 'tips.editorial_recycling_sec5_card2_title', desc: 'tips.editorial_recycling_sec5_card2_desc', icon: 'Coins' },
+          { title: 'tips.editorial_recycling_sec5_card3_title', desc: 'tips.editorial_recycling_sec5_card3_desc', icon: 'Crown' },
+          { title: 'tips.editorial_recycling_sec5_card4_title', desc: 'tips.editorial_recycling_sec5_card4_desc', icon: 'Shield' },
+          { title: 'tips.editorial_recycling_sec5_card5_title', desc: 'tips.editorial_recycling_sec5_card5_desc', icon: 'Users' }
+        ],
+        note: 'tips.editorial_recycling_conclusion'
+      }
+    ]
+  },
+  {
     id: 'creator-program-departure',
     category: 'news',
     title: 'announcement_modal.title',
     content: 'announcement_modal.intro_p1',
     highlight: true,
     hasDetails: true,
-    isNew: true,
     publishDate: '2026-08-21T00:00:00Z',
     sections: [
       {

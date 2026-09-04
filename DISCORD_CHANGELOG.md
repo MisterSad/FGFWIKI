@@ -1,29 +1,40 @@
-# 🌌 BRAND REFRESH: New Official FGF WIKI Emblem & High-Res App Icons!
+# 📢 New editorial: The great recycling, or how FunPlus is killing Foundation: Galactic Frontier
 
-Hey Commanders! We just deployed a slick visual upgrade to **FGF Wiki** across the web and our browser extension! 🚀
-
----
-
-## ⚡ What's New?
-
-### 🛡️ 1. Brand-New Official FGF WIKI Emblem
-* 👑 **Imperial Sci-Fi Aesthetic**: A bold, beveled hexagonal crest forged in brushed Asimov gold with 3D embossed **`FGF WIKI`** lettering and delicate cosmic orbital rings.
-* 📱 **Mobile Home Screen Ready (PWA / iOS / Android)**: Adding FGF Wiki to your iPhone, iPad, or Android home screen now displays a crisp, native-app-grade icon (`apple-touch-icon.png` / `icon-512.png`).
-* 🌐 **Ultra-Crisp Browser Favicon**: Re-engineered with custom sharpening so the golden crest and text remain immediately recognizable in your browser tabs.
+Hey Commanders! I just published an in-depth editorial on FGF Wiki about the current state of the game, predatory monetization, and why the community is burning out. 🛰️
 
 ---
 
-### 🧩 2. Synchronized Browser Companion (Chrome & Firefox)
-* ⚡ The **FGF Wiki Companion Extension** now proudly wears the new official crest in your browser toolbar!
-* 📋 **1-Click Copy & Unredeemed Tracker**: Grab the latest active gift codes with one tap directly from your toolbar.
-* 💾 **Direct Downloads**: Grab the ready-to-use packages for Chrome and Firefox on **https://fgfwiki.com/gift-codes**!
+## ⚡ Key points covered in this article
+
+### 🔄 1. The calendar mirage: copy-paste turned into a system
+* **Identical loops**: Why SvS (Dominion Warzone) and GvG (Guild Duel) are functionally identical from Monday to Friday.
+* **The event skeleton**: How every seasonal event reuses the same login grid, chore checklist, Navigation Dock dice minigame, and overpriced shop.
+
+### 🕳️ 2. The graveyard of promises: where is United Frontline?
+* **Missing content**: United Frontline vanished after launch and Tower Defense was shelved indefinitely.
+* **Sold on credit**: The fourth fleet unlocked without the legendary heroes (especially Beam) needed to field viable compositions.
+
+### 🛠️ 3. 109 public tickets on Trello
+* **Real issues, not a vocal minority**: Auto-Join Rally broken for months, incomplete battle reports, no bulk "Claim All" button on trade posts, and hidden game rules.
+
+### 🌌 4. Dying servers and delayed seasons
+* **Ghost towns**: T7 players hitting empty galaxies with opponents who refuse to log in on Saturdays.
+* **Migration lock**: Rigid server age brackets blocking alliances from regrouping, refusal to merge dead servers, and Season 2 delayed to September 14 (only for servers 1001-1016).
+
+### 🎯 5. Five clear actions needed from FunPlus
+1. End fake event reskins and restore balanced cross-alliance modes.
+2. Introduce transparent pity rates and delete temporary 7-day skins.
+3. Finish game content before monetizing it.
+4. Permanently fix Auto-Join Rally and quality-of-life tools.
+5. Open migration widely and schedule real server merges.
 
 ---
 
-📖 **Explore the wiki & check out the new design**:
-👉 **https://fgfwiki.com**
+📖 **Read the full editorial on FGF Wiki (available in 23 languages)**:
+👉 **https://fgfwiki.com/news/editorial-the-great-recycling**
 
-💬 **Join our community & share your feedback on Discord**:
+💬 **Join the conversation and share your feedback on Discord**:
 👉 **https://discord.gg/hpZ3TpKujf**
+
 
 

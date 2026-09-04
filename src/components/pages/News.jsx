@@ -402,7 +402,7 @@ export default function News() {
                                         const IconComponent = {
                                             Shield, Home, Crown, Users,
                                             Calendar, Trophy, Heart, Coins, Gift, Star, Sparkles, MessageSquare,
-                                            Swords, CheckCircle
+                                            Swords, CheckCircle, AlertTriangle
                                         }[method.icon] || Shield;
                                         return (
                                             <div key={mIdx} className="method-card" style={{
