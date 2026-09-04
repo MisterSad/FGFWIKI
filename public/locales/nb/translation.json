@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "Et kritisk blikk pa aggressiv inntjening, identiske hendelser, feil pa fellesangrep og ode servere i Foundation: Galactic Frontier.",
         "editorial_recycling_intro": "Da jeg lanserte FGF Wiki, var formalet ikke a lage en klagemur. Jeg ville strukturere data, forklare kampsystemet og gi allianser gode verktoy. Som mange andre trodde jeg pa et ekte rom-4X i Stiftelsen-universet.\n\nMen na er det nok.\n\nJeg bruker dagene pa oppdateringer, hjelper forvirrede spillere og folger tilbakemeldinger pa Discord. Dommen er entydig: spillet star pa stedet hvil, fellesskapet blir slitent og utgiveren melker spillere uten a tilfore noe nytt.\n\nDe urimelige prisene dokumenterte jeg i guiden for Beacon Fest: Gram-utseende til nesten 1 000 $ uten pity og proveversjoner pa bare sju dager. Problemet stikker dypere: hemningslos betaling kombinert med total idetorke.",
         "editorial_recycling_sec1_title": "Kalenderens illusjon: klipp og lim satt i system",
-        "editorial_recycling_sec1_text": "Vi blir lovet en dynamisk galaktisk krig. I realiteten sitter vi fast i en stiv totukers sirkel.\n\nSammenlign SvS (Dominion Warzone) og GvG (Guild Duel): pa papiret ulike moduser, i praksis identiske tvillinger. Fra mandag til fredag gjelder samme plikter: tomming av noder, energibruk, like oppgraderinger og tapsing av fart for poeng. Eneste forskjell kommer lordag: angrep borte eller lokalt. Samme fellesangrep, samme formler og samme tap.\n\nOg tidsbegrensede hendelser som Soccer Cup og Beacon Fest har akkurat samme rammeverk:",
+        "editorial_recycling_sec1_text": "Vi blir lovet en dynamisk galaktisk krig. I realiteten sitter vi fast i en stiv totukers sirkel.\n\nTa SvS (Dominion Warzone) og GvG (Guild Duel): pa papiret to moduser, i spillet identiske kloner. Mandag til fredag handler om de samme oppgavene: samle ressurser, bruke energi, oppgradere og brenne akseleratorer. Forskjellen kommer pa lordag: enten et fullt server-mot-server-slag rundt Xarnas-stjernen i SvS, eller en laugduell mellom ulike servere rundt War Prisms og War Fortresses i GvG. Samme rally-logikk, samme poeng og samme tap.\n\nOg tidsbegrensede hendelser som Soccer Cup og Beacon Fest har akkurat samme rammeverk:",
         "editorial_recycling_sec1_card1_title": "Daglig innloggingstabell",
         "editorial_recycling_sec1_card1_desc": "Den samme tilstedevaerelseslisten med nytt bakgrunnsbilde.",
         "editorial_recycling_sec1_card2_title": "Kopiert oppgaveliste",
@@ -809,7 +809,7 @@
         "editorial_recycling_sec5_card5_title": "Redd servere og allianser",
         "editorial_recycling_sec5_card5_desc": "Apne migrering for hele gilder og planlegg reelle sammenslainger av tomme servere.",
         "editorial_recycling_conclusion": "Spillerne har gjort sin del: bygget opp wikier, programmert verktoy og holdt liv i serverne tross feil. Na ma utviklerne bryte stillheten. Det er opp til dere.",
-        "editorial_recycling_author": "- MisterSad, Grunnlegger av FGF WIKI"
+        "editorial_recycling_author": "- HawkEye, Grunnlegger av FGF WIKI"
     },
     "hero_data": {
         "h1_notes": "Essensiell for Ion-rotasjoner. Massiv helbreding og team-omfattende INT-boost.",

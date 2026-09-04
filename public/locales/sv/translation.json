@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "En kritisk granskning av aggressiv intaktsjakt, identiska event, trasiga samlingar och dode servrar i Foundation: Galactic Frontier.",
         "editorial_recycling_intro": "Nar jag startade FGF Wiki var tanken inte att skapa en klagomur. Jag ville strukturera data, forklara stridsmekanik och ge allianser fungerande verktyg. Precis som manga andra trodde jag pa ett rymd-4X i Stiftelsen-universumet.\n\nMen nu racker det.\n\nJag lagger timmar pa uppdateringar, svarar forvirrade spelare och foljer Discord. Slutsatsen ar tydlig: spelet stampar pa samma flack, gemenskapen slits ut och utgivaren mjolkar spelarna utan att tillfora nagot nytt.\n\nDe orimliga kostnaderna tog jag upp i min guide till Beacon Fest: ett Gram-utseende for nastan 1 000 $ utan pity och testversioner pa bara sju dagar. Problemet ar storre an ett skepp: hejdlos monetarisering och total idetorka.",
         "editorial_recycling_sec1_title": "Kalenderns haagring: klipp och klistra som system",
-        "editorial_recycling_sec1_text": "Vi lovades ett dynamiskt rymdkrig. I praktiken ser vi en tveckorscirkel som gar runt i oandlighet.\n\nTa SvS (Dominion Warzone) och GvG (Guild Duel): pa pappret tva lagen, i spelet identiska kloner. Mandag till fredag handlar om samma sysslor: tomma noder, branna energi, bygga samma nivaer och dumpa snabbare framsteg for poang. Enda skillnaden sker pa lordag: anfalla grannservern eller sla pa egen hemmaplan. Samma samlingar, samma formler och samma slitage.\n\nOch tillfalliga event som Soccer Cup och Beacon Fest har samma stomme:",
+        "editorial_recycling_sec1_text": "Vi lovades ett dynamiskt rymdkrig. I praktiken ser vi en tveckorscirkel som gar runt i oandlighet.\n\nTa SvS (Dominion Warzone) och GvG (Guild Duel): pa pappret tva lagen, i spelet identiska kloner. Mandag till fredag handlar om samma sysslor: tomma noder, branna energi, bygga samma nivaer och dumpa snabbare framsteg for poang. Enda skillnaden sker pa lordag: antingen en fullstandig server-mot-server-drabbning runt Xarnas-stjarnan i SvS, eller en guildduell mellan olika servrar runt War Prisms och War Fortresses i GvG. Samma samlingar, samma formler och samma slitage.\n\nOch tillfalliga event som Soccer Cup och Beacon Fest har samma stomme:",
         "editorial_recycling_sec1_card1_title": "Daglig inloggningstabell",
         "editorial_recycling_sec1_card1_desc": "Samma narvarolista med ny bakgrundsbild.",
         "editorial_recycling_sec1_card2_title": "Kopierad sysslolista",
@@ -808,7 +808,7 @@
         "editorial_recycling_sec5_card5_title": "Radda servrar och allianser",
         "editorial_recycling_sec5_card5_desc": "Oppna migration for hela gillen och planera verkliga sammanslagningar.",
         "editorial_recycling_conclusion": "Spelarna har gjort sitt: byggt wikis, skapat verktyg och hallit liven uppe trots buggar. Det ar dags for utvecklarna att bryta tystnaden. Bollen ligger hos er.",
-        "editorial_recycling_author": "- MisterSad, Grundare av FGF WIKI",
+        "editorial_recycling_author": "- HawkEye, Grundare av FGF WIKI",
         "editorial_recycling_sec3_card4_desc": "Oklart hur garnisonsbefal valjs och fartminskningar i PvP-jakt utan tydliga data."
     },
     "hero_data": {

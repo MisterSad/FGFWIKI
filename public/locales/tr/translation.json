@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "Foundation: Galactic Frontier'daki agresif kazanc politikasi, tekrarlanan etkinlikler, bozuk ralli mekanikleri ve bosalan sunuculara elestirel bakis.",
         "editorial_recycling_intro": "FGF Wiki'yi kurarken amacim bir hesaplasma platformu yaratmak degildi. Yalnizca verileri toplamak, savas mekaniklerini anlatmak ve ittifaklara pratik araclar saglamakti. Cogu oyuncu gibi Vakif evreninde gercek bir uzay 4X oyununun potansiyeline inandim.\n\nAncak artik yeter.\n\nGunlerimi guncellemeleri inceleyerek, oyunculara yardim ederek ve Discord'u takip ederek geciriyorum. Tablo cok net: oyun yerinde sayiyor, topluluk tukeniyor ve yayinci yeni hicbir sey katmadan oyunculari sagmaya devam ediyor.\n\nBeacon Fest rehberimde Gram kaplamasinin garanti sistemi olmadan yaklasik 1.000 $'a mal oldugunu ve ucretsiz surumlerin sadece yedi gun surdugunu yazmistim. Sorun bir gemi kaplamasindan buyuk: agresif para tuzaklari ve yaraticiliktan uzak bir yaklasim.",
         "editorial_recycling_sec1_title": "Takvimin serabi: kopyala-yapistir duzeni",
-        "editorial_recycling_sec1_text": "Bize dinamik bir galaktik savas vadedildi. Pratikte ise mide bulandirici iki haftalik kisir bir donguye hapsedildik.\n\nSvS (Dominion Warzone) ve GvG (Guild Duel) modlarina bakin: kagitta farkli, oyunda birebir kopya. Pazartesiden cumaya ayni isler: kaynak toplama, enerji harcama, ayni insaatlar ve puan esiklerini asmak icin hizlandirici harcama. Tek fark cumartesi: komsu sunucuya saldirmak ya da kendi sunucunda savasmak. Ayni ralli sistemi, ayni puanlama ve ayni kayiplar.\n\nSoccer Cup veya Beacon Fest gibi etkinlikler de ayni kaliptan cikiyor:",
+        "editorial_recycling_sec1_text": "Bize dinamik bir galaktik savas vadedildi. Pratikte ise mide bulandirici iki haftalik kisir bir donguye hapsedildik.\n\nSvS (Dominion Warzone) ve GvG (Guild Duel) modlarina bakin: kagitta farkli, oyunda birebir kopya. Pazartesiden cumaya ayni isler: kaynak toplama, enerji harcama, ayni insaatlar ve puan esiklerini asmak icin hizlandirici harcama. Tek fark cumartesi: ya SvS'de Xarnas Yildizi etrafinda tam bir sunucuya karsi sunucu catismasi ya da GvG'de farkli sunuculardan loncalar arasinda War Prisms ve War Fortresses etrafinda bir lonca duellosu. Ayni ralli sistemi, ayni puanlama ve ayni kayiplar.\n\nSoccer Cup veya Beacon Fest gibi etkinlikler de ayni kaliptan cikiyor:",
         "editorial_recycling_sec1_card1_title": "Gunluk giris tablosu",
         "editorial_recycling_sec1_card1_desc": "Arka plan resmi degistirilmis ayni devam takip tablosu.",
         "editorial_recycling_sec1_card2_title": "Kopyalanmis gorev listesi",
@@ -809,7 +809,7 @@
         "editorial_recycling_sec5_card5_title": "Sunuculari ve ittifaklari kurtarin",
         "editorial_recycling_sec5_card5_desc": "Tum birliklerin birlikte gecebilecegi serbest goc saglayin ve bos sunuculari birlestirin.",
         "editorial_recycling_conclusion": "Oyuncular uzerine duseni yapti: vikiler kurdu, araclar kodladi ve sunuculari canli tuttu. Artik gelistiricilerin suskunlugu bozma zamani geldi. Hamle sirasi sizde.",
-        "editorial_recycling_author": "- MisterSad, FGF WIKI Kurucusu"
+        "editorial_recycling_author": "- HawkEye, FGF WIKI Kurucusu"
     },
     "hero_data": {
         "h1_notes": "İyon rotasyonları için gereklidir. Muazzam iyileştirme ve takım çapında INT güçlendirmeleri.",

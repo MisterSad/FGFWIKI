@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "Analisi lucida su monetizzazione aggressiva, eventi copia-incolla, rally difettosi e server abbandonati su Foundation: Galactic Frontier.",
         "editorial_recycling_intro": "Quando ho lanciato FGF Wiki non intendevo creare una tribuna di scontro. Volevo raccogliere dati, spiegare le meccaniche e dare strumenti utili alle alleanze. Come tanti, credevo nel potenziale di un vero 4X spaziale nell'universo di Fondazione.\n\nMa oggi la misura e colma.\n\nPasso le giornate tra note di rilascio, dubbi dei giocatori e feedback su Discord. La realta e evidente: il gioco gira a vuoto, la community e stanca e l'editore spreme gli utenti senza portare novita.\n\nHo gia documentato i prezzi folli nella guida al Beacon Fest, con la skin Gram a quasi 1.000 $ senza pity e versioni prova di soli sette giorni. Il problema e generale: incassi forzati e vuoto creativo.",
         "editorial_recycling_sec1_title": "Il miraggio del calendario: il copia-incolla fatto a sistema",
-        "editorial_recycling_sec1_text": "Ci parlano di una guerra galattica dinamica, ma la routine e un ciclo di due settimane ripetuto alla noia.\n\nConfrontate SvS (Dominion Warzone) e GvG (Guild Duel): sulla carta diversi, nel gioco identici. Dal lunedi al venerdi solite attivita: risorse, energia, medesimi potenziamenti e acceleratori consumati per raggiungere le soglie. Al sabato cambia solo il bersaglio: server vicino o gilda locale. Stesse formule, stesse perdite.\n\nE gli eventi a tempo come Soccer Cup o Beacon Fest ripropongono sempre lo stesso scheletro:",
+        "editorial_recycling_sec1_text": "Ci parlano di una guerra galattica dinamica, ma la routine e un ciclo di due settimane ripetuto alla noia.\n\nPrendiamo SvS (Dominion Warzone) e GvG (Guild Duel): sulla carta due modalità distinte, nel gioco cloni esatti. Dal lunedì al venerdì le stesse mansioni: svuotare nodi, spendere energia, avviare miglioramenti e bruciare acceleratori per i punti. L'unica differenza si vede il sabato: o uno scontro completo server contro server attorno alla Stella di Xarnas in SvS, oppure un duello tra gilde di server diversi attorno ai War Prisms e alle War Fortresses in GvG. Stessa logica di raduno, stessi punteggi e stesse perdite.\n\nE gli eventi a tempo come Soccer Cup o Beacon Fest ripropongono sempre lo stesso scheletro:",
         "editorial_recycling_sec1_card1_title": "Tabella di accesso giornaliero",
         "editorial_recycling_sec1_card1_desc": "Il medesimo calendario presenze con una grafica di sfondo diversa.",
         "editorial_recycling_sec1_card2_title": "Lista di compiti clonata",
@@ -809,7 +809,7 @@
         "editorial_recycling_sec5_card5_title": "Salvare alleanze e server",
         "editorial_recycling_sec5_card5_desc": "Aprire la migrazione alle gilde intere e avviare fusioni sui server spopolati.",
         "editorial_recycling_conclusion": "I giocatori hanno fatto la propria parte con wiki, guide e supporto continuo. Ora tocca allo studio rompere il silenzio aziendale. Il lavoro e davanti a voi.",
-        "editorial_recycling_author": "- MisterSad, Fondatore di FGF WIKI"
+        "editorial_recycling_author": "- HawkEye, Fondatore di FGF WIKI"
     },
     "hero_data": {
         "h1_notes": "Essenziale per le rotazioni Ioniche. Enorme cura e bonus INT a tutta la squadra.",

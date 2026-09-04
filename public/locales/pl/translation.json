@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "Krytyczne spojrzenie na agresywna monetyzacje, powtarzalne wydarzenia, bledy zbiorek i opustoszale serwery w Foundation: Galactic Frontier.",
         "editorial_recycling_intro": "Kiedy uruchamialem FGF Wiki, moim celem nie bylo wyrownanie rachunkow. Chcialem zbierac dane, tlumaczyc mechaniki walki i dac sojuszom solidne narzedzia. Jak wielu z was, wierzylem w ten projekt: kosmiczne 4X w swiecie Fundacji wygladalo swietnie.\n\nJednak dzis mam dosc.\n\nKazdego dnia analizuje latki, odpowiadam graczom i czytam Discorda. Wniosek jest jasny: gra stoi w miejscu, spolecznosc sie wypala, a wydawca doi graczy bez wprowadzania nowosci.\n\nOpisalem juz skandaliczne koszty w poradniku do Beacon Fest, gdzie skorka Grama kosztuje blisko 1 000 $ bez gwaranta, a darmowe wersje trwaja siedem dni. Problem jest szerszy: agresywne platnosci przy kompletnej pustce tworczej.",
         "editorial_recycling_sec1_title": "Iluzja kalendarza: kopiuj-wklej jako metoda",
-        "editorial_recycling_sec1_text": "Obiecywano nam dynamiczna wojne galaktyczna. W praktyce to sztywna dwutygodniowa petla powtarzana bez konca.\n\nPorownajcie SvS (Dominion Warzone) i GvG (Guild Duel): w opisie rozne, w grze identyczne. Od poniedzialku do piatku te same obowiazki: surowce, energia, te same budowy i przyspieszacze. Jedyna roznica w sobote: atak na sasiada albo walka lokalna. Te same zbiorki, te same punkty i straty.\n\nA wydarzenia tymczasowe jak Soccer Cup czy Beacon Fest maja dokladnie ten sam schemat:",
+        "editorial_recycling_sec1_text": "Obiecywano nam dynamiczna wojne galaktyczna. W praktyce to sztywna dwutygodniowa petla powtarzana bez konca.\n\nPorownajcie SvS (Dominion Warzone) i GvG (Guild Duel): w opisie rozne, w grze identyczne. Od poniedzialku do piatku te same obowiazki: surowce, energia, te same budowy i przyspieszacze. Jedyna roznica w sobote: albo pelne starcie serwer przeciw serwerowi wokol Gwiazdy Xarnas w SvS, albo pojedynek gildii z roznych serwerow wokol War Prisms i War Fortresses w GvG. Te same zbiorki, te same punkty i straty.\n\nA wydarzenia tymczasowe jak Soccer Cup czy Beacon Fest maja dokladnie ten sam schemat:",
         "editorial_recycling_sec1_card1_title": "Siatka codziennego logowania",
         "editorial_recycling_sec1_card1_desc": "Ten sam kalendarz obecnosci z nowym tlem graficznym.",
         "editorial_recycling_sec1_card2_title": "Powielona lista zadan",
@@ -809,7 +809,7 @@
         "editorial_recycling_sec5_card5_title": "Ratunek dla serwerow i sojuszy",
         "editorial_recycling_sec5_card5_desc": "Otwarcie migracji dla calych gildii i przeprowadzenie realnych fuzji.",
         "editorial_recycling_conclusion": "Gracze zrobili swoje: stworzyli bazy wiedzy, napisali programy i trwali przy grze mimo usterek. Czas, aby zespol developerski przerwal milczenie. Ruch nalezy do was.",
-        "editorial_recycling_author": "- MisterSad, Zalozyciel FGF WIKI"
+        "editorial_recycling_author": "- HawkEye, Zalozyciel FGF WIKI"
     },
     "hero_data": {
         "h1_notes": "Niezbędna do rotacji Jonowych. Ogromne leczenie i premie INT dla całej drużyny.",

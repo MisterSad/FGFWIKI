@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "Kriittinen katsaus aggressiiviseen rahastukseen, toistuviin tapahtumiin, liittoumien bugeihin ja kuoleviin palvelimiin Foundation: Galactic Frontierissa.",
         "editorial_recycling_intro": "Kun perustin FGF Wikin, tarkoitukseni ei ollut luoda valituskanavaa. Halusin koota tietoa, selkeyttää taistelumekaniikkoja ja tarjota liittoumille käytännöllisiä työkaluja. Monen muun tavoin uskoin tämän pelin mahdollisuuksiin: aito avaruus-4X Säätiö-universumissa kuulosti paperilla erinomaiselta.\n\nMutta nyt mitta on täysi.\n\nVietän päiviäni tutkien päivityksiä, opastaen pelaajia ja seuraten Discord-viestejä. Tilanne on selvä: peli polkee paikallaan, yhteisö uupuu ja julkaisija vääntää pelaajista rahaa tarjoamatta mitään aidosti uutta.\n\nOsoitin järjettömät kustannukset jo Beacon Fest -oppaassa: Gram-alusulkoasu maksaa lähes 1 000 $ ilman takuuta ja kokeiluversiot kestävät vain seitsemän päivää. Ongelma koskee koko peliä: jatkuvaa rahastusta ilman luovaa panosta.",
         "editorial_recycling_sec1_title": "Kalenterin harha: kopioi ja liitä järjestelmänä",
-        "editorial_recycling_sec1_text": "Meille luvattiin dynaamista galaktista sotaa. Todellisuudessa elämme kahden viikon kaavassa, joka toistuu kyllästymiseen asti.\n\nVertaa SvS- (Dominion Warzone) ja GvG-tiloja (Guild Duel): paperilla kaksi eri tilaa, pelissä identtiset kloonit. Maanantaista perjantaihin samat askareet: resurssien louhinta, energian kulutus, samat rakennukset ja nopeutusten polttaminen. Ainoa ero on lauantaina: hyökätäänkö naapuripalvelimelle vai omalla palvelimella. Samat säännöt, samat pisteytykset ja samat laivastotappiot.\n\nJa tapahtumat kuten Soccer Cup ja Beacon Fest perustuvat aina samaan runkoon:",
+        "editorial_recycling_sec1_text": "Meille luvattiin dynaamista galaktista sotaa. Todellisuudessa elämme kahden viikon kaavassa, joka toistuu kyllästymiseen asti.\n\nOtetaanpa SvS (Dominion Warzone) ja GvG (Guild Duel): paperilla kaksi eri tilaa, pelissa taydet kloonit. Maanantaista perjantaihin toistuvat samat askareet: resurssien kerays, energian kulutus, samat rakennukset ja nopeutusten polttaminen pisteisiin. Ainoa ero tulee lauantaina: joko taysi palvelin vastaan palvelin -taistelu Xarnasin tahden ymparilla SvS-tilassa tai eri palvelinten valinen kiltataistelu War Prisms- ja War Fortresses -kohteiden ymparilla GvG-tilassa. Sama kokoontumislogiikka, sama pisteytys ja sama kulutus.\n\nJa tapahtumat kuten Soccer Cup ja Beacon Fest perustuvat aina samaan runkoon:",
         "editorial_recycling_sec1_card1_title": "Päivittäinen kirjautumisruudukko",
         "editorial_recycling_sec1_card1_desc": "Täysin sama läsnäolokalenteri uudella taustakuvalla.",
         "editorial_recycling_sec1_card2_title": "Kopioitu tehtävälista",
@@ -809,7 +809,7 @@
         "editorial_recycling_sec5_card5_title": "Pelastakaa palvelimet ja allianssit",
         "editorial_recycling_sec5_card5_desc": "Avoin siirtyminen kokonaisille killoille ja oikeat yhdistämiset tyhjille palvelimille.",
         "editorial_recycling_conclusion": "Pelaajat ovat kantaneet kortensa kekoon: rakentaneet wikit, luoneet työkalut ja pitäneet yhteisöt hengissä virheistä huolimatta. Kehittäjien on tultava ulos kuorestaan. Pallo on teillä.",
-        "editorial_recycling_author": "- MisterSad, FGF WIKIn perustaja"
+        "editorial_recycling_author": "- HawkEye, FGF WIKIn perustaja"
     },
     "hero_data": {
         "h1_notes": "Välttämätön Ion-rotaatioissa. Valtava parannus ja koko tiimin INT-buustit.",

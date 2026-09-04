@@ -772,7 +772,7 @@
         "editorial_recycling_desc": "과도한 과금 유도, 반복되는 이벤트 루프, 고장 난 집결 시스템, 방치된 서버 문제를 날카롭게 짚어봅니다.",
         "editorial_recycling_intro": "FGF Wiki를 처음 열었을 때, 비난을 위한 자리를 만들려던 것이 아니었습니다. 데이터를 모으고 전투 원리를 설명하며 동맹에게 실질적인 도구를 제공하고 싶었습니다. 여러분처럼 파운데이션 세계관의 진정한 우주 4X 게임이 지닌 가능성을 믿었습니다.\n\n하지만 이제 한계에 도달했습니다.\n\n매일 패치 노트를 뜯어보고 혼란에 빠진 유저들을 도우며 Discord의 목소리를 듣습니다. 결론은 분명합니다. 게임은 겉돌고 있고 유저는 지쳐가는데, 개발사는 새로운 시도 없이 과금만 쥐어짜고 있습니다.\n\nBeacon Fest 공략에서도 지적했듯, Gram 스킨은 천장 없이 1,000 $에 육박하며 무료 체험은 고작 7일에 불과합니다. 그러나 이는 배 스킨 하나의 문제가 아닙니다. 공격적인 과금 정책과 기획력의 부재가 본질입니다.",
         "editorial_recycling_sec1_title": "일정표의 신기루: 시스템이 되어버린 복사 붙여넣기",
-        "editorial_recycling_sec1_text": "역동적인 은하 전쟁을 약속했지만, 실제 플레이는 질릴 정도로 반복되는 2주 주기의 쳇바퀴입니다.\n\nSvS (Dominion Warzone)와 GvG (Guild Duel)를 보면 겉포장만 다를 뿐 완벽한 복제품입니다. 월요일부터 금요일까지 똑같은 일과를 합니다: 자원 채집, 에너지 소모, 동일한 건물 업그레이드와 포인트 달성을 위한 가속 소모. 토요일에 남의 서버를 치느냐 본인 서버에서 싸우느냐의 차이일 뿐입니다. 집결 방식도, 점수 계산도, 함대 소모도 똑같습니다.\n\nSoccer Cup이나 Beacon Fest 같은 한시적 이벤트도 틀은 동일합니다:",
+        "editorial_recycling_sec1_text": "역동적인 은하 전쟁을 약속했지만, 실제 플레이는 질릴 정도로 반복되는 2주 주기의 쳇바퀴입니다.\n\nSvS (Dominion Warzone)와 GvG (Guild Duel)를 비교해 보십시오. 서류상으로는 별개의 모드이지만 인게임에서는 완벽한 복제물입니다. 월요일부터 금요일까지 똑같은 일과: 자원 채집, 스태미나 소모, 똑같은 업그레이드, 포인트 달성을 위한 가속 소모. 유일한 차이는 토요일에 발생합니다. SvS에서 자르나스의 별을 둘러싼 완전한 서버 대 서버 충돌이거나, GvG에서 서로 다른 서버 길드 간의 War Prisms 및 War Fortresses를 둘러싼 결투입니다. 똑같은 집결 논리, 똑같은 공식, 똑같은 손실.\n\nSoccer Cup이나 Beacon Fest 같은 한시적 이벤트도 틀은 동일합니다:",
         "editorial_recycling_sec1_card1_title": "출석 체크 판",
         "editorial_recycling_sec1_card1_desc": "배경 그림만 갈아 끼운 똑같은 출석부.",
         "editorial_recycling_sec1_card2_title": "복제된 숙제 목록",
@@ -809,7 +809,7 @@
         "editorial_recycling_sec5_card5_title": "서버와 동맹 구제",
         "editorial_recycling_sec5_card5_desc": "길드 단위 자유 이주를 확대하고 유령 서버 통합 일정을 마련할 것.",
         "editorial_recycling_conclusion": "유저들은 할 일을 다 했습니다. 위키를 만들고, 툴을 제작하고, 버그 속에서도 서버를 지켰습니다. 이제 개발진이 침묵을 깨고 답해야 할 때입니다. 공은 여러분에게 넘어갔습니다.",
-        "editorial_recycling_author": "- MisterSad, FGF WIKI 설립자"
+        "editorial_recycling_author": "- HawkEye, FGF WIKI 설립자"
     },
     "hero_data": {
         "h1_notes": "이온 회전에 필수. 거대한 치유와 팀 전체 지능 버프.",
