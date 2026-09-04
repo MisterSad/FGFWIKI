@@ -106,7 +106,11 @@ FGF WIKI/
 │   │   │   │   ├── CreateEvolutionModal.jsx # Formulaire de soumission accessible
 │   │   │   │   └── EvolutionDetailModal.jsx # Détail d'un fil & commentaires temps réel
 │   │   │   ├── News.jsx             # Actualités officielles & annonces
-│   │   │   ├── Guides.jsx           # Guides stratégiques (débutant, combat, économie)
+│   │   │   ├── Guides.jsx           # Orchestrateur : route détail/index + shell à onglets
+│   │   │   ├── guides/              # Sous-composants des Guides
+│   │   │   │   ├── GuideDetail.jsx        # Vue article d'un guide (props : tip, onBack)
+│   │   │   │   ├── TechnologiesPanel.jsx  # Arbres tech — porte son état de branche/catégorie
+│   │   │   │   └── CodexPanel.jsx         # Codex des mécaniques — porte sa recherche/filtre
 │   │   │   ├── HeroTierList.jsx     # Tier list des champions & compositions au sol
 │   │   │   ├── FlagshipGuide.jsx    # Guide des vaisseaux amiraux & decks méta
 │   │   │   ├── EventGuide.jsx       # Calendrier et guides des événements

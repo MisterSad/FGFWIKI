@@ -50,6 +50,7 @@ Tout nouveau fichier doit être placé dans le bon sous-dossier selon sa respons
 - **Fenêtres modales accessibles** ➡️ `src/components/modals/`
 - **Calculateurs & outils interactifs** ➡️ `src/components/tools/`
 - **Composants UI partagés / atomiques** ➡️ `src/components/common/`
+- **Sous-composants d'une page lourde** ➡️ `src/components/pages/<page>/` (voir `evolutions/`, `guides/`). Dès qu'un panneau porte son propre état, il devient un composant : l'état descend avec lui, et une frappe au clavier cesse de re-rendre la page entière.
 - **Logique pure, algorithmes & calculs** ➡️ `src/lib/` *(impératif : aucun JSX ici)*
 - **Requêtes Firestore & services externes** ➡️ `src/services/`
 - **Custom Hooks React** ➡️ `src/hooks/`
