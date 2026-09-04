@@ -52,6 +52,9 @@ export default function middleware(request) {
 
 export const config = {
     matcher: [
-        '/((?!assets|images|locales|favicon\\.png|apple-touch-icon\\.png|icon-512\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|llms-full\\.txt|og-image\\.png|sw\\.js).*)',
+        // Anything NOT listed here runs through the middleware and gets a hard 404
+        // unless it matches SPA_ROUTES — so every new public directory served from
+        // public/ must be added, or its files become unreachable in production.
+        '/((?!assets|images|locales|downloads|favicon\\.png|apple-touch-icon\\.png|icon-512\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|llms-full\\.txt|og-image\\.png|sw\\.js).*)',
     ],
 };
