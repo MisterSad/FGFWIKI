@@ -2043,3 +2043,22 @@ footer {
     overflow: hidden;
   }
 }
+/* Fallback shell shown when JavaScript is disabled. These rules live here, and
+   not in inline style attributes, so that the CSP style-src can drop
+   'unsafe-inline'. */
+.noscript-fallback {
+  padding: 2rem;
+  font-family: sans-serif;
+  background: #060710;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.noscript-fallback--centered {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.noscript-fallback a {
+  color: #c9a84c;
+}

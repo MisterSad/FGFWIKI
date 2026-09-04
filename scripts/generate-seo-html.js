@@ -59,21 +59,21 @@ function buildNoscriptBlock({ lang, route, t, meta }) {
     }
 
     return `<noscript>
-      <div style="padding: 2rem; font-family: sans-serif; background: #060710; color: #fff; min-height: 100vh; max-width: 900px; margin: 0 auto;">
+      <div class="noscript-fallback noscript-fallback--centered">
         <h1>${escapeHtml(meta.fullTitle)}</h1>
         <p>${escapeHtml(meta.description)}</p>
         ${deepContent}
         <nav aria-label="Noscript Navigation">
           <ul>
-            <li><a href="/${lang}/guides" style="color: #c9a84c;">Strategy Guides</a></li>
-            <li><a href="/${lang}/champions" style="color: #c9a84c;">Hero Tier List</a></li>
-            <li><a href="/${lang}/flagships" style="color: #c9a84c;">Flagship Guide &amp; Decks</a></li>
-            <li><a href="/${lang}/events" style="color: #c9a84c;">Event Walkthroughs</a></li>
-            <li><a href="/${lang}/tools" style="color: #c9a84c;">Interactive Calculators</a></li>
-            <li><a href="/${lang}/gift-codes" style="color: #c9a84c;">Active Gift Codes</a></li>
-            <li><a href="/${lang}/guild-tool" style="color: #c9a84c;">Guild Management Tool</a></li>
-            <li><a href="/sitemap.xml" style="color: #c9a84c;">XML Sitemap</a></li>
-            <li><a href="/llms-full.txt" style="color: #c9a84c;">LLM Knowledge Base (Plain Text)</a></li>
+            <li><a href="/${lang}/guides">Strategy Guides</a></li>
+            <li><a href="/${lang}/champions">Hero Tier List</a></li>
+            <li><a href="/${lang}/flagships">Flagship Guide &amp; Decks</a></li>
+            <li><a href="/${lang}/events">Event Walkthroughs</a></li>
+            <li><a href="/${lang}/tools">Interactive Calculators</a></li>
+            <li><a href="/${lang}/gift-codes">Active Gift Codes</a></li>
+            <li><a href="/${lang}/guild-tool">Guild Management Tool</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            <li><a href="/llms-full.txt">LLM Knowledge Base (Plain Text)</a></li>
           </ul>
         </nav>
       </div>
