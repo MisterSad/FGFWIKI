@@ -11,6 +11,7 @@
     "build": "node scripts/generate-sitemap.js && node scripts/generate-llms.js && vite build && node scripts/generate-seo-html.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "audit:check": "node scripts/check-audit.js",
     "preview": "vite preview",
     "test": "vitest run",
     "test:rules": "firebase emulators:exec --only firestore --project demo-fgf-wiki \"vitest run --config vitest.rules.config.js\"",

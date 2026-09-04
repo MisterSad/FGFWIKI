@@ -21,8 +21,10 @@ jobs:
 
       # Fails the build on a known high/critical CVE in the dependency tree.
       # Moderate and below stay non-blocking: Dependabot opens PRs for those.
+      # Parses the report rather than trusting npm's exit code, so a registry
+      # outage warns instead of blocking unrelated work.
       - name: Audit dependencies
-        run: npm audit --audit-level=high
+        run: npm run audit:check
 
       - name: Lint
         run: npm run lint
