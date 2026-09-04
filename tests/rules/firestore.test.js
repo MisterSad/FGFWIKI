@@ -432,6 +432,29 @@ describe('gift_codes collection', () => {
         );
     });
 
+    // Regression: the rule bounded only the LENGTH of `code`, never its content.
+    // A submitter could store any 32 characters, and the browser extension writes
+    // that value to the clipboard on one click, looking like a verified code.
+    it.each([
+        ['a space', 'FREE GEMS'],
+        ['a URL', 'bit.ly/x?a=1'],
+        ['punctuation', 'CODE;evil'],
+        ['a newline', 'CODE\nEVIL'],
+        ['a right-to-left override', 'FREEGEMS‮abc'],
+    ])('regression: refuses a code containing %s', async (_label, code) => {
+        await assertFails(
+            addDoc(collection(asUser(ALICE), 'gift_codes'), validGiftCodeDoc(ALICE, { code }))
+        );
+    });
+
+    it('still accepts the characters real gift codes use', async () => {
+        for (const code of ['S2SupplyDrop', 'PLAYONPC2026', 'niu0716', 'HERO_777', 'new-frontier']) {
+            await assertSucceeds(
+                addDoc(collection(asUser(ALICE), 'gift_codes'), validGiftCodeDoc(ALICE, { code }))
+            );
+        }
+    });
+
     it('refuses regular users deleting codes, but allows admin', async () => {
         // Setup code using disabled rules
         await testEnv.withSecurityRulesDisabled(async (ctx) => {

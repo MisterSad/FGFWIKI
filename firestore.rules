@@ -199,6 +199,12 @@ service cloud.firestore {
         && request.resource.data.code is string
         && request.resource.data.code.size() >= 2
         && request.resource.data.code.size() <= 32
+        // Charset bound, mirroring sanitizeGiftCode() in src/lib/giftCodes.js.
+        // That filter only ever ran in the website's submit path, so a client
+        // writing to Firestore directly could store any 32 characters — and the
+        // browser extension copies this value straight to the clipboard on a
+        // one-click copy, presented like a verified code.
+        && request.resource.data.code.matches('^[A-Za-z0-9_-]+$')
         && (!('submittedBy' in request.resource.data) ||
             (request.resource.data.submittedBy is string
               && request.resource.data.submittedBy.size() <= 40))
