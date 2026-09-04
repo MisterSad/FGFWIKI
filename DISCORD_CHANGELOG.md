@@ -1,49 +1,34 @@
-# 🎁 HUGE UPDATE: Interactive Gift Codes & Official Chrome / Firefox Extension!
+# 🎁 UPDATE: Fresh Gift Codes Sorting & Browser Extension Ready!
 
-Hey Commanders! We just deployed a massive double update to **FGF Wiki**: an interactive, community-driven **Gift Codes** hub on **fgfwiki.com/gift-codes**, and our brand new **FGF Wiki Companion Extension for Chrome & Firefox**! 🚀
-
-Tired of testing 30 expired codes or forgetting which ones you already typed in-game? We rebuilt everything from the ground up to make claiming rewards effortless and fast.
+Hey Commanders! Quick quality-of-life update deployed to **FGF Wiki** on **fgfwiki.com/gift-codes**! 🚀
 
 ---
 
-## ⚡ What's New?
+## ⚡ What's New & Fixed?
 
-### 🧩 1. Official Chrome & Firefox Companion Extension (Ready to Download!)
-* ⚡ **Ultra-Light & Instant**: Weighing under 40 KB, our Manifest V3 companion opens in under 10ms right from your browser toolbar.
-* 📋 **1-Click Copy & Alt+Tab Flow**: One tap copies any gift code to your clipboard and automatically marks it as redeemed. Switch to the game, paste, done!
-* 🔴 **Live Unredeemed Badge**: A discrete gold badge in your browser toolbar alerts you whenever fresh codes are discovered!
-* 💾 **Direct Download**: Get the ready-to-use packages for Chrome and Firefox directly from the gift codes page on **https://fgfwiki.com/gift-codes** (with a simple 3-step setup guide)!
-
----
-
-### 🎯 2. Smart "Redeemed Codes" Tracker (Local & Private)
-* 📋 **Auto-Tracking on Web**: Click **Copy** on the site and the code is immediately checked off.
-* 👁️ **Hide Redeemed Toggle**: Filter your view to only display codes you haven't claimed yet.
-* 🔒 100% private, saved safely in your browser without requiring an account.
+### ⏱️ 1. Restored Newest-First Sorting for All Gift Codes
+* 🔝 **Latest Codes on Top**: The most recent codes (like `S2SupplyDrop` and new community submissions) now appear immediately at the very top of the list!
+* 🕒 **Smart Recency Priority**: Any freshly shared and verified community codes now take prime spot so you never have to scroll through dozens of older codes to find newly released rewards.
+* 📦 **Historical Consistency**: Expired and older codes remain cleanly organized below without cluttering active redemption.
 
 ---
 
-### 🤝 3. Community Crowdsourcing — Submit Hidden Codes!
-* 🔍 **Found a new code in alliance chat, Discord, or stream?** Hit the **`+ Submit a Code`** button!
-* 🎖️ **Get Credited**: Add your Commander Name or Discord tag (e.g. *Shepard #1042*) to get permanent recognition on the code card and in the Community Hall of Fame!
+### 🧩 2. FGF Wiki Companion Extension (Chrome & Firefox)
+* ⚡ **Zero Delay**: Check active codes in 1 click from your browser toolbar without opening full tabs during your gaming sessions.
+* 📋 **1-Tap Clipboard Copy**: Clicking Copy immediately saves to clipboard and marks the code as claimed on your local device.
+* 🛡️ **Safe & Offline-Ready**: Works offline with built-in instant cache, and syncs seamlessly with live community updates.
+* 💾 **Direct Downloads**: Available in 1 click directly on **https://fgfwiki.com/gift-codes** (with step-by-step installation instructions).
 
 ---
 
-### 👍 4. Real-Time Community Upvotes & Auto-Verification
-* ⚡ **"Works" vs "Expired" Consensus**:
-  * **+3 Net Upvotes** ➔ Automatically promoted to **Verified Codes** with a gold shield!
-  * **-3 Downvotes** ➔ Moved to the **Expired Archive** so nobody wastes their time.
-* 🛡️ Powered by Google authentication and strict Firestore security rules.
+### 🎯 3. Smart Unredeemed Filter
+* 👁️ Hit the **Hide Redeemed** button to filter out anything you already grabbed in-game. Focus only on free resources you haven't claimed yet!
 
 ---
 
-### 📦 5. Collapsible Expired Codes Archive
-* 🧹 Keep your screen clean: older and expired codes are neatly organized in an expandable archive.
-
----
-
-📖 **Claim your codes & download the extension right now**:
+📖 **Grab your rewards & test the fresh sorting**:
 👉 **https://fgfwiki.com/gift-codes**
 
-💬 **Have feedback or found a secret code? Let us know in Discord**:
+💬 **Found a new secret code? Submit it on the site or share it here**:
 👉 **https://discord.gg/hpZ3TpKujf**
+

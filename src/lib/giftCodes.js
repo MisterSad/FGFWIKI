@@ -15,81 +15,81 @@ export const REDEEMED_STORAGE_KEY = 'fgf_redeemed_codes';
  * Ensures the wiki remains 100% functional even offline or without Firebase.
  */
 export const DEFAULT_GIFT_CODES = [
-    { id: 'code-herpower', code: 'HERPOWER', expiresAt: '2026-04-08T11:59:00Z', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-bdwayne', code: 'Bdwayne', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-fantasylibrary', code: 'FantasyLibrary', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-ayi0303', code: 'ayi0303', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-bahagamecrazy', code: 'bahagamecrazy', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-hkice', code: 'HKICE', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-japhk', code: 'JAPHK', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-mrbay888', code: 'mrbay888', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-888nicemonster', code: '888nicemonster', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-yuyu31555', code: 'yuyu31555', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-yuniko', code: 'yuniko', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-drumstick', code: 'drumstick', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-alansmart123', code: 'alansmart123', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-scplay', code: 'SCPLAY', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-cmed', code: 'CMED', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-tesscube', code: 'tesscube', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-ching', code: 'CHING', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-520pupupipi', code: '520pupupipi', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-oddcomet', code: 'oddcomet', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-badstory', code: 'badstory', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-fleet777', code: 'FLEET777', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-tankfish', code: 'TANKFISH', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-gametheory', code: 'gametheory', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-actman', code: 'ACTMAN', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-catzilla', code: 'catzilla', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-mrsneakyy', code: 'MrSneakyy', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-nooch2gud', code: 'Nooch2Gud', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-sinkiller', code: 'Sinkiller', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-bitt3rsteel', code: 'Bitt3rSteel', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-wankil', code: 'WANKIL', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-wizards', code: 'WIZARDS', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-veteransgift', code: 'VETERANSGIFT', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-championspirit', code: 'CHAMPIONSPIRIT', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-furtherfuture', code: 'FURTHERFUTURE', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-foundation', code: 'FOUNDATION', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-newfrontier', code: 'NEWFRONTIER', expiresAt: '2026-06-26T23:59:00Z', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-galaxythanks', code: 'GALAXYTHANKS', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-gamema27', code: 'GAMEMA27', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-yunseo0327', code: 'YUNSEO0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-aktube0327', code: 'AKTUBE0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-levelmap0327', code: 'LEVELMAP0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-koognuj0', code: 'KOOGNUJ0', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-nari0327', code: 'NARI0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-ssamdol0327', code: 'SSAMDOL0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-yuyu', code: 'yuyu', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-jiforcev', code: 'JiForceV', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-natv0327', code: 'NATV0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-fujinattugift', code: 'fujinattugift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-yamamidoriirogift', code: 'yamamidoriirogift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-tonbokiri', code: 'TONBOKIRI', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-ranchannelgift', code: 'ranchannelgift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-ugeple007', code: 'ugeple007', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-ggya0327', code: 'ggya0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-motherday26', code: 'MOTHERDAY26', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-nemaru', code: 'nemaru', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-hawkeyegamegift', code: 'hawkeyegamegift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-misoshirudayo', code: 'Misoshirudayo', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-hero777', code: 'HERO777', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-hit114', code: 'HIT114', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-yobonus', code: 'YObonus', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-vinegar2026', code: 'vinegar2026', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-childrensday26', code: 'CHILDRENSDAY26', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-cartoonz', code: 'Cartoonz', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-cinepals', code: 'cinepals', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-heavyspoilers', code: 'heavyspoilers', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-hmt888', code: 'HMT888', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-playonpc2026', code: 'PLAYONPC2026', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-screencrush', code: 'screencrush', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-thegoldman', code: 'thegoldman', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-sixwong', code: 'sixwong', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-pudding1223', code: 'pudding1223', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-mizuyuno', code: 'mizuyuno', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-niu0716', code: 'niu0716', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
-    { id: 'code-galaxywithyou', code: 'GALAXYWITHYOU', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
     { id: 'code-s2supplydrop', code: 'S2SupplyDrop', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-galaxywithyou', code: 'GALAXYWITHYOU', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-niu0716', code: 'niu0716', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-mizuyuno', code: 'mizuyuno', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-pudding1223', code: 'pudding1223', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-sixwong', code: 'sixwong', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-thegoldman', code: 'thegoldman', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-screencrush', code: 'screencrush', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-playonpc2026', code: 'PLAYONPC2026', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-hmt888', code: 'HMT888', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-heavyspoilers', code: 'heavyspoilers', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-cinepals', code: 'cinepals', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-cartoonz', code: 'Cartoonz', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-childrensday26', code: 'CHILDRENSDAY26', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-vinegar2026', code: 'vinegar2026', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-yobonus', code: 'YObonus', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-hit114', code: 'HIT114', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-hero777', code: 'HERO777', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-misoshirudayo', code: 'Misoshirudayo', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-hawkeyegamegift', code: 'hawkeyegamegift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-nemaru', code: 'nemaru', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-motherday26', code: 'MOTHERDAY26', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-ggya0327', code: 'ggya0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-ugeple007', code: 'ugeple007', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-ranchannelgift', code: 'ranchannelgift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-tonbokiri', code: 'TONBOKIRI', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-yamamidoriirogift', code: 'yamamidoriirogift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-fujinattugift', code: 'fujinattugift', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-natv0327', code: 'NATV0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-jiforcev', code: 'JiForceV', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-yuyu', code: 'yuyu', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-ssamdol0327', code: 'SSAMDOL0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-nari0327', code: 'NARI0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-koognuj0', code: 'KOOGNUJ0', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-levelmap0327', code: 'LEVELMAP0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-aktube0327', code: 'AKTUBE0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-yunseo0327', code: 'YUNSEO0327', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-gamema27', code: 'GAMEMA27', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-galaxythanks', code: 'GALAXYTHANKS', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-newfrontier', code: 'NEWFRONTIER', expiresAt: '2026-06-26T23:59:00Z', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-foundation', code: 'FOUNDATION', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-furtherfuture', code: 'FURTHERFUTURE', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-championspirit', code: 'CHAMPIONSPIRIT', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-veteransgift', code: 'VETERANSGIFT', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-wizards', code: 'WIZARDS', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-wankil', code: 'WANKIL', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-bitt3rsteel', code: 'Bitt3rSteel', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-sinkiller', code: 'Sinkiller', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-nooch2gud', code: 'Nooch2Gud', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-mrsneakyy', code: 'MrSneakyy', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-catzilla', code: 'catzilla', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-actman', code: 'ACTMAN', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-gametheory', code: 'gametheory', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-tankfish', code: 'TANKFISH', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-fleet777', code: 'FLEET777', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-badstory', code: 'badstory', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-oddcomet', code: 'oddcomet', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-520pupupipi', code: '520pupupipi', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-ching', code: 'CHING', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-tesscube', code: 'tesscube', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-cmed', code: 'CMED', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-scplay', code: 'SCPLAY', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-alansmart123', code: 'alansmart123', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-drumstick', code: 'drumstick', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-yuniko', code: 'yuniko', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-yuyu31555', code: 'yuyu31555', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-888nicemonster', code: '888nicemonster', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-mrbay888', code: 'mrbay888', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-japhk', code: 'JAPHK', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-hkice', code: 'HKICE', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-bahagamecrazy', code: 'bahagamecrazy', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-ayi0303', code: 'ayi0303', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-fantasylibrary', code: 'FantasyLibrary', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-bdwayne', code: 'Bdwayne', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
+    { id: 'code-herpower', code: 'HERPOWER', expiresAt: '2026-04-08T11:59:00Z', status: 'verified', upvotesCount: 5, downvotesCount: 0 },
 ];
 
 /**
@@ -239,6 +239,7 @@ export function toggleRedeemedCode(code, currentList = []) {
  * @property {string} [rewards]
  * @property {string} [status]
  * @property {string|Date|null} [expiresAt]
+ * @property {string|Date|any} [createdAt]
  * @property {number} [upvotesCount]
  * @property {number} [downvotesCount]
  * @property {string[]} [upvotes]
@@ -314,6 +315,43 @@ export function processGiftCodesList(rawCodes = [], options = {}) {
             }
         }
     }
+
+    /**
+     * Helper to safely extract a millisecond timestamp from various formats:
+     * Date instance, ISO string, numeric timestamp, or Firestore Timestamp object.
+     *
+     * @param {any} val
+     * @returns {number}
+     */
+    const extractTimestamp = (val) => {
+        if (!val) return 0;
+        if (typeof val === 'number') return val;
+        if (typeof val?.toDate === 'function') return val.toDate().getTime();
+        if (typeof val?.seconds === 'number') return val.seconds * 1000;
+        const parsed = new Date(val).getTime();
+        return Number.isNaN(parsed) ? 0 : parsed;
+    };
+
+    /**
+     * Comparator ensuring newly submitted codes appear on top, followed by
+     * default historical codes in their established order.
+     *
+     * @param {GiftCodeItem} a
+     * @param {GiftCodeItem} b
+     * @returns {number}
+     */
+    const sortByRecency = (a, b) => {
+        const timeA = extractTimestamp(a.createdAt);
+        const timeB = extractTimestamp(b.createdAt);
+        if (timeA && timeB) return timeB - timeA;
+        if (timeA && !timeB) return -1;
+        if (!timeA && timeB) return 1;
+        return 0;
+    };
+
+    verified.sort(sortByRecency);
+    pending.sort(sortByRecency);
+    expired.sort(sortByRecency);
 
     return {
         verified,

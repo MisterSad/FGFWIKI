@@ -83,5 +83,23 @@ describe('Gift Codes Pure Logic & Community Verification', () => {
         const res = processGiftCodesList([]);
         expect(res.totalActiveCount).toBeGreaterThan(0);
         expect(res.verified.length).toBeGreaterThan(0);
+        expect(DEFAULT_GIFT_CODES[0].code).toBe('S2SupplyDrop');
+        expect(DEFAULT_GIFT_CODES[DEFAULT_GIFT_CODES.length - 1].code).toBe('HERPOWER');
+        expect(res.verified[0].code).toBe('S2SupplyDrop');
+    });
+
+    it('should sort codes by recency with newly created codes on top', () => {
+        const mixedCodes = [
+            { id: '1', code: 'OLDER_SUBMISSION', status: 'verified', createdAt: '2026-08-01T10:00:00Z' },
+            { id: '2', code: 'NEWEST_SUBMISSION', status: 'verified', createdAt: '2026-09-03T12:00:00Z' },
+            { id: '3', code: 'SEED_CODE', status: 'verified' }, // No createdAt
+        ];
+
+        const res = processGiftCodesList(mixedCodes);
+        expect(res.verified.map(c => c.code)).toEqual([
+            'NEWEST_SUBMISSION',
+            'OLDER_SUBMISSION',
+            'SEED_CODE'
+        ]);
     });
 });

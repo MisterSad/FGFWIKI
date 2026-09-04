@@ -4,83 +4,83 @@
 
 const FIRESTORE_URL = 'https://firestore.googleapis.com/v1/projects/galactic-frontier-guide-1ab02/databases/(default)/documents/gift_codes';
 
-// Fallback verified codes to guarantee instant display even offline
+// Fallback verified codes to guarantee instant display even offline (newest first)
 const DEFAULT_CODES = [
-    { code: 'HERPOWER', expiresAt: '2026-04-08T11:59:00Z', status: 'verified' },
-    { code: 'Bdwayne', status: 'verified' },
-    { code: 'FantasyLibrary', status: 'verified' },
-    { code: 'ayi0303', status: 'verified' },
-    { code: 'bahagamecrazy', status: 'verified' },
-    { code: 'HKICE', status: 'verified' },
-    { code: 'JAPHK', status: 'verified' },
-    { code: 'mrbay888', status: 'verified' },
-    { code: '888nicemonster', status: 'verified' },
-    { code: 'yuyu31555', status: 'verified' },
-    { code: 'yuniko', status: 'verified' },
-    { code: 'drumstick', status: 'verified' },
-    { code: 'alansmart123', status: 'verified' },
-    { code: 'SCPLAY', status: 'verified' },
-    { code: 'CMED', status: 'verified' },
-    { code: 'tesscube', status: 'verified' },
-    { code: 'CHING', status: 'verified' },
-    { code: '520pupupipi', status: 'verified' },
-    { code: 'oddcomet', status: 'verified' },
-    { code: 'badstory', status: 'verified' },
-    { code: 'FLEET777', status: 'verified' },
-    { code: 'TANKFISH', status: 'verified' },
-    { code: 'gametheory', status: 'verified' },
-    { code: 'ACTMAN', status: 'verified' },
-    { code: 'catzilla', status: 'verified' },
-    { code: 'MrSneakyy', status: 'verified' },
-    { code: 'Nooch2Gud', status: 'verified' },
-    { code: 'Sinkiller', status: 'verified' },
-    { code: 'Bitt3rSteel', status: 'verified' },
-    { code: 'WANKIL', status: 'verified' },
-    { code: 'WIZARDS', status: 'verified' },
-    { code: 'VETERANSGIFT', status: 'verified' },
-    { code: 'CHAMPIONSPIRIT', status: 'verified' },
-    { code: 'FURTHERFUTURE', status: 'verified' },
-    { code: 'FOUNDATION', status: 'verified' },
-    { code: 'NEWFRONTIER', expiresAt: '2026-06-26T23:59:00Z', status: 'verified' },
-    { code: 'GALAXYTHANKS', status: 'verified' },
-    { code: 'GAMEMA27', status: 'verified' },
-    { code: 'YUNSEO0327', status: 'verified' },
-    { code: 'AKTUBE0327', status: 'verified' },
-    { code: 'LEVELMAP0327', status: 'verified' },
-    { code: 'KOOGNUJ0', status: 'verified' },
-    { code: 'NARI0327', status: 'verified' },
-    { code: 'SSAMDOL0327', status: 'verified' },
-    { code: 'yuyu', status: 'verified' },
-    { code: 'JiForceV', status: 'verified' },
-    { code: 'NATV0327', status: 'verified' },
-    { code: 'fujinattugift', status: 'verified' },
-    { code: 'yamamidoriirogift', status: 'verified' },
-    { code: 'TONBOKIRI', status: 'verified' },
-    { code: 'ranchannelgift', status: 'verified' },
-    { code: 'ugeple007', status: 'verified' },
-    { code: 'ggya0327', status: 'verified' },
-    { code: 'MOTHERDAY26', status: 'verified' },
-    { code: 'nemaru', status: 'verified' },
-    { code: 'hawkeyegamegift', status: 'verified' },
-    { code: 'Misoshirudayo', status: 'verified' },
-    { code: 'HERO777', status: 'verified' },
-    { code: 'HIT114', status: 'verified' },
-    { code: 'YObonus', status: 'verified' },
-    { code: 'vinegar2026', status: 'verified' },
-    { code: 'CHILDRENSDAY26', status: 'verified' },
-    { code: 'Cartoonz', status: 'verified' },
-    { code: 'cinepals', status: 'verified' },
-    { code: 'heavyspoilers', status: 'verified' },
-    { code: 'HMT888', status: 'verified' },
-    { code: 'PLAYONPC2026', status: 'verified' },
-    { code: 'screencrush', status: 'verified' },
-    { code: 'thegoldman', status: 'verified' },
-    { code: 'sixwong', status: 'verified' },
-    { code: 'pudding1223', status: 'verified' },
-    { code: 'mizuyuno', status: 'verified' },
-    { code: 'niu0716', status: 'verified' },
+    { code: 'S2SupplyDrop', status: 'verified' },
     { code: 'GALAXYWITHYOU', status: 'verified' },
-    { code: 'S2SupplyDrop', status: 'verified' }
+    { code: 'niu0716', status: 'verified' },
+    { code: 'mizuyuno', status: 'verified' },
+    { code: 'pudding1223', status: 'verified' },
+    { code: 'sixwong', status: 'verified' },
+    { code: 'thegoldman', status: 'verified' },
+    { code: 'screencrush', status: 'verified' },
+    { code: 'PLAYONPC2026', status: 'verified' },
+    { code: 'HMT888', status: 'verified' },
+    { code: 'heavyspoilers', status: 'verified' },
+    { code: 'cinepals', status: 'verified' },
+    { code: 'Cartoonz', status: 'verified' },
+    { code: 'CHILDRENSDAY26', status: 'verified' },
+    { code: 'vinegar2026', status: 'verified' },
+    { code: 'YObonus', status: 'verified' },
+    { code: 'HIT114', status: 'verified' },
+    { code: 'HERO777', status: 'verified' },
+    { code: 'Misoshirudayo', status: 'verified' },
+    { code: 'hawkeyegamegift', status: 'verified' },
+    { code: 'nemaru', status: 'verified' },
+    { code: 'MOTHERDAY26', status: 'verified' },
+    { code: 'ggya0327', status: 'verified' },
+    { code: 'ugeple007', status: 'verified' },
+    { code: 'ranchannelgift', status: 'verified' },
+    { code: 'TONBOKIRI', status: 'verified' },
+    { code: 'yamamidoriirogift', status: 'verified' },
+    { code: 'fujinattugift', status: 'verified' },
+    { code: 'NATV0327', status: 'verified' },
+    { code: 'JiForceV', status: 'verified' },
+    { code: 'yuyu', status: 'verified' },
+    { code: 'SSAMDOL0327', status: 'verified' },
+    { code: 'NARI0327', status: 'verified' },
+    { code: 'KOOGNUJ0', status: 'verified' },
+    { code: 'LEVELMAP0327', status: 'verified' },
+    { code: 'AKTUBE0327', status: 'verified' },
+    { code: 'YUNSEO0327', status: 'verified' },
+    { code: 'GAMEMA27', status: 'verified' },
+    { code: 'GALAXYTHANKS', status: 'verified' },
+    { code: 'NEWFRONTIER', expiresAt: '2026-06-26T23:59:00Z', status: 'verified' },
+    { code: 'FOUNDATION', status: 'verified' },
+    { code: 'FURTHERFUTURE', status: 'verified' },
+    { code: 'CHAMPIONSPIRIT', status: 'verified' },
+    { code: 'VETERANSGIFT', status: 'verified' },
+    { code: 'WIZARDS', status: 'verified' },
+    { code: 'WANKIL', status: 'verified' },
+    { code: 'Bitt3rSteel', status: 'verified' },
+    { code: 'Sinkiller', status: 'verified' },
+    { code: 'Nooch2Gud', status: 'verified' },
+    { code: 'MrSneakyy', status: 'verified' },
+    { code: 'catzilla', status: 'verified' },
+    { code: 'ACTMAN', status: 'verified' },
+    { code: 'gametheory', status: 'verified' },
+    { code: 'TANKFISH', status: 'verified' },
+    { code: 'FLEET777', status: 'verified' },
+    { code: 'badstory', status: 'verified' },
+    { code: 'oddcomet', status: 'verified' },
+    { code: '520pupupipi', status: 'verified' },
+    { code: 'CHING', status: 'verified' },
+    { code: 'tesscube', status: 'verified' },
+    { code: 'CMED', status: 'verified' },
+    { code: 'SCPLAY', status: 'verified' },
+    { code: 'alansmart123', status: 'verified' },
+    { code: 'drumstick', status: 'verified' },
+    { code: 'yuniko', status: 'verified' },
+    { code: 'yuyu31555', status: 'verified' },
+    { code: '888nicemonster', status: 'verified' },
+    { code: 'mrbay888', status: 'verified' },
+    { code: 'JAPHK', status: 'verified' },
+    { code: 'HKICE', status: 'verified' },
+    { code: 'bahagamecrazy', status: 'verified' },
+    { code: 'ayi0303', status: 'verified' },
+    { code: 'FantasyLibrary', status: 'verified' },
+    { code: 'Bdwayne', status: 'verified' },
+    { code: 'HERPOWER', expiresAt: '2026-04-08T11:59:00Z', status: 'verified' }
 ];
 
 let state = {
@@ -89,9 +89,67 @@ let state = {
     hideRedeemed: false
 };
 
+async function getStorageData(keys) {
+    if (typeof chrome !== 'undefined' && chrome?.storage?.local) {
+        try {
+            return await chrome.storage.local.get(keys);
+        } catch (e) {
+            console.warn('[FGF Popup] Error reading chrome.storage.local:', e);
+        }
+    }
+    const res = {};
+    for (const key of (Array.isArray(keys) ? keys : [keys])) {
+        try {
+            const val = localStorage.getItem(key);
+            res[key] = val ? JSON.parse(val) : undefined;
+        } catch {
+            // ignore localStorage parsing errors
+        }
+    }
+    return res;
+}
+
+async function setStorageData(obj) {
+    if (typeof chrome !== 'undefined' && chrome?.storage?.local) {
+        try {
+            await chrome.storage.local.set(obj);
+        } catch (e) {
+            console.warn('[FGF Popup] Error writing chrome.storage.local:', e);
+        }
+    }
+    if (typeof localStorage !== 'undefined') {
+        for (const [k, v] of Object.entries(obj)) {
+            try {
+                localStorage.setItem(k, JSON.stringify(v));
+            } catch {
+                // ignore localStorage quota/access errors
+            }
+        }
+    }
+}
+
+function notifyBackground(msg) {
+    if (typeof chrome !== 'undefined' && chrome?.runtime?.sendMessage) {
+        try {
+            chrome.runtime.sendMessage(msg).catch?.(() => {});
+        } catch {
+            // ignore message transmission errors if background script is inactive
+        }
+    }
+}
+
+const sortByRecency = (a, b) => {
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    if (timeA && timeB) return timeB - timeA;
+    if (timeA && !timeB) return -1;
+    if (!timeA && timeB) return 1;
+    return 0;
+};
+
 async function init() {
     // 1. Load local preferences
-    const stored = await chrome.storage.local.get(['fgf_redeemed_codes', 'fgf_hide_redeemed']);
+    const stored = await getStorageData(['fgf_redeemed_codes', 'fgf_hide_redeemed']);
     if (Array.isArray(stored.fgf_redeemed_codes)) {
         state.redeemed = new Set(stored.fgf_redeemed_codes.map(c => String(c).trim().toUpperCase()));
     }
@@ -99,6 +157,7 @@ async function init() {
     updateToggleBtnUI();
 
     // 2. Initial render with cached/default codes
+    state.codes.sort(sortByRecency);
     renderCodes();
 
     // 3. Fetch latest live codes from Firestore REST API
@@ -114,14 +173,17 @@ async function init() {
                         status: fields.status && fields.status.stringValue ? fields.status.stringValue : 'pending',
                         rewards: fields.rewards && fields.rewards.stringValue ? fields.rewards.stringValue : '',
                         submittedBy: fields.submittedBy && fields.submittedBy.stringValue ? fields.submittedBy.stringValue : '',
-                        expiresAt: fields.expiresAt && fields.expiresAt.stringValue ? fields.expiresAt.stringValue : null
+                        expiresAt: fields.expiresAt && fields.expiresAt.stringValue ? fields.expiresAt.stringValue : null,
+                        createdAt: fields.createdAt && fields.createdAt.timestampValue ? fields.createdAt.timestampValue : null
                     };
                 }).filter(c => c.code && c.status !== 'expired');
 
                 if (liveDocs.length > 0) {
                     const liveNames = new Set(liveDocs.map(c => c.code.toUpperCase()));
                     const missingDefaults = DEFAULT_CODES.filter(d => !liveNames.has(d.code.toUpperCase()));
-                    state.codes = [...liveDocs, ...missingDefaults];
+                    const combined = [...liveDocs, ...missingDefaults];
+                    combined.sort(sortByRecency);
+                    state.codes = combined;
                     renderCodes();
                 }
             }
@@ -238,8 +300,8 @@ function renderCodes() {
             // Automatically mark as redeemed if not yet redeemed
             if (!state.redeemed.has(item.code.toUpperCase())) {
                 state.redeemed.add(item.code.toUpperCase());
-                await chrome.storage.local.set({ fgf_redeemed_codes: Array.from(state.redeemed) });
-                chrome.runtime.sendMessage({ type: 'REFRESH_BADGE' });
+                await setStorageData({ fgf_redeemed_codes: Array.from(state.redeemed) });
+                notifyBackground({ type: 'REFRESH_BADGE' });
                 card.classList.add('redeemed');
                 checkBtn.classList.add('checked');
             }
@@ -267,14 +329,14 @@ async function toggleRedeemed(code) {
         state.redeemed.add(upper);
     }
 
-    await chrome.storage.local.set({ fgf_redeemed_codes: Array.from(state.redeemed) });
-    chrome.runtime.sendMessage({ type: 'REFRESH_BADGE' });
+    await setStorageData({ fgf_redeemed_codes: Array.from(state.redeemed) });
+    notifyBackground({ type: 'REFRESH_BADGE' });
     renderCodes();
 }
 
 document.getElementById('toggle-redeemed-btn')?.addEventListener('click', async () => {
     state.hideRedeemed = !state.hideRedeemed;
-    await chrome.storage.local.set({ fgf_hide_redeemed: state.hideRedeemed });
+    await setStorageData({ fgf_hide_redeemed: state.hideRedeemed });
     updateToggleBtnUI();
     renderCodes();
 });
