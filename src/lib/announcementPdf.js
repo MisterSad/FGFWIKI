@@ -128,7 +128,7 @@ export function exportAnnouncementToPDF(t, lang = 'en') {
     doc.text('[ ' + badgeText + ' ]', margin, y);
     y += 5;
 
-    const mainTitle = t('announcement_modal.title', 'Why FGF WIKI is leaving the official creator program — and what content creators really need');
+    const mainTitle = t('announcement_modal.title', 'Why FGF WIKI is leaving the official creator program, and what content creators really need');
     doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(15, 23, 42);
