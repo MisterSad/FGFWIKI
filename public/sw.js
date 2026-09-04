@@ -1,4 +1,4 @@
-const CACHE = 'fgf-wiki-v3';
+const CACHE = 'fgf-wiki-v4';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(

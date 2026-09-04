@@ -1,34 +1,29 @@
-# 🎁 UPDATE: Fresh Gift Codes Sorting & Browser Extension Ready!
+# 🌌 BRAND REFRESH: New Official FGF WIKI Emblem & High-Res App Icons!
 
-Hey Commanders! Quick quality-of-life update deployed to **FGF Wiki** on **fgfwiki.com/gift-codes**! 🚀
-
----
-
-## ⚡ What's New & Fixed?
-
-### ⏱️ 1. Restored Newest-First Sorting for All Gift Codes
-* 🔝 **Latest Codes on Top**: The most recent codes (like `S2SupplyDrop` and new community submissions) now appear immediately at the very top of the list!
-* 🕒 **Smart Recency Priority**: Any freshly shared and verified community codes now take prime spot so you never have to scroll through dozens of older codes to find newly released rewards.
-* 📦 **Historical Consistency**: Expired and older codes remain cleanly organized below without cluttering active redemption.
+Hey Commanders! We just deployed a slick visual upgrade to **FGF Wiki** across the web and our browser extension! 🚀
 
 ---
 
-### 🧩 2. FGF Wiki Companion Extension (Chrome & Firefox)
-* ⚡ **Zero Delay**: Check active codes in 1 click from your browser toolbar without opening full tabs during your gaming sessions.
-* 📋 **1-Tap Clipboard Copy**: Clicking Copy immediately saves to clipboard and marks the code as claimed on your local device.
-* 🛡️ **Safe & Offline-Ready**: Works offline with built-in instant cache, and syncs seamlessly with live community updates.
-* 💾 **Direct Downloads**: Available in 1 click directly on **https://fgfwiki.com/gift-codes** (with step-by-step installation instructions).
+## ⚡ What's New?
+
+### 🛡️ 1. Brand-New Official FGF WIKI Emblem
+* 👑 **Imperial Sci-Fi Aesthetic**: A bold, beveled hexagonal crest forged in brushed Asimov gold with 3D embossed **`FGF WIKI`** lettering and delicate cosmic orbital rings.
+* 📱 **Mobile Home Screen Ready (PWA / iOS / Android)**: Adding FGF Wiki to your iPhone, iPad, or Android home screen now displays a crisp, native-app-grade icon (`apple-touch-icon.png` / `icon-512.png`).
+* 🌐 **Ultra-Crisp Browser Favicon**: Re-engineered with custom sharpening so the golden crest and text remain immediately recognizable in your browser tabs.
 
 ---
 
-### 🎯 3. Smart Unredeemed Filter
-* 👁️ Hit the **Hide Redeemed** button to filter out anything you already grabbed in-game. Focus only on free resources you haven't claimed yet!
+### 🧩 2. Synchronized Browser Companion (Chrome & Firefox)
+* ⚡ The **FGF Wiki Companion Extension** now proudly wears the new official crest in your browser toolbar!
+* 📋 **1-Click Copy & Unredeemed Tracker**: Grab the latest active gift codes with one tap directly from your toolbar.
+* 💾 **Direct Downloads**: Grab the ready-to-use packages for Chrome and Firefox on **https://fgfwiki.com/gift-codes**!
 
 ---
 
-📖 **Grab your rewards & test the fresh sorting**:
-👉 **https://fgfwiki.com/gift-codes**
+📖 **Explore the wiki & check out the new design**:
+👉 **https://fgfwiki.com**
 
-💬 **Found a new secret code? Submit it on the site or share it here**:
+💬 **Join our community & share your feedback on Discord**:
 👉 **https://discord.gg/hpZ3TpKujf**
+
 
