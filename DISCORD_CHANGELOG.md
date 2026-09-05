@@ -1,40 +1,57 @@
-# 📢 New editorial: The great recycling, or how FunPlus is killing Foundation: Galactic Frontier
+# 🚀 Major Update: Official FGF Wiki Companion Browser Extension is Here!
 
-Hey Commanders! I just published an in-depth editorial on FGF Wiki about the current state of the game, predatory monetization, and why the community is burning out. 🛰️
+Hey Commanders! @everyone
 
----
+We are super excited to officially announce the release of the **FGF Wiki - Gift Codes Companion** browser extension! 
 
-## ⚡ Key points covered in this article
-
-### 🔄 1. The calendar mirage: copy-paste turned into a system
-* **Identical loops**: Why SvS (Dominion Warzone) and GvG (Guild Duel) are functionally identical from Monday to Friday.
-* **The event skeleton**: How every seasonal event reuses the same login grid, chore checklist, Navigation Dock dice minigame, and overpriced shop.
-
-### 🕳️ 2. The graveyard of promises: where is United Frontline?
-* **Missing content**: United Frontline vanished after launch and Tower Defense was shelved indefinitely.
-* **Sold on credit**: The fourth fleet unlocked without the legendary heroes (especially Beam) needed to field viable compositions.
-
-### 🛠️ 3. 109 public tickets on Trello
-* **Real issues, not a vocal minority**: Auto-Join Rally broken for months, incomplete battle reports, no bulk "Claim All" button on trade posts, and hidden game rules.
-
-### 🌌 4. Dying servers and delayed seasons
-* **Ghost towns**: T7 players hitting empty galaxies with opponents who refuse to log in on Saturdays.
-* **Migration lock**: Rigid server age brackets blocking alliances from regrouping, refusal to merge dead servers, and Season 2 delayed to September 14 (only for servers 1001-1016).
-
-### 🎯 5. Five clear actions needed from FunPlus
-1. End fake event reskins and restore balanced cross-alliance modes.
-2. Introduce transparent pity rates and delete temporary 7-day skins.
-3. Finish game content before monetizing it.
-4. Permanently fix Auto-Join Rally and quality-of-life tools.
-5. Open migration widely and schedule real server merges.
+Tired of switching back and forth between the game and wiki tabs or trying to remember which gift codes you’ve already redeemed? We’ve got you covered with an ultra-lightweight, seamless desktop companion.
 
 ---
 
-📖 **Read the full editorial on FGF Wiki (available in 23 languages)**:
-👉 **https://fgfwiki.com/news/editorial-the-great-recycling**
+## 🌟 Key Features
 
-💬 **Join the conversation and share your feedback on Discord**:
-👉 **https://discord.gg/hpZ3TpKujf**
+### ⚡ 1-Click Instant Copy
+- Click any code in the popup to instantly copy it straight to your clipboard with haptic/visual confirmation.
+- Direct quick-links to redeem codes in-game with zero hassle.
 
+### 🔔 Live Badge Counter
+- The extension icon on your browser toolbar continuously monitors active codes.
+- It displays a golden badge showing **the exact number of unredeemed codes** waiting for you so you never miss limited-time free rewards!
 
+### 🎯 Smart Redeemed Tracking & Filters
+- Mark codes as **Redeemed** with a single click.
+- Use the **"Hide Redeemed"** toggle to clean up your feed and focus only on the codes you still need to claim.
+- Your progress is saved privately on your device.
 
+### 🔄 Real-Time Cloud Sync
+- Directly connected to our live Firestore database. As soon as the community or admins verify a new code on the wiki, it appears in your extension popup automatically!
+
+### 🛡️ 100% Private, Secure & Ultra-Light (< 40 KB)
+- Built on modern **Manifest V3** standards.
+- **Zero personal data collection**, zero third-party analytics, zero unnecessary permissions.
+
+---
+
+## 🌐 Availability & Download Links
+
+### 🟢 Google Chrome (Available Now!)
+The extension is officially approved and live on the Chrome Web Store:
+👉 **[Download on Chrome Web Store](https://chromewebstore.google.com/detail/fgf-wiki-gift-codes-compa/gdalcigjhpllfhmmkaanllongmacogjm?authuser=1&hl=fr)**
+
+*(Also works seamlessly on Chromium-based browsers like Brave, Microsoft Edge, Opera, and Vivaldi!)*
+
+### 🦊 Mozilla Firefox (Coming Very Soon!)
+The Firefox Add-on package has been submitted and is currently undergoing official validation by the Mozilla Add-ons (AMO) review team. 
+Stay tuned! As soon as the review is complete, the download link will be enabled on the wiki and announced right here in `#announcements`.
+
+---
+
+## 💡 How to Use
+
+1. **Install** the extension from the Chrome Web Store.
+2. **Pin** the FGF icon to your browser toolbar for easy 1-click access.
+3. Click the icon anytime to browse active codes, copy them in 1 click, and mark them as redeemed!
+
+If you encounter any bugs or have suggestions, feel free to drop your feedback in the `#feedback` channel or visit **[fgfwiki.com/gift-codes](https://fgfwiki.com/gift-codes)**.
+
+Happy looting, Commanders! 🛸✨
