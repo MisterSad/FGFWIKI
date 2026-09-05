@@ -191,7 +191,7 @@ export default function ExtensionModal({ onClose }) {
                             : t('gift_codes.download_firefox_pkg', 'Download Firefox Extension Package (.zip)')}
                     </a>
                     <span style={{ display: 'block', marginTop: '0.2rem', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
-                        v1.0.0 • Manifest V3 • Ultra-light (39 KB)
+                        v1.0.1 • Manifest V3 • Ultra-light (39 KB)
                     </span>
                 </div>
 

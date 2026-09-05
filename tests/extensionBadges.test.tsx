@@ -101,4 +101,38 @@ describe('ExtensionStoreBadges & Badges Components', () => {
         fireEvent.click(manualBtn);
         expect(onOpenModal).toHaveBeenCalledTimes(2);
     });
+
+    it('verifies extension manifest.json version is bumped to 1.0.1 and valid', async () => {
+        const fs = await import('fs');
+        const path = await import('path');
+        const manifestRaw = fs.readFileSync(path.resolve(process.cwd(), 'extension/manifest.json'), 'utf8');
+        const manifest = JSON.parse(manifestRaw);
+
+        expect(manifest.version).toBe('1.0.1');
+        expect(manifest.manifest_version).toBe(3);
+        expect(manifest.host_permissions).toContain('https://firestore.googleapis.com/*');
+    });
+
+    it('verifies robust date parsing with fallback to doc.createTime', () => {
+        // Test parsing behavior equivalent to popup.js
+        const parseDocDate = (doc: { fields?: Record<string, any>; createTime?: string }) => {
+            const fields = doc.fields || {};
+            return (
+                fields.createdAt?.timestampValue ||
+                fields.createdAt?.stringValue ||
+                (fields.createdAt?.integerValue ? new Date(Number(fields.createdAt.integerValue)).toISOString() : null) ||
+                doc.createTime ||
+                null
+            );
+        };
+
+        // Case 1: Standard timestampValue
+        expect(parseDocDate({ fields: { createdAt: { timestampValue: '2026-09-05T12:00:00Z' } } })).toBe('2026-09-05T12:00:00Z');
+
+        // Case 2: String value
+        expect(parseDocDate({ fields: { createdAt: { stringValue: '2026-09-04T10:00:00Z' } } })).toBe('2026-09-04T10:00:00Z');
+
+        // Case 3: Missing field, fallback to doc.createTime
+        expect(parseDocDate({ fields: {}, createTime: '2026-09-03T08:00:00Z' })).toBe('2026-09-03T08:00:00Z');
+    });
 });

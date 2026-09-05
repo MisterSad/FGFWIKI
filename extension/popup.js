@@ -168,13 +168,25 @@ async function init() {
             if (data.documents && Array.isArray(data.documents)) {
                 const liveDocs = data.documents.map(doc => {
                     const fields = doc.fields || {};
+                    const createdAt =
+                        fields.createdAt?.timestampValue ||
+                        fields.createdAt?.stringValue ||
+                        (fields.createdAt?.integerValue ? new Date(Number(fields.createdAt.integerValue)).toISOString() : null) ||
+                        doc.createTime ||
+                        null;
+
+                    const expiresAt =
+                        fields.expiresAt?.stringValue ||
+                        fields.expiresAt?.timestampValue ||
+                        null;
+
                     return {
-                        code: fields.code && fields.code.stringValue ? fields.code.stringValue : '',
-                        status: fields.status && fields.status.stringValue ? fields.status.stringValue : 'pending',
-                        rewards: fields.rewards && fields.rewards.stringValue ? fields.rewards.stringValue : '',
-                        submittedBy: fields.submittedBy && fields.submittedBy.stringValue ? fields.submittedBy.stringValue : '',
-                        expiresAt: fields.expiresAt && fields.expiresAt.stringValue ? fields.expiresAt.stringValue : null,
-                        createdAt: fields.createdAt && fields.createdAt.timestampValue ? fields.createdAt.timestampValue : null
+                        code: fields.code?.stringValue || '',
+                        status: fields.status?.stringValue || 'pending',
+                        rewards: fields.rewards?.stringValue || '',
+                        submittedBy: fields.submittedBy?.stringValue || '',
+                        expiresAt,
+                        createdAt
                     };
                 }).filter(c => c.code && c.status !== 'expired');
 
