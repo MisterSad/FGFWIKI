@@ -16,6 +16,7 @@
     "types": ["vite/client"],
     "allowJs": true,
     "checkJs": true,
+    "jsx": "react-jsx",
     "noEmit": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
@@ -24,6 +25,9 @@
   },
   "include": [
     "src/lib/**/*.js",
-    "src/services/**/*.js"
+    "src/lib/**/*.ts",
+    "src/services/**/*.js",
+    "src/components/**/*.tsx",
+    "tests/**/*.ts"
   ]
 }

@@ -11,6 +11,7 @@
     "build": "node scripts/generate-sitemap.js && node scripts/generate-llms.js && vite build && node scripts/generate-seo-html.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
     "audit:check": "node scripts/check-audit.js",
     "preview": "vite preview",
     "test": "vitest run",
@@ -19,6 +20,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "dompurify": "^3.4.14",
     "firebase": "^12.13.0",
     "i18next": "^26.0.10",
     "i18next-browser-languagedetector": "^8.2.1",
@@ -35,6 +37,7 @@
     "@firebase/rules-unit-testing": "^5.0.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
+    "@types/dompurify": "^3.0.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",

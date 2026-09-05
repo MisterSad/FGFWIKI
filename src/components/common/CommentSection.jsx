@@ -133,8 +133,9 @@ export default function CommentSection({ type, itemId }) {
                                 </div>
                                 <TranslatableText
                                     text={comment.content}
-                                    as="p"
-                                    style={{ margin: '0.75rem 0 0', color: '#FFFFFF', lineHeight: '1.6', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
+                                    markdown={true}
+                                    as="div"
+                                    style={{ margin: '0.75rem 0 0', color: '#FFFFFF', lineHeight: '1.6', wordBreak: 'break-word' }}
                                 />
                                 {isOwn && (
                                     <button

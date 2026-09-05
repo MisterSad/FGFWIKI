@@ -227,6 +227,7 @@ export default function EvolutionDetailModal({
                 <div style={{ marginBottom: '1.5rem' }}>
                     <TranslatableText
                         text={thread.description}
+                        markdown={true}
                         as="div"
                         style={{
                             color: 'var(--text-primary)',
@@ -426,7 +427,8 @@ export default function EvolutionDetailModal({
                                         </div>
                                         <TranslatableText
                                             text={comm.content}
-                                            as="p"
+                                            markdown={true}
+                                            as="div"
                                             style={{
                                                 margin: 0,
                                                 color: 'var(--text-primary)',

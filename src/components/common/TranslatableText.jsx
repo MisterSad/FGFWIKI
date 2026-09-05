@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, RefreshCw } from 'lucide-react';
 import { translateText } from '../../services/translate';
+import MarkdownRenderer from '../MarkdownRenderer';
 
-export default function TranslatableText({ text, as: Component = 'p', style, className = '' }) {
+export default function TranslatableText({ text, as: Component = 'p', style, className = '', markdown = false }) {
     const { t, i18n } = useTranslation();
     const currentLang = i18n.language || 'en';
 
@@ -88,9 +89,18 @@ export default function TranslatableText({ text, as: Component = 'p', style, cla
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <Component className={className} style={style}>
-                {displayedText}
-            </Component>
+            {markdown ? (
+                <MarkdownRenderer
+                    content={displayedText}
+                    as={Component}
+                    className={className}
+                    style={style}
+                />
+            ) : (
+                <Component className={className} style={style}>
+                    {displayedText}
+                </Component>
+            )}
 
             {text && text.trim().length > 3 && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.15rem' }}>

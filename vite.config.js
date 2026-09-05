@@ -29,7 +29,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     // Component tests opt into jsdom per file via a `@vitest-environment` docblock.
-    include: ['tests/**/*.test.{js,jsx}'],
+    include: ['tests/**/*.test.{js,jsx,ts,tsx}'],
     // Rules tests need the Firestore emulator (and therefore Java), so they run
     // through their own config via `npm run test:rules`.
     exclude: ['**/node_modules/**', '**/dist/**', 'tests/rules/**'],
