@@ -1611,6 +1611,80 @@ export const tips = [
       }
     ]
   },
+  {
+    id: 'recruitment-creators-september-2026',
+    category: 'news',
+    title: 'tips.recruitment_sept_2026_title',
+    content: 'tips.recruitment_sept_2026_desc',
+    highlight: true,
+    hasDetails: true,
+    publishDate: '2026-09-05T20:00:00Z',
+    sections: [
+      {
+        text: 'tips.recruitment_sept_2026_intro'
+      },
+      {
+        header: 'tips.recruitment_sept_2026_growth_hdr',
+        text: 'tips.recruitment_sept_2026_growth_txt'
+      },
+      {
+        header: 'tips.recruitment_sept_2026_who_hdr',
+        text: 'tips.recruitment_sept_2026_who_txt',
+        methods: [
+          {
+            icon: 'Swords',
+            title: 'tips.recruitment_sept_2026_who_knowledge_title',
+            desc: 'tips.recruitment_sept_2026_who_knowledge_desc'
+          },
+          {
+            icon: 'Sparkles',
+            title: 'tips.recruitment_sept_2026_who_clarity_title',
+            desc: 'tips.recruitment_sept_2026_who_clarity_desc'
+          },
+          {
+            icon: 'CheckCircle',
+            title: 'tips.recruitment_sept_2026_who_commitment_title',
+            desc: 'tips.recruitment_sept_2026_who_commitment_desc'
+          },
+          {
+            icon: 'Users',
+            title: 'tips.recruitment_sept_2026_who_team_title',
+            desc: 'tips.recruitment_sept_2026_who_team_desc'
+          }
+        ]
+      },
+      {
+        header: 'tips.recruitment_sept_2026_benefits_hdr',
+        methods: [
+          {
+            icon: 'Trophy',
+            title: 'tips.recruitment_sept_2026_benefit_visibility_title',
+            desc: 'tips.recruitment_sept_2026_benefit_visibility_desc'
+          },
+          {
+            icon: 'Crown',
+            title: 'tips.recruitment_sept_2026_benefit_status_title',
+            desc: 'tips.recruitment_sept_2026_benefit_status_desc'
+          },
+          {
+            icon: 'Heart',
+            title: 'tips.recruitment_sept_2026_benefit_access_title',
+            desc: 'tips.recruitment_sept_2026_benefit_access_desc'
+          }
+        ]
+      },
+      {
+        header: 'tips.recruitment_sept_2026_apply_hdr',
+        text: 'tips.recruitment_sept_2026_apply_txt',
+        cta: {
+          title: 'tips.recruitment_sept_2026_cta_title',
+          desc: 'tips.recruitment_sept_2026_cta_desc',
+          buttonText: 'tips.recruitment_sept_2026_cta_btn',
+          url: 'mailto:fgfwiki@gmail.com?subject=%5BContent%20Creator%20Application%5D'
+        }
+      }
+    ]
+  }
 ];
 
 // --- NEW DATA SECTIONS ---
