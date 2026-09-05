@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Rasmi",
         "manual_install_link": "Panduan & Arkib ZIP",
-        "extension_manual_tooltip": "Panduan pemasangan dan arkib ZIP"
+        "extension_manual_tooltip": "Panduan pemasangan dan arkib ZIP",
+        "coming_soon": "Akan Datang"
     },
     "buildings": {
         "cat_shipyards": "limbungan kapal",

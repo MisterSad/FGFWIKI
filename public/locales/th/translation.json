@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "เป็นทางการ",
         "manual_install_link": "คำแนะนำและไฟล์ ZIP",
-        "extension_manual_tooltip": "คู่มือการติดตั้งและไฟล์ ZIP"
+        "extension_manual_tooltip": "คู่มือการติดตั้งและไฟล์ ZIP",
+        "coming_soon": "เร็วๆ นี้"
     },
     "buildings": {
         "cat_shipyards": "อู่ต่อเรือ",

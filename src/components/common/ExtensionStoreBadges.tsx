@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Puzzle, Sparkles, ExternalLink, HelpCircle } from 'lucide-react';
+import { Puzzle, Sparkles, ExternalLink } from 'lucide-react';
 import ChromeLogo from './ChromeLogo';
 import FirefoxLogo from './FirefoxLogo';
 
@@ -48,6 +48,7 @@ export interface FirefoxAddonBadgeProps {
     className?: string;
     subtitle?: string;
     title?: string;
+    disabled?: boolean;
 }
 
 export function FirefoxAddonBadge({
@@ -56,12 +57,15 @@ export function FirefoxAddonBadge({
     className = '',
     subtitle,
     title,
+    disabled = !url,
 }: FirefoxAddonBadgeProps): React.JSX.Element {
     const { t } = useTranslation();
+    const isFirefoxDisabled = disabled || !url;
     const effectiveSubtitle = subtitle ?? t('gift_codes.firefox_badge_sub', 'Get the Add-on');
     const effectiveTitle = title ?? t('gift_codes.firefox_badge_title', 'Firefox Add-ons');
+    const comingSoonLabel = t('gift_codes.coming_soon', 'Bientôt disponible');
 
-    if (url) {
+    if (url && !isFirefoxDisabled) {
         return (
             <a
                 href={url}
@@ -83,14 +87,19 @@ export function FirefoxAddonBadge({
     return (
         <button
             type="button"
+            disabled
             onClick={onClick}
-            className={`store-badge-btn store-badge-firefox ${className}`.trim()}
-            aria-label={`${effectiveSubtitle} ${effectiveTitle}`}
+            className={`store-badge-btn store-badge-firefox store-badge-disabled opacity-50 cursor-not-allowed pointer-events-none ${className}`.trim()}
+            aria-disabled="true"
+            aria-label={`${effectiveSubtitle} ${effectiveTitle} - ${comingSoonLabel}`}
         >
             <FirefoxLogo size={28} className="store-badge-icon" />
             <span className="store-badge-texts">
                 <span className="store-badge-sub">{effectiveSubtitle}</span>
                 <span className="store-badge-title">{effectiveTitle}</span>
+            </span>
+            <span className="store-badge-pill-soon">
+                {comingSoonLabel}
             </span>
         </button>
     );
@@ -110,7 +119,16 @@ export function ExtensionStoreBadges({
     className = '',
 }: ExtensionStoreBadgesProps): React.JSX.Element {
     return (
-        <div className={`extension-store-badges-group ${className}`.trim()}>
+        <div
+            className={`extension-store-badges-group ${className}`.trim()}
+            style={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                gap: '1rem',
+                flexWrap: 'wrap',
+            }}
+        >
             <ChromeWebStoreBadge url={chromeUrl} />
             <FirefoxAddonBadge url={firefoxUrl} onClick={onFirefoxClick} />
         </div>
@@ -118,14 +136,12 @@ export function ExtensionStoreBadges({
 }
 
 export interface ExtensionInstallBannerProps {
-    onOpenModal?: () => void;
     chromeUrl?: string;
     firefoxUrl?: string;
     className?: string;
 }
 
 export function ExtensionInstallBanner({
-    onOpenModal,
     chromeUrl = CHROME_WEB_STORE_URL,
     firefoxUrl,
     className = '',
@@ -134,49 +150,35 @@ export function ExtensionInstallBanner({
 
     return (
         <section
-            className={`extension-install-card ${className}`.trim()}
+            className={`extension-install-card text-center ${className}`.trim()}
             aria-label={t('gift_codes.extension_banner_title', 'Desktop Player? Get the FGF Wiki Companion')}
         >
-            <div className="extension-install-info">
-                <div className="extension-install-icon-wrapper" aria-hidden="true">
-                    <Puzzle size={22} />
-                </div>
-                <div className="extension-install-text">
-                    <div className="extension-install-header-row">
-                        <h4 className="extension-install-title">
-                            {t('gift_codes.extension_banner_title', 'Desktop Player? Get the FGF Wiki Companion')}
-                        </h4>
-                        <span className="extension-install-badge-tag">
-                            <Sparkles size={11} aria-hidden="true" />
-                            {t('gift_codes.extension_tag_official', 'Officiel')}
-                        </span>
+            <div className="extension-install-info text-center">
+                <div className="extension-install-header-row">
+                    <div className="extension-install-icon-wrapper" aria-hidden="true">
+                        <Puzzle size={20} />
                     </div>
-                    <p className="extension-install-desc">
-                        {t(
-                            'gift_codes.extension_banner_desc',
-                            'A lightweight Chrome & Firefox extension to copy gift codes in 1-click without switching tabs, plus live badge alerts.'
-                        )}
-                    </p>
+                    <h4 className="extension-install-title">
+                        {t('gift_codes.extension_banner_title', 'Desktop Player? Get the FGF Wiki Companion')}
+                    </h4>
+                    <span className="extension-install-badge-tag">
+                        <Sparkles size={11} aria-hidden="true" />
+                        {t('gift_codes.extension_tag_official', 'Officiel')}
+                    </span>
                 </div>
+                <p className="extension-install-desc text-center">
+                    {t(
+                        'gift_codes.extension_banner_desc',
+                        'A lightweight Chrome & Firefox extension to copy gift codes in 1-click without switching tabs, plus live badge alerts.'
+                    )}
+                </p>
             </div>
 
             <div className="extension-install-actions">
                 <ExtensionStoreBadges
                     chromeUrl={chromeUrl}
                     firefoxUrl={firefoxUrl}
-                    onFirefoxClick={onOpenModal}
                 />
-
-                {onOpenModal && (
-                    <button
-                        type="button"
-                        onClick={onOpenModal}
-                        className="extension-manual-install-btn"
-                    >
-                        <HelpCircle size={14} aria-hidden="true" />
-                        <span>{t('gift_codes.manual_install_link', 'Guide & Archive ZIP')}</span>
-                    </button>
-                )}
             </div>
         </section>
     );

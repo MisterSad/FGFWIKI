@@ -2152,9 +2152,10 @@ footer {
   padding: 1.25rem 1.5rem;
   margin-bottom: 2rem;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 1.25rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(10px);
@@ -2168,9 +2169,11 @@ footer {
 
 .extension-install-info {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  flex: 1 1 320px;
+  text-align: center;
+  gap: 0.6rem;
+  width: 100%;
 }
 
 .extension-install-icon-wrapper {
@@ -2188,12 +2191,15 @@ footer {
 .extension-install-text {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
 }
 
 .extension-install-header-row {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
@@ -2224,22 +2230,25 @@ footer {
 .extension-install-desc {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 620px;
 }
 
 .extension-install-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .extension-store-badges-group {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .store-badge-btn {
@@ -2324,24 +2333,47 @@ footer {
   color: rgba(255, 113, 57, 0.9);
 }
 
-.extension-manual-install-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-dim);
-  font-size: 0.75rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  transition: color 0.2s ease;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.store-badge-disabled,
+.store-badge-btn:disabled,
+.store-badge-btn.store-badge-disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-.extension-manual-install-btn:hover {
-  color: var(--gold-bright);
+.store-badge-pill-soon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(255, 113, 57, 0.16);
+  border: 1px solid rgba(255, 113, 57, 0.35);
+  color: #ff9b71;
+  white-space: nowrap;
+  margin-left: 0.35rem;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.text-center {
+  text-align: center;
 }
 
 @media (max-width: 640px) {

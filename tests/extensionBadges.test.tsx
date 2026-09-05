@@ -36,21 +36,21 @@ describe('ExtensionStoreBadges & Badges Components', () => {
         expect(svg).toHaveAttribute('viewBox', '0 0 48 48');
     });
 
-    it('renders the Firefox Add-on badge as a button when no direct AMO URL is provided', () => {
-        const onFirefoxClick = vi.fn();
-        render(<FirefoxAddonBadge onClick={onFirefoxClick} />);
+    it('renders the Firefox Add-on badge as disabled with coming soon badge when no direct AMO URL is provided', () => {
+        render(<FirefoxAddonBadge />);
 
         const button = screen.getByRole('button', { name: /firefox/i });
         expect(button).toBeInTheDocument();
+        expect(button).toBeDisabled();
+        expect(button).toHaveClass('opacity-50');
+        expect(button).toHaveClass('cursor-not-allowed');
+        expect(button).toHaveClass('pointer-events-none');
+        expect(screen.getByText(/bientôt disponible/i)).toBeInTheDocument();
 
         // Contains the Firefox SVG logo
         const svg = button.querySelector('svg');
         expect(svg).toBeInTheDocument();
         expect(svg).toHaveAttribute('viewBox', '0 0 512 512');
-
-        // Clicking invokes callback
-        fireEvent.click(button);
-        expect(onFirefoxClick).toHaveBeenCalledTimes(1);
     });
 
     it('renders the Firefox Add-on badge as a secure external link when a URL is supplied', () => {
@@ -65,8 +65,7 @@ describe('ExtensionStoreBadges & Badges Components', () => {
     });
 
     it('renders ExtensionStoreBadges group with both store options', () => {
-        const onFirefoxClick = vi.fn();
-        render(<ExtensionStoreBadges onFirefoxClick={onFirefoxClick} />);
+        render(<ExtensionStoreBadges />);
 
         const chromeLink = screen.getByRole('link', { name: /chrome web store/i });
         expect(chromeLink).toBeInTheDocument();
@@ -74,14 +73,11 @@ describe('ExtensionStoreBadges & Badges Components', () => {
 
         const firefoxBtn = screen.getByRole('button', { name: /firefox/i });
         expect(firefoxBtn).toBeInTheDocument();
-
-        fireEvent.click(firefoxBtn);
-        expect(onFirefoxClick).toHaveBeenCalledTimes(1);
+        expect(firefoxBtn).toBeDisabled();
     });
 
-    it('renders full ExtensionInstallBanner with info, badges, and manual install trigger', () => {
-        const onOpenModal = vi.fn();
-        render(<ExtensionInstallBanner onOpenModal={onOpenModal} />);
+    it('renders full ExtensionInstallBanner with info, badges, and centered layout without manual zip link', () => {
+        render(<ExtensionInstallBanner />);
 
         // Chrome badge exists & points to official store
         const chromeBadge = screen.getByRole('link', { name: /chrome web store/i });
@@ -89,17 +85,17 @@ describe('ExtensionStoreBadges & Badges Components', () => {
         expect(chromeBadge).toHaveAttribute('href', CHROME_WEB_STORE_URL);
         expect(chromeBadge).toHaveAttribute('rel', 'noopener noreferrer');
 
-        // Firefox badge triggers modal
+        // Firefox badge exists and is disabled
         const firefoxBadge = screen.getByRole('button', { name: /firefox/i });
         expect(firefoxBadge).toBeInTheDocument();
-        fireEvent.click(firefoxBadge);
-        expect(onOpenModal).toHaveBeenCalledTimes(1);
+        expect(firefoxBadge).toBeDisabled();
+        expect(firefoxBadge).toHaveClass('opacity-50');
+        expect(firefoxBadge).toHaveClass('cursor-not-allowed');
+        expect(firefoxBadge).toHaveClass('pointer-events-none');
 
-        // Manual install guide button
-        const manualBtn = screen.getByRole('button', { name: /guide/i });
-        expect(manualBtn).toBeInTheDocument();
-        fireEvent.click(manualBtn);
-        expect(onOpenModal).toHaveBeenCalledTimes(2);
+        // Manual install guide button & modal are removed
+        expect(screen.queryByText(/archive zip/i)).not.toBeInTheDocument();
+        expect(screen.queryByText(/guide/i)).not.toBeInTheDocument();
     });
 
     it('verifies extension manifest.json version is bumped to 1.0.1 and valid', async () => {

@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Офіційно",
         "manual_install_link": "Посібник та ZIP-архів",
-        "extension_manual_tooltip": "Посібник зі встановлення та ZIP-архів"
+        "extension_manual_tooltip": "Посібник зі встановлення та ZIP-архів",
+        "coming_soon": "Незабаром"
     },
     "buildings": {
         "cat_shipyards": "Верфі",

@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Offiziell",
         "manual_install_link": "Anleitung & ZIP-Archiv",
-        "extension_manual_tooltip": "Installationsanleitung und ZIP-Archiv"
+        "extension_manual_tooltip": "Installationsanleitung und ZIP-Archiv",
+        "coming_soon": "Demnächst verfügbar"
     },
     "buildings": {
         "cat_shipyards": "Werften",

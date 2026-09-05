@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Ufficiale",
         "manual_install_link": "Guida e archivio ZIP",
-        "extension_manual_tooltip": "Guida all'installazione e archivio ZIP"
+        "extension_manual_tooltip": "Guida all'installazione e archivio ZIP",
+        "coming_soon": "Prossimamente"
     },
     "buildings": {
         "cat_shipyards": "Cantieri",

@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Officiell",
         "manual_install_link": "Guide & ZIP-arkiv",
-        "extension_manual_tooltip": "Installationsguide och ZIP-arkiv"
+        "extension_manual_tooltip": "Installationsguide och ZIP-arkiv",
+        "coming_soon": "Kommer snart"
     },
     "buildings": {
         "cat_shipyards": "Varv",

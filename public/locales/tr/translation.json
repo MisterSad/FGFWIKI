@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Resmi",
         "manual_install_link": "Kılavuz ve ZIP arşivi",
-        "extension_manual_tooltip": "Kurulum kılavuzu ve ZIP arşivi"
+        "extension_manual_tooltip": "Kurulum kılavuzu ve ZIP arşivi",
+        "coming_soon": "Çok Yakında"
     },
     "buildings": {
         "cat_shipyards": "Tersaneler",

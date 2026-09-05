@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Resmi",
         "manual_install_link": "Panduan & Arsip ZIP",
-        "extension_manual_tooltip": "Panduan instalasi dan arsip ZIP"
+        "extension_manual_tooltip": "Panduan instalasi dan arsip ZIP",
+        "coming_soon": "Segera Hadir"
     },
     "buildings": {
         "cat_shipyards": "Galangan kapal",

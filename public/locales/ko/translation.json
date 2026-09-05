@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "공식",
         "manual_install_link": "설치 가이드 & ZIP 파일",
-        "extension_manual_tooltip": "설치 가이드 및 ZIP 아카이브"
+        "extension_manual_tooltip": "설치 가이드 및 ZIP 아카이브",
+        "coming_soon": "곧 출시"
     },
     "buildings": {
         "cat_shipyards": "조선소",

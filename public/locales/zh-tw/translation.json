@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "官方",
         "manual_install_link": "安裝指南 & ZIP壓縮檔",
-        "extension_manual_tooltip": "安裝指南和ZIP壓縮檔"
+        "extension_manual_tooltip": "安裝指南和ZIP壓縮檔",
+        "coming_soon": "即將推出"
     },
     "buildings": {
         "cat_shipyards": "造船廠",

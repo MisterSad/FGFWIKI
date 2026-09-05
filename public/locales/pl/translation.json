@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Oficjalne",
         "manual_install_link": "Instrukcja i archiwum ZIP",
-        "extension_manual_tooltip": "Instrukcja instalacji i archiwum ZIP"
+        "extension_manual_tooltip": "Instrukcja instalacji i archiwum ZIP",
+        "coming_soon": "Wkrótce dostępne"
     },
     "buildings": {
         "cat_shipyards": "Stocznie",

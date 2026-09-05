@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Virallinen",
         "manual_install_link": "Opas ja ZIP-paketti",
-        "extension_manual_tooltip": "Asennusopas ja ZIP-paketti"
+        "extension_manual_tooltip": "Asennusopas ja ZIP-paketti",
+        "coming_soon": "Tulossa pian"
     },
     "buildings": {
         "cat_shipyards": "Telakat",

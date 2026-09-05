@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Officieel",
         "manual_install_link": "Gids & ZIP-archief",
-        "extension_manual_tooltip": "Installatiegids en ZIP-archief"
+        "extension_manual_tooltip": "Installatiegids en ZIP-archief",
+        "coming_soon": "Binnenkort beschikbaar"
     },
     "buildings": {
         "cat_shipyards": "Scheepswerven",

@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "公式",
         "manual_install_link": "ガイド & ZIPアーカイブ",
-        "extension_manual_tooltip": "インストールガイドとZIPアーカイブ"
+        "extension_manual_tooltip": "インストールガイドとZIPアーカイブ",
+        "coming_soon": "近日公開"
     },
     "buildings": {
         "cat_shipyards": "造船所",

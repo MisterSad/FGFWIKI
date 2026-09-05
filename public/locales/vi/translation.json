@@ -1775,7 +1775,8 @@
         "firefox_badge_title": "Firefox Add-ons",
         "extension_tag_official": "Chính thức",
         "manual_install_link": "Hướng dẫn & Tệp ZIP",
-        "extension_manual_tooltip": "Hướng dẫn cài đặt và tệp ZIP"
+        "extension_manual_tooltip": "Hướng dẫn cài đặt và tệp ZIP",
+        "coming_soon": "Sắp ra mắt"
     },
     "buildings": {
         "cat_shipyards": "Nhà máy đóng tàu",

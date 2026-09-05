@@ -34,7 +34,6 @@ import {
     adminDeleteGiftCode
 } from '../../services/firebaseUtils';
 import SubmitGiftCodeModal from '../modals/SubmitGiftCodeModal';
-import ExtensionModal from '../modals/ExtensionModal';
 import ExtensionInstallBanner from '../common/ExtensionStoreBadges';
 
 export default function GiftCodes() {
@@ -50,7 +49,6 @@ export default function GiftCodes() {
     });
     const [copiedCode, setCopiedCode] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isExtensionModalOpen, setIsExtensionModalOpen] = useState(false);
     const [showExpired, setShowExpired] = useState(false);
     const [votingId, setVotingId] = useState(null);
 
@@ -205,9 +203,7 @@ export default function GiftCodes() {
             </div>
 
             {/* Browser Extension Official Store Badges & Banner */}
-            <ExtensionInstallBanner
-                onOpenModal={() => setIsExtensionModalOpen(true)}
-            />
+            <ExtensionInstallBanner />
 
             {/* Action Bar: Stats, Hide Redeemed Toggle, Submit Button */}
             <div
@@ -871,11 +867,6 @@ export default function GiftCodes() {
                         setTimeout(() => setCopiedCode(null), 2000);
                     }}
                 />
-            )}
-
-            {/* Modal for installing browser extension */}
-            {isExtensionModalOpen && (
-                <ExtensionModal onClose={() => setIsExtensionModalOpen(false)} />
             )}
         </div>
     );
