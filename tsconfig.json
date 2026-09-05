@@ -28,6 +28,8 @@
     "src/lib/**/*.ts",
     "src/services/**/*.js",
     "src/components/**/*.tsx",
+    "src/schemas/**/*.ts",
+    "src/types/**/*.ts",
     "tests/**/*.ts"
   ]
 }
