@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "前往下载",
+        "chrome_badge_title": "Chrome 网上应用店",
+        "firefox_badge_sub": "获取扩展",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "官方",
+        "manual_install_link": "安装指南 & ZIP压缩包",
+        "extension_manual_tooltip": "安装指南和ZIP压缩包"
     },
     "buildings": {
         "cat_shipyards": "造船厂",

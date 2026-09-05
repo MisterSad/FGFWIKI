@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "다운로드",
+        "chrome_badge_title": "Chrome 웹 스토어",
+        "firefox_badge_sub": "확장 프로그램 설치",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "공식",
+        "manual_install_link": "설치 가이드 & ZIP 파일",
+        "extension_manual_tooltip": "설치 가이드 및 ZIP 아카이브"
     },
     "buildings": {
         "cat_shipyards": "조선소",

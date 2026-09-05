@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Download, Puzzle, Globe } from 'lucide-react';
+import { ChromeWebStoreBadge } from '../common/ExtensionStoreBadges';
 
 export default function ExtensionModal({ onClose }) {
     const { t } = useTranslation();
@@ -154,8 +155,14 @@ export default function ExtensionModal({ onClose }) {
                     </button>
                 </div>
 
-                {/* Download Button */}
-                <div style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
+                {/* Download / Install Buttons */}
+                <div style={{ marginBottom: '1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                    {activeTab === 'chrome' && (
+                        <div style={{ display: 'flex', justifyContent: 'center' }}>
+                            <ChromeWebStoreBadge className="extension-modal-chrome-badge" />
+                        </div>
+                    )}
+
                     <a
                         href={activeTab === 'chrome' ? '/downloads/fgf-wiki-chrome.zip' : '/downloads/fgf-wiki-firefox.zip'}
                         download
@@ -166,14 +173,14 @@ export default function ExtensionModal({ onClose }) {
                             gap: '0.6rem',
                             width: '100%',
                             padding: '0.85rem 1.25rem',
-                            background: 'linear-gradient(135deg, var(--gold) 0%, #b8860b 100%)',
-                            color: 'var(--bg-void)',
-                            border: 'none',
+                            background: activeTab === 'chrome' ? 'rgba(201, 168, 76, 0.12)' : 'linear-gradient(135deg, var(--gold) 0%, #b8860b 100%)',
+                            color: activeTab === 'chrome' ? 'var(--gold-bright)' : 'var(--bg-void)',
+                            border: activeTab === 'chrome' ? '1px solid var(--gold)' : 'none',
                             borderRadius: '10px',
                             fontWeight: 'bold',
                             fontSize: '0.95rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 15px rgba(201, 168, 76, 0.3)',
+                            boxShadow: activeTab === 'chrome' ? 'none' : '0 4px 15px rgba(201, 168, 76, 0.3)',
                             transition: 'transform 0.2s',
                             boxSizing: 'border-box'
                         }}
@@ -183,7 +190,7 @@ export default function ExtensionModal({ onClose }) {
                             ? t('gift_codes.download_chrome_pkg', 'Download Chrome Extension Package (.zip)') 
                             : t('gift_codes.download_firefox_pkg', 'Download Firefox Extension Package (.zip)')}
                     </a>
-                    <span style={{ display: 'block', marginTop: '0.4rem', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
+                    <span style={{ display: 'block', marginTop: '0.2rem', fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                         v1.0.0 • Manifest V3 • Ultra-light (39 KB)
                     </span>
                 </div>

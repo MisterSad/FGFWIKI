@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "Tilgjengelig på",
+        "chrome_badge_title": "Chrome Nettmarked",
+        "firefox_badge_sub": "Hent utvidelse",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "Offisiell",
+        "manual_install_link": "Veiledning og ZIP-fil",
+        "extension_manual_tooltip": "Installasjonsveiledning og ZIP-fil"
     },
     "buildings": {
         "cat_shipyards": "Verft",

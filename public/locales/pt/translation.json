@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "Disponível na",
+        "chrome_badge_title": "Chrome Web Store",
+        "firefox_badge_sub": "Obter extensão",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "Oficial",
+        "manual_install_link": "Guia e arquivo ZIP",
+        "extension_manual_tooltip": "Guia de instalação e arquivo ZIP"
     },
     "buildings": {
         "cat_shipyards": "Estaleiros",

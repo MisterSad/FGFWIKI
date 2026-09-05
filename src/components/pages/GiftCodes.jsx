@@ -15,9 +15,7 @@ import {
     Trash2,
     ShieldCheck,
     ChevronDown,
-    ChevronUp,
-    Puzzle,
-    Download
+    ChevronUp
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { isAdminEmail } from '../../lib/constants';
@@ -37,6 +35,7 @@ import {
 } from '../../services/firebaseUtils';
 import SubmitGiftCodeModal from '../modals/SubmitGiftCodeModal';
 import ExtensionModal from '../modals/ExtensionModal';
+import ExtensionInstallBanner from '../common/ExtensionStoreBadges';
 
 export default function GiftCodes() {
     const { t } = useTranslation();
@@ -205,64 +204,10 @@ export default function GiftCodes() {
                 </p>
             </div>
 
-            {/* Desktop Extension Promo Banner */}
-            <div
-                style={{
-                    marginBottom: '2rem',
-                    padding: '1rem 1.5rem',
-                    background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(0, 0, 0, 0.3))',
-                    border: '1px solid rgba(6, 182, 212, 0.35)',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem'
-                }}
-            >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 300px' }}>
-                    <div style={{
-                        padding: '0.5rem',
-                        borderRadius: '8px',
-                        background: 'rgba(6, 182, 212, 0.2)',
-                        color: 'var(--accent-teal)',
-                        display: 'flex',
-                        alignItems: 'center'
-                    }}>
-                        <Puzzle size={22} />
-                    </div>
-                    <div>
-                        <h4 style={{ margin: '0 0 0.2rem 0', color: 'var(--text-primary)', fontSize: '0.95rem', fontWeight: '700' }}>
-                            {t('gift_codes.extension_banner_title')}
-                        </h4>
-                        <p style={{ margin: 0, color: 'var(--text-dim)', fontSize: '0.8rem', lineHeight: '1.4' }}>
-                            {t('gift_codes.extension_banner_desc')}
-                        </p>
-                    </div>
-                </div>
-
-                <button
-                    onClick={() => setIsExtensionModalOpen(true)}
-                    style={{
-                        padding: '0.55rem 1.1rem',
-                        background: 'transparent',
-                        border: '1px solid var(--accent-teal)',
-                        color: 'var(--accent-teal)',
-                        borderRadius: '8px',
-                        fontSize: '0.85rem',
-                        fontWeight: '600',
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.4rem',
-                        transition: 'all 0.2s',
-                        whiteSpace: 'nowrap'
-                    }}
-                >
-                    <Download size={15} />
-                    {t('gift_codes.extension_banner_btn')}
-                </button>
-            </div>
+            {/* Browser Extension Official Store Badges & Banner */}
+            <ExtensionInstallBanner
+                onOpenModal={() => setIsExtensionModalOpen(true)}
+            />
 
             {/* Action Bar: Stats, Hide Redeemed Toggle, Submit Button */}
             <div

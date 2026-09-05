@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox öffnen:",
         "firefox_step_3": "Klicke auf",
         "firefox_step_3_sub": "und wähle manifest.json im entpackten Ordner.",
-        "close_btn": "Schließen"
+        "close_btn": "Schließen",
+        "chrome_badge_sub": "Erhältlich im",
+        "chrome_badge_title": "Chrome Web Store",
+        "firefox_badge_sub": "Add-on holen",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "Offiziell",
+        "manual_install_link": "Anleitung & ZIP-Archiv",
+        "extension_manual_tooltip": "Installationsanleitung und ZIP-Archiv"
     },
     "buildings": {
         "cat_shipyards": "Werften",

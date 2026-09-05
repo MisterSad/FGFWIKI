@@ -7,6 +7,7 @@ import {
     processGiftCodesList,
     DEFAULT_GIFT_CODES,
 } from '../src/lib/giftCodes.js';
+import { CHROME_WEB_STORE_URL } from '../src/components/common/ExtensionStoreBadges';
 
 describe('Gift Codes Pure Logic & Community Verification', () => {
     it('should sanitize raw code inputs correctly', () => {
@@ -102,4 +103,13 @@ describe('Gift Codes Pure Logic & Community Verification', () => {
             'SEED_CODE'
         ]);
     });
+
+    describe('Gift Codes Extension & Official Store Badges', () => {
+        it('should have valid official Chrome Web Store URL with secure HTTPS scheme and matching ID', () => {
+            expect(CHROME_WEB_STORE_URL).toMatch(/^https:\/\/chromewebstore\.google\.com\/detail\//);
+            expect(CHROME_WEB_STORE_URL).toContain('gdalcigjhpllfhmmkaanllongmacogjm');
+            expect(CHROME_WEB_STORE_URL).toContain('hl=fr');
+        });
+    });
 });
+

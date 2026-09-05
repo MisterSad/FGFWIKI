@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "متوفر في",
+        "chrome_badge_title": "Chrome Web Store",
+        "firefox_badge_sub": "الحصول على الإضافة",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "رسمي",
+        "manual_install_link": "دليل وأرشيف ZIP",
+        "extension_manual_tooltip": "دليل التثبيت وأرشيف ZIP"
     },
     "buildings": {
         "cat_shipyards": "أحواض بناء السفن",

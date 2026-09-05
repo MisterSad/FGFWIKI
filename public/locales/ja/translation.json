@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "Chromeに追加",
+        "chrome_badge_title": "Chrome ウェブストア",
+        "firefox_badge_sub": "アドオンを入手",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "公式",
+        "manual_install_link": "ガイド & ZIPアーカイブ",
+        "extension_manual_tooltip": "インストールガイドとZIPアーカイブ"
     },
     "buildings": {
         "cat_shipyards": "造船所",

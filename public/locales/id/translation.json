@@ -1768,7 +1768,14 @@
         "firefox_step_2": "In Firefox, navigate to",
         "firefox_step_3": "Click",
         "firefox_step_3_sub": "and select manifest.json inside the extracted folder.",
-        "close_btn": "Close"
+        "close_btn": "Close",
+        "chrome_badge_sub": "Tersedia di",
+        "chrome_badge_title": "Chrome Web Store",
+        "firefox_badge_sub": "Dapatkan Add-on",
+        "firefox_badge_title": "Firefox Add-ons",
+        "extension_tag_official": "Resmi",
+        "manual_install_link": "Panduan & Arsip ZIP",
+        "extension_manual_tooltip": "Panduan instalasi dan arsip ZIP"
     },
     "buildings": {
         "cat_shipyards": "Galangan kapal",

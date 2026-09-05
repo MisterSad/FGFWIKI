@@ -2140,3 +2140,229 @@ footer {
   background: linear-gradient(90deg, transparent, var(--border, rgba(201, 168, 76, 0.2)), transparent);
   margin: 1rem 0;
 }
+
+/* ==========================================================================
+   Browser Extension Store Badges & Banner
+   ========================================================================== */
+.extension-install-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.08) 0%, rgba(13, 14, 20, 0.85) 50%, rgba(78, 205, 196, 0.06) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.extension-install-card:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+}
+
+.extension-install-info {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1 1 320px;
+}
+
+.extension-install-icon-wrapper {
+  padding: 0.65rem;
+  border-radius: 10px;
+  background: rgba(78, 205, 196, 0.15);
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  color: var(--accent-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.extension-install-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.extension-install-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.extension-install-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.extension-install-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  color: var(--gold-bright);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.extension-install-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.extension-install-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.extension-store-badges-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.store-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  background: linear-gradient(180deg, rgba(26, 27, 38, 0.95) 0%, rgba(13, 14, 20, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.store-badge-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.store-badge-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.store-badge-icon {
+  flex-shrink: 0;
+}
+
+.store-badge-texts {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.store-badge-sub {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.store-badge-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.store-badge-external-icon {
+  color: var(--text-dim);
+  margin-left: 0.2rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.store-badge-btn:hover .store-badge-external-icon {
+  color: #ffffff;
+  transform: translate(1px, -1px);
+}
+
+.store-badge-chrome:hover {
+  border-color: rgba(66, 133, 244, 0.65);
+  box-shadow: 0 6px 20px rgba(66, 133, 244, 0.28), 0 0 12px rgba(66, 133, 244, 0.15);
+}
+
+.store-badge-chrome:hover .store-badge-sub {
+  color: rgba(66, 133, 244, 0.9);
+}
+
+.store-badge-firefox:hover {
+  border-color: rgba(255, 113, 57, 0.65);
+  box-shadow: 0 6px 20px rgba(255, 113, 57, 0.28), 0 0 12px rgba(255, 113, 57, 0.15);
+}
+
+.store-badge-firefox:hover .store-badge-sub {
+  color: rgba(255, 113, 57, 0.9);
+}
+
+.extension-manual-install-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.extension-manual-install-btn:hover {
+  color: var(--gold-bright);
+}
+
+@media (max-width: 640px) {
+  .extension-install-card {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .extension-install-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .extension-store-badges-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .store-badge-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
