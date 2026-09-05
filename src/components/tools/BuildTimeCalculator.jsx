@@ -1,9 +1,10 @@
 import React, { useState, useCallback, useMemo, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 import { BUILDING_CATEGORIES, BUILDING_LABEL_KEYS, BUILD_SPEED_MODIFIERS, BUILD_TIME_DATA, ESTIMATED_FLAGS } from '../../data/builderData';
-import { V, Card, SectionTitle, Label } from './ToolUI';
+import { V, Card, SectionTitle, Label, ToolSaveBadge } from './ToolUI';
 import { useAuth } from '../../context/AuthContext';
 import { saveUserToolData, loadUserToolData } from '../../services/firebaseUtils';
+import { getStoredToolData, setStoredToolData } from '../../lib/toolPersistence';
 
 // ── Helpers ──
 function fmtTime(s) { if (!s || s <= 0) return "0s"; s = Math.round(s); const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60; let p = []; if (d) p.push(`${d}d`); if (h || d) p.push(`${h}h`); p.push(`${String(m).padStart(2, "0")}m`); p.push(`${String(s).padStart(2, "0")}s`); return p.join(" ") }
@@ -47,61 +48,81 @@ function ResBlock({ label, time, sub, highlight }) {
 export default function BuildTimeCalculator() {
     const { t } = useTranslation();
     const { currentUser } = useAuth();
-    const [building, setBuilding] = useState("Energy Core");
-    const [levelFrom, setLevelFrom] = useState(28);
+    const [building, setBuilding] = useState(() => {
+        const saved = getStoredToolData('buildTime');
+        return saved?.building || "Energy Core";
+    });
+    const [levelFrom, setLevelFrom] = useState(() => {
+        const saved = getStoredToolData('buildTime');
+        return saved?.levelFrom !== undefined ? saved.levelFrom : 28;
+    });
     const [manualTime, setManualTime] = useState("");
-    const [cabin1, setCabin1] = useState(0);
-    const [cabin2, setCabin2] = useState(0);
-    const [crewBonus, setCrewBonus] = useState(0);
-    const [bMods, setBMods] = useState(() => { const o = {}; BUILD_SPEED_MODIFIERS.forEach(m => { o[m.id] = m.type === "level" ? 0 : m.type === "toggle" ? 0 : (m.def || 0) }); return o });
+    const [cabin1, setCabin1] = useState(() => {
+        const saved = getStoredToolData('buildTime');
+        return saved?.cabin1 !== undefined ? saved.cabin1 : 0;
+    });
+    const [cabin2, setCabin2] = useState(() => {
+        const saved = getStoredToolData('buildTime');
+        return saved?.cabin2 !== undefined ? saved.cabin2 : 0;
+    });
+    const [crewBonus, setCrewBonus] = useState(() => {
+        const saved = getStoredToolData('buildTime');
+        return saved?.crewBonus !== undefined ? saved.crewBonus : 0;
+    });
+    const [bMods, setBMods] = useState(() => {
+        const o = {};
+        BUILD_SPEED_MODIFIERS.forEach(m => { o[m.id] = m.type === "level" ? 0 : m.type === "toggle" ? 0 : (m.def || 0); });
+        const saved = getStoredToolData('buildTime');
+        return saved?.bMods ? { ...o, ...saved.bMods } : o;
+    });
     const [isLoaded, setIsLoaded] = useState(false);
 
     const updateB = useCallback((id, v) => setBMods(p => ({ ...p, [id]: v })), []);
 
-    // Load data from Firebase
+    // Sync data from Firebase
     useEffect(() => {
-        const loadData = async () => {
-            if (currentUser) {
-                const data = await loadUserToolData(currentUser.uid, 'buildTime');
-                if (data) {
+        let isCancelled = false;
+        if (currentUser) {
+            loadUserToolData(currentUser.uid, 'buildTime').then((data) => {
+                if (!isCancelled && data) {
                     if (data.building) setBuilding(data.building);
                     if (data.levelFrom !== undefined) setLevelFrom(data.levelFrom);
                     if (data.cabin1 !== undefined) setCabin1(data.cabin1);
                     if (data.cabin2 !== undefined) setCabin2(data.cabin2);
                     if (data.crewBonus !== undefined) setCrewBonus(data.crewBonus);
                     if (data.bMods) setBMods(prev => ({ ...prev, ...data.bMods }));
+                    setStoredToolData('buildTime', data);
                 }
-            } else {
-                // Reset to default on logout
-                setBuilding("Energy Core");
-                setLevelFrom(28);
-                setCabin1(0);
-                setCabin2(0);
-                setCrewBonus(0);
-                const o = {}; BUILD_SPEED_MODIFIERS.forEach(m => { o[m.id] = m.type === "level" ? 0 : m.type === "toggle" ? 0 : (m.def || 0) });
-                setBMods(o);
-            }
+                if (!isCancelled) setIsLoaded(true);
+            }).catch(() => {
+                if (!isCancelled) setIsLoaded(true);
+            });
+        } else {
             setIsLoaded(true);
+        }
+        return () => {
+            isCancelled = true;
         };
-        loadData();
     }, [currentUser]);
 
-    // Save data to Firebase (debounced)
+    // Save data: immediate to localStorage, debounced to Firebase, flush on unmount
     useEffect(() => {
-        if (!isLoaded || !currentUser) return;
+        if (!isLoaded) return;
 
+        const payload = { building, levelFrom, cabin1, cabin2, crewBonus, bMods };
+        setStoredToolData('buildTime', payload);
+
+        if (!currentUser) return;
         const timeoutId = setTimeout(() => {
-            saveUserToolData(currentUser.uid, 'buildTime', {
-                building,
-                levelFrom,
-                cabin1,
-                cabin2,
-                crewBonus,
-                bMods
-            });
+            saveUserToolData(currentUser.uid, 'buildTime', payload);
         }, 1000);
 
-        return () => clearTimeout(timeoutId);
+        return () => {
+            clearTimeout(timeoutId);
+            if (currentUser) {
+                saveUserToolData(currentUser.uid, 'buildTime', payload);
+            }
+        };
     }, [building, levelFrom, cabin1, cabin2, crewBonus, bMods, currentUser, isLoaded]);
 
     const baseTime = useMemo(() => manualTime.trim() ? parseTimeStr(manualTime) : BUILD_TIME_DATA[building]?.[levelFrom] || 0, [building, levelFrom, manualTime]);
@@ -122,7 +143,7 @@ export default function BuildTimeCalculator() {
     return (
         <div style={{ animation: "fadeUp 0.8s ease-out" }}>
             <Card>
-                <SectionTitle>{t('tools_ui.building_selection')}</SectionTitle>
+                <SectionTitle action={<ToolSaveBadge currentUser={currentUser} />}>{t('tools_ui.building_selection')}</SectionTitle>
                 <div className="tool-row-selectors">
                     <div>
                         <Label>{t('tools_ui.building')}</Label>

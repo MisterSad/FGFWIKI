@@ -35,10 +35,36 @@ export function Card({ children, accent, style, className }) {
     );
 }
 
-export function SectionTitle({ children }) {
-    return <h2 className="tool-section-title">{children}</h2>;
+export function SectionTitle({ children, action }) {
+    if (!action) {
+        return <h2 className="tool-section-title">{children}</h2>;
+    }
+    return (
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 8 }}>
+            <h2 className="tool-section-title" style={{ margin: 0 }}>{children}</h2>
+            {action}
+        </div>
+    );
 }
 
 export function Label({ children }) {
     return <label className="tool-label">{children}</label>;
+}
+
+/**
+ * Minimal status indicator displaying whether tool data is synced to cloud
+ * or saved locally on the current device.
+ */
+export function ToolSaveBadge({ currentUser }) {
+    const isCloud = Boolean(currentUser);
+
+    return (
+        <span
+            className={`tool-save-badge ${isCloud ? 'synced' : 'local'}`}
+            title={isCloud ? 'Synchronized to your account' : 'Saved locally on this device. Sign in to sync across devices.'}
+        >
+            <span style={{ fontSize: 13, lineHeight: 1 }}>{isCloud ? '☁' : '💾'}</span>
+            <span>{isCloud ? 'Cloud Synced' : 'Saved on Device'}</span>
+        </span>
+    );
 }

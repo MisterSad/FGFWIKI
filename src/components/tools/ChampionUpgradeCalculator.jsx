@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
-import { V, Card, SectionTitle, Label } from './ToolUI';
+import { V, Card, SectionTitle, Label, ToolSaveBadge } from './ToolUI';
 import { useAuth } from '../../context/AuthContext';
 import { saveUserToolData, loadUserToolData } from '../../services/firebaseUtils';
+import { getStoredToolData, setStoredToolData } from '../../lib/toolPersistence';
 import { MAX_LEVEL, MILESTONES, COST_TABLE, getTotalCost } from '../../lib/championCost';
 
 const fmt = (n) => n.toLocaleString("en-US");
@@ -10,45 +11,61 @@ const fmt = (n) => n.toLocaleString("en-US");
 export default function ChampionUpgradeCalculator() {
     const { t } = useTranslation();
     const { currentUser } = useAuth();
-    const [currentLevel, setCurrentLevel] = useState(1);
-    const [targetLevel, setTargetLevel] = useState(200);
-    const [inventory, setInventory] = useState(0);
+    const [currentLevel, setCurrentLevel] = useState(() => {
+        const saved = getStoredToolData('championUpgrade');
+        return saved?.currentLevel !== undefined ? saved.currentLevel : 1;
+    });
+    const [targetLevel, setTargetLevel] = useState(() => {
+        const saved = getStoredToolData('championUpgrade');
+        return saved?.targetLevel !== undefined ? saved.targetLevel : 200;
+    });
+    const [inventory, setInventory] = useState(() => {
+        const saved = getStoredToolData('championUpgrade');
+        return saved?.inventory !== undefined ? saved.inventory : 0;
+    });
     const [isLoaded, setIsLoaded] = useState(false);
 
-    // Load data from Firebase
+    // Sync with Firestore on login / session restore
     useEffect(() => {
-        const loadData = async () => {
-            if (currentUser) {
-                const data = await loadUserToolData(currentUser.uid, 'championUpgrade');
-                if (data) {
+        let isCancelled = false;
+        if (currentUser) {
+            loadUserToolData(currentUser.uid, 'championUpgrade').then((data) => {
+                if (!isCancelled && data) {
                     if (data.currentLevel !== undefined) setCurrentLevel(data.currentLevel);
                     if (data.targetLevel !== undefined) setTargetLevel(data.targetLevel);
                     if (data.inventory !== undefined) setInventory(data.inventory);
+                    setStoredToolData('championUpgrade', data);
                 }
-            } else {
-                // Reset to default when logged out
-                setCurrentLevel(1);
-                setTargetLevel(200);
-                setInventory(0);
-            }
+                if (!isCancelled) setIsLoaded(true);
+            }).catch(() => {
+                if (!isCancelled) setIsLoaded(true);
+            });
+        } else {
             setIsLoaded(true);
+        }
+        return () => {
+            isCancelled = true;
         };
-        loadData();
     }, [currentUser]);
 
-    // Save data to Firebase with debounce
+    // Save data: immediate to localStorage, debounced to Firestore, flush on unmount
     useEffect(() => {
-        if (!isLoaded || !currentUser) return;
+        if (!isLoaded) return;
 
+        const payload = { currentLevel, targetLevel, inventory };
+        setStoredToolData('championUpgrade', payload);
+
+        if (!currentUser) return;
         const timeoutId = setTimeout(() => {
-            saveUserToolData(currentUser.uid, 'championUpgrade', {
-                currentLevel,
-                targetLevel,
-                inventory
-            });
+            saveUserToolData(currentUser.uid, 'championUpgrade', payload);
         }, 1000);
 
-        return () => clearTimeout(timeoutId);
+        return () => {
+            clearTimeout(timeoutId);
+            if (currentUser) {
+                saveUserToolData(currentUser.uid, 'championUpgrade', payload);
+            }
+        };
     }, [currentLevel, targetLevel, inventory, currentUser, isLoaded]);
 
     const totalCost = useMemo(() => getTotalCost(currentLevel, targetLevel), [currentLevel, targetLevel]);
@@ -84,7 +101,7 @@ export default function ChampionUpgradeCalculator() {
         <div style={{ animation: "fadeUp 0.8s ease-out" }}>
             {/* Level selectors */}
             <Card>
-                <SectionTitle>{t('tools_ui.champion_levels')}</SectionTitle>
+                <SectionTitle action={<ToolSaveBadge currentUser={currentUser} />}>{t('tools_ui.champion_levels')}</SectionTitle>
 
                 <div className="tool-champion-controls" style={{ marginTop: 8 }}>
                     {/* Current Level */}

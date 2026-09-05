@@ -31,7 +31,8 @@ service cloud.firestore {
               'buildTime',
               'combatCraft',
               'championUpgrade',
-              'nexus'
+              'nexus',
+              'fleetBuilder'
             ]));
     }
 

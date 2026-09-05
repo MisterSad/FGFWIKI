@@ -1,17 +1,83 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Rocket, Trophy, Shield, Zap, Crosshair, Star, AlertCircle, RefreshCw, CheckCircle2, ChevronRight } from 'lucide-react';
 import { STYLES, COMBAT_SHIPS, FLAGSHIP_COMPONENTS } from '../../data/combatShipsData';
 import { CHAMPIONS_DETAIL } from '../../data/championsDetailData';
+import { useAuth } from '../../context/AuthContext';
+import { saveUserToolData, loadUserToolData } from '../../services/firebaseUtils';
+import { getStoredToolData, setStoredToolData } from '../../lib/toolPersistence';
+import { ToolSaveBadge } from './ToolUI';
 
 export default function FleetBuilder() {
   const { t } = useTranslation();
+  const { currentUser } = useAuth();
 
-  const [selectedFlagship, setSelectedFlagship] = useState('gram');
-  const [flagshipStyle, setFlagshipStyle] = useState('KINETIC');
-  const [selectedChampions, setSelectedChampions] = useState(['zora-domini', 'eva-von-trier', 'killer-bee']);
-  const [shipType, setShipType] = useState('KINETIC');
-  const [shipTier, setShipTier] = useState('T3');
+  const [selectedFlagship, setSelectedFlagship] = useState(() => {
+    const saved = getStoredToolData('fleetBuilder');
+    return saved?.selectedFlagship || 'gram';
+  });
+  const [flagshipStyle, setFlagshipStyle] = useState(() => {
+    const saved = getStoredToolData('fleetBuilder');
+    return saved?.flagshipStyle || 'KINETIC';
+  });
+  const [selectedChampions, setSelectedChampions] = useState(() => {
+    const saved = getStoredToolData('fleetBuilder');
+    return Array.isArray(saved?.selectedChampions) ? saved.selectedChampions : ['zora-domini', 'eva-von-trier', 'killer-bee'];
+  });
+  const [shipType, setShipType] = useState(() => {
+    const saved = getStoredToolData('fleetBuilder');
+    return saved?.shipType || 'KINETIC';
+  });
+  const [shipTier, setShipTier] = useState(() => {
+    const saved = getStoredToolData('fleetBuilder');
+    return saved?.shipTier || 'T3';
+  });
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Sync data from Firebase
+  useEffect(() => {
+    let isCancelled = false;
+    if (currentUser) {
+      loadUserToolData(currentUser.uid, 'fleetBuilder').then((data) => {
+        if (!isCancelled && data) {
+          if (data.selectedFlagship) setSelectedFlagship(data.selectedFlagship);
+          if (data.flagshipStyle) setFlagshipStyle(data.flagshipStyle);
+          if (Array.isArray(data.selectedChampions)) setSelectedChampions(data.selectedChampions);
+          if (data.shipType) setShipType(data.shipType);
+          if (data.shipTier) setShipTier(data.shipTier);
+          setStoredToolData('fleetBuilder', data);
+        }
+        if (!isCancelled) setIsLoaded(true);
+      }).catch(() => {
+        if (!isCancelled) setIsLoaded(true);
+      });
+    } else {
+      setIsLoaded(true);
+    }
+    return () => {
+      isCancelled = true;
+    };
+  }, [currentUser]);
+
+  // Save data: immediate to localStorage, debounced to Firebase, flush on unmount
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    const payload = { selectedFlagship, flagshipStyle, selectedChampions, shipType, shipTier };
+    setStoredToolData('fleetBuilder', payload);
+
+    if (!currentUser) return;
+    const timeoutId = setTimeout(() => {
+      saveUserToolData(currentUser.uid, 'fleetBuilder', payload);
+    }, 1000);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (currentUser) {
+        saveUserToolData(currentUser.uid, 'fleetBuilder', payload);
+      }
+    };
+  }, [selectedFlagship, flagshipStyle, selectedChampions, shipType, shipTier, currentUser, isLoaded]);
 
   const FLAGSHIPS = [
     { id: 'gram', nameKey: 'flagships.gram.title', role: 'flagships.gram.subtitle' },
@@ -53,9 +119,12 @@ export default function FleetBuilder() {
         
         {/* Flagship & Style */}
         <div className="card" style={{ padding: '1.5rem', borderLeft: '4px solid var(--gold)' }}>
-          <h3 style={{ margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold-bright)', fontSize: '1.2rem' }}>
-            <Rocket size={20} /> {t('fleet_builder.step1_flagship')}
-          </h3>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0 0 1rem' }}>
+            <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold-bright)', fontSize: '1.2rem' }}>
+              <Rocket size={20} /> {t('fleet_builder.step1_flagship')}
+            </h3>
+            <ToolSaveBadge currentUser={currentUser} />
+          </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', marginBottom: '1.5rem' }}>
             {FLAGSHIPS.map(f => (

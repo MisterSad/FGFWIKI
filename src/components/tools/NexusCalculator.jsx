@@ -1,9 +1,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 import { NEXUS_DATA } from "../../data/nexusData";
-import { V, Card, SectionTitle, Label } from './ToolUI';
+import { V, Card, SectionTitle, Label, ToolSaveBadge } from './ToolUI';
 import { useAuth } from '../../context/AuthContext';
 import { saveUserToolData, loadUserToolData } from '../../services/firebaseUtils';
+import { getStoredToolData, setStoredToolData } from '../../lib/toolPersistence';
 
 const fmt = (n) => n.toLocaleString("en-US");
 
@@ -42,46 +43,62 @@ const WeaponIcon = ({ type, size = 20 }) => {
 export default function NexusCalculator() {
     const { t } = useTranslation();
     const { currentUser } = useAuth();
-    const [weaponType, setWeaponType] = useState("kinetic");
-    const [fromStage, setFromStage] = useState(1);
-    const [toStage, setToStage] = useState(4);
+    const [weaponType, setWeaponType] = useState(() => {
+        const saved = getStoredToolData('nexus');
+        return saved?.weaponType || "kinetic";
+    });
+    const [fromStage, setFromStage] = useState(() => {
+        const saved = getStoredToolData('nexus');
+        return saved?.fromStage !== undefined ? saved.fromStage : 1;
+    });
+    const [toStage, setToStage] = useState(() => {
+        const saved = getStoredToolData('nexus');
+        return saved?.toStage !== undefined ? saved.toStage : 4;
+    });
     const [expandedStage, setExpandedStage] = useState(null);
     const [isLoaded, setIsLoaded] = useState(false);
 
-    // Load data from Firebase
+    // Sync data from Firebase
     useEffect(() => {
-        const loadData = async () => {
-            if (currentUser) {
-                const data = await loadUserToolData(currentUser.uid, 'nexus');
-                if (data) {
+        let isCancelled = false;
+        if (currentUser) {
+            loadUserToolData(currentUser.uid, 'nexus').then((data) => {
+                if (!isCancelled && data) {
                     if (data.weaponType) setWeaponType(data.weaponType);
                     if (data.fromStage !== undefined) setFromStage(data.fromStage);
                     if (data.toStage !== undefined) setToStage(data.toStage);
+                    setStoredToolData('nexus', data);
                 }
-            } else {
-                // Reset to default
-                setWeaponType("kinetic");
-                setFromStage(1);
-                setToStage(4);
-            }
+                if (!isCancelled) setIsLoaded(true);
+            }).catch(() => {
+                if (!isCancelled) setIsLoaded(true);
+            });
+        } else {
             setIsLoaded(true);
+        }
+        return () => {
+            isCancelled = true;
         };
-        loadData();
     }, [currentUser]);
 
-    // Save data to Firebase (debounced)
+    // Save data: immediate localStorage, debounced Firebase, flush on unmount
     useEffect(() => {
-        if (!isLoaded || !currentUser) return;
+        if (!isLoaded) return;
 
+        const payload = { weaponType, fromStage, toStage };
+        setStoredToolData('nexus', payload);
+
+        if (!currentUser) return;
         const timeoutId = setTimeout(() => {
-            saveUserToolData(currentUser.uid, 'nexus', {
-                weaponType,
-                fromStage,
-                toStage
-            });
+            saveUserToolData(currentUser.uid, 'nexus', payload);
         }, 1000);
 
-        return () => clearTimeout(timeoutId);
+        return () => {
+            clearTimeout(timeoutId);
+            if (currentUser) {
+                saveUserToolData(currentUser.uid, 'nexus', payload);
+            }
+        };
     }, [weaponType, fromStage, toStage, currentUser, isLoaded]);
 
     const weapon = NEXUS_DATA[weaponType];
@@ -130,7 +147,7 @@ export default function NexusCalculator() {
     return (
         <div style={{ animation: "fadeUp 0.8s ease-out" }}>
             <Card>
-                <SectionTitle>{t('nexus.title')}</SectionTitle>
+                <SectionTitle action={<ToolSaveBadge currentUser={currentUser} />}>{t('nexus.title')}</SectionTitle>
                 <div className="nexus-weapon-row">
                     {Object.entries(NEXUS_DATA).map(([key, w]) => {
                         const active = key === weaponType;

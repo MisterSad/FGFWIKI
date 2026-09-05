@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
-import { V, Card, SectionTitle, Label } from './ToolUI';
+import { V, Card, SectionTitle, Label, ToolSaveBadge } from './ToolUI';
 import { useAuth } from '../../context/AuthContext';
 import { saveUserToolData, loadUserToolData } from '../../services/firebaseUtils';
+import { getStoredToolData, setStoredToolData } from '../../lib/toolPersistence';
 
 const WEAPON_MOD = [
     { m: 180000, w: 180000, gc: 140000, cc: 100, b: 54 }, { m: 400000, w: 400000, gc: 320000, cc: 190, b: 54 },
@@ -318,44 +319,55 @@ export default function CombatCraftCalculator() {
     const [levels, setLevels] = useState(() => {
         const init = {};
         TREES.forEach((t) => (init[t.id] = 0));
-        return init;
+        const saved = getStoredToolData('combatCraft');
+        return saved?.levels ? { ...init, ...saved.levels } : init;
     });
-    const [inventory, setInventory] = useState({ m: 0, w: 0, gc: 0, cc: 0 });
+    const [inventory, setInventory] = useState(() => {
+        const saved = getStoredToolData('combatCraft');
+        return saved?.inventory || { m: 0, w: 0, gc: 0, cc: 0 };
+    });
     const [isLoaded, setIsLoaded] = useState(false);
 
-    // Load data from Firebase
+    // Sync data from Firebase
     useEffect(() => {
-        const loadData = async () => {
-            if (currentUser) {
-                const data = await loadUserToolData(currentUser.uid, 'combatCraft');
-                if (data) {
-                    if (data.levels) setLevels(data.levels);
-                    if (data.inventory) setInventory(data.inventory);
+        let isCancelled = false;
+        if (currentUser) {
+            loadUserToolData(currentUser.uid, 'combatCraft').then((data) => {
+                if (!isCancelled && data) {
+                    if (data.levels) setLevels(prev => ({ ...prev, ...data.levels }));
+                    if (data.inventory) setInventory(prev => ({ ...prev, ...data.inventory }));
+                    setStoredToolData('combatCraft', data);
                 }
-            } else {
-                // Reset to default on logout
-                const init = {};
-                TREES.forEach((t) => (init[t.id] = 0));
-                setLevels(init);
-                setInventory({ m: 0, w: 0, gc: 0, cc: 0 });
-            }
+                if (!isCancelled) setIsLoaded(true);
+            }).catch(() => {
+                if (!isCancelled) setIsLoaded(true);
+            });
+        } else {
             setIsLoaded(true);
+        }
+        return () => {
+            isCancelled = true;
         };
-        loadData();
     }, [currentUser]);
 
-    // Save data to Firebase (debounced)
+    // Save data: immediate to localStorage, debounced to Firebase, flush on unmount
     useEffect(() => {
-        if (!isLoaded || !currentUser) return;
+        if (!isLoaded) return;
 
+        const payload = { levels, inventory };
+        setStoredToolData('combatCraft', payload);
+
+        if (!currentUser) return;
         const timeoutId = setTimeout(() => {
-            saveUserToolData(currentUser.uid, 'combatCraft', {
-                levels,
-                inventory
-            });
+            saveUserToolData(currentUser.uid, 'combatCraft', payload);
         }, 1000);
 
-        return () => clearTimeout(timeoutId);
+        return () => {
+            clearTimeout(timeoutId);
+            if (currentUser) {
+                saveUserToolData(currentUser.uid, 'combatCraft', payload);
+            }
+        };
     }, [levels, inventory, currentUser, isLoaded]);
 
     const setLevel = (id, val) => setLevels((p) => ({ ...p, [id]: val }));
@@ -385,7 +397,7 @@ export default function CombatCraftCalculator() {
     return (
         <div style={{ animation: "fadeUp 0.8s ease-out" }}>
             <Card>
-                <SectionTitle>{t('cc.tech_progress')}</SectionTitle>
+                <SectionTitle action={<ToolSaveBadge currentUser={currentUser} />}>{t('cc.tech_progress')}</SectionTitle>
 
                 {/* Inventory */}
                 <div style={{

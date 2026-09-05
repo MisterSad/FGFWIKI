@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
-import { V, Card, SectionTitle, Label } from './ToolUI';
+import { V, Card, SectionTitle, Label, ToolSaveBadge } from './ToolUI';
 import { useAuth } from '../../context/AuthContext';
 import { saveUserToolData, loadUserToolData } from '../../services/firebaseUtils';
+import { getStoredToolData, setStoredToolData } from '../../lib/toolPersistence';
 
 const TIER1_LEVELS = [
   { gc: 80000, cc: 50, bonus: 10 }, { gc: 110000, cc: 50, bonus: 10 }, { gc: 150000, cc: 100, bonus: 10 },
@@ -358,45 +359,56 @@ export default function GvGCalculator() {
   const [levels, setLevels] = useState(() => {
     const init = {};
     TREES.forEach((t) => (init[t.id] = 0));
-    return init;
+    const saved = getStoredToolData('gvg');
+    return saved?.levels ? { ...init, ...saved.levels } : init;
   });
 
-  const [inventory, setInventory] = useState({ gc: 0, cc: 0 });
+  const [inventory, setInventory] = useState(() => {
+    const saved = getStoredToolData('gvg');
+    return saved?.inventory || { gc: 0, cc: 0 };
+  });
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load data from Firebase
+  // Sync data from Firebase
   useEffect(() => {
-    const loadData = async () => {
-      if (currentUser) {
-        const data = await loadUserToolData(currentUser.uid, 'gvg');
-        if (data) {
-          if (data.levels) setLevels(data.levels);
-          if (data.inventory) setInventory(data.inventory);
+    let isCancelled = false;
+    if (currentUser) {
+      loadUserToolData(currentUser.uid, 'gvg').then((data) => {
+        if (!isCancelled && data) {
+          if (data.levels) setLevels(prev => ({ ...prev, ...data.levels }));
+          if (data.inventory) setInventory(prev => ({ ...prev, ...data.inventory }));
+          setStoredToolData('gvg', data);
         }
-      } else {
-        // Reset to default on logout
-        const init = {};
-        TREES.forEach((t) => (init[t.id] = 0));
-        setLevels(init);
-        setInventory({ gc: 0, cc: 0 });
-      }
+        if (!isCancelled) setIsLoaded(true);
+      }).catch(() => {
+        if (!isCancelled) setIsLoaded(true);
+      });
+    } else {
       setIsLoaded(true);
+    }
+    return () => {
+      isCancelled = true;
     };
-    loadData();
   }, [currentUser]);
 
-  // Save data to Firebase (debounced)
+  // Save data: immediate to localStorage, debounced to Firebase, flush on unmount
   useEffect(() => {
-    if (!isLoaded || !currentUser) return;
+    if (!isLoaded) return;
 
+    const payload = { levels, inventory };
+    setStoredToolData('gvg', payload);
+
+    if (!currentUser) return;
     const timeoutId = setTimeout(() => {
-      saveUserToolData(currentUser.uid, 'gvg', {
-        levels,
-        inventory
-      });
+      saveUserToolData(currentUser.uid, 'gvg', payload);
     }, 1000);
 
-    return () => clearTimeout(timeoutId);
+    return () => {
+      clearTimeout(timeoutId);
+      if (currentUser) {
+        saveUserToolData(currentUser.uid, 'gvg', payload);
+      }
+    };
   }, [levels, inventory, currentUser, isLoaded]);
 
   const setLevel = (id, val) => setLevels((prev) => ({ ...prev, [id]: val }));
@@ -435,7 +447,7 @@ export default function GvGCalculator() {
   return (
     <div style={{ animation: "fadeUp 0.8s ease-out" }}>
       <Card>
-        <SectionTitle>{t('gvg.tech_progress')}</SectionTitle>
+        <SectionTitle action={<ToolSaveBadge currentUser={currentUser} />}>{t('gvg.tech_progress')}</SectionTitle>
 
         {/* Inventory */}
         <div
