@@ -30,6 +30,7 @@
     "src/components/**/*.tsx",
     "src/schemas/**/*.ts",
     "src/types/**/*.ts",
-    "tests/**/*.ts"
+    "tests/**/*.ts",
+    "tests/**/*.tsx"
   ]
 }

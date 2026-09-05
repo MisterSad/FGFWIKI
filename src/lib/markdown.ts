@@ -8,7 +8,7 @@ export const ALLOWED_TAGS = [
   'a', 'span'
 ];
 
-export const ALLOWED_ATTR = ['href', 'title', 'target', 'rel', 'class'];
+export const ALLOWED_ATTR = ['href', 'title', 'target', 'rel', 'class', 'id'];
 
 export const FORBIDDEN_TAGS = [
   'script', 'iframe', 'object', 'embed', 'style',
@@ -81,15 +81,23 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;');
 }
 
+export interface MarkdownRenderOptions {
+  withHeadingIds?: boolean;
+}
+
 /**
  * Converts a Markdown string into sanitized HTML.
  * Supports headings, bold, italic, strikethrough, lists, blockquotes,
  * code blocks, inline code, links and autolinks.
  *
  * @param markdown Raw markdown content
+ * @param options Optional rendering configuration
  * @returns Sanitized HTML string safe for injection
  */
-export function renderMarkdownToHtml(markdown: string): string {
+export function renderMarkdownToHtml(
+  markdown: string,
+  options?: MarkdownRenderOptions
+): string {
   if (!markdown || typeof markdown !== 'string') {
     return '';
   }
@@ -133,8 +141,18 @@ export function renderMarkdownToHtml(markdown: string): string {
     const headingMatch = trimmedBlock.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
       const level = headingMatch[1].length;
-      const content = parseInline(headingMatch[2]);
-      parsedBlocks.push(`<h${level}>${content}</h${level}>`);
+      const headingText = headingMatch[2];
+      const content = parseInline(headingText);
+      if (options?.withHeadingIds) {
+        const id = headingText
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s-]/gu, '')
+          .trim()
+          .replace(/\s+/g, '-');
+        parsedBlocks.push(id ? `<h${level} id="${id}">${content}</h${level}>` : `<h${level}>${content}</h${level}>`);
+      } else {
+        parsedBlocks.push(`<h${level}>${content}</h${level}>`);
+      }
       continue;
     }
 
