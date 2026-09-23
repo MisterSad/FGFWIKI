@@ -27,6 +27,16 @@ function renderTipContent(t, tip) {
         tip.sections.forEach(s => {
             if (s.header) lines.push(`- **${cleanText(t(s.header, { defaultValue: '' }))}**: ${cleanText(t(s.text, { defaultValue: '' }))}`);
             else if (s.text) lines.push(cleanText(t(s.text, { defaultValue: '' })));
+            if (s.callout) lines.push(`  > ${cleanText(t(s.callout, { defaultValue: '' }))}`);
+            if (s.textAfter) lines.push(cleanText(t(s.textAfter, { defaultValue: '' })));
+            if (s.grid) {
+                const headerStr = s.grid.headers.map(h => cleanText(t(h, { defaultValue: '' }))).join(' | ');
+                lines.push(`| ${headerStr} |`);
+                s.grid.rows.forEach(r => {
+                    const rowStr = r.map(c => cleanText(t(c, { defaultValue: '' }))).join(' | ');
+                    lines.push(`| ${rowStr} |`);
+                });
+            }
             if (s.methods) {
                 s.methods.forEach(m => {
                     lines.push(`  - ${cleanText(t(m.title, { defaultValue: '' }))}: ${cleanText(t(m.desc, { defaultValue: '' }))}`);

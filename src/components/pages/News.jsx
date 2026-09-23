@@ -238,6 +238,37 @@ export default function News() {
                                 )
                             )}
 
+                            {section.callout && (
+                                <div style={{
+                                    background: 'rgba(212, 175, 55, 0.08)',
+                                    border: '1px solid var(--gold)',
+                                    borderRadius: '6px',
+                                    padding: '1.25rem 1.5rem',
+                                    marginTop: '1.5rem',
+                                    marginBottom: '1.5rem',
+                                    textAlign: 'center',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '1.15rem',
+                                    fontWeight: 'bold',
+                                    color: 'var(--gold-bright)',
+                                    letterSpacing: '0.5px'
+                                }}>
+                                    {t(section.callout)}
+                                </div>
+                            )}
+
+                            {section.textAfter && (
+                                <p style={{
+                                    color: 'var(--text-main)',
+                                    lineHeight: '1.8',
+                                    fontSize: '1.1rem',
+                                    whiteSpace: 'pre-line',
+                                    marginBottom: '1.5rem'
+                                }}>
+                                    {t(section.textAfter)}
+                                </p>
+                            )}
+
                             {section.quotas && (
                                 <div className="migration-quotas-container" style={{
                                     display: 'grid',

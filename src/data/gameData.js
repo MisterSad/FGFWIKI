@@ -1684,6 +1684,59 @@ export const tips = [
         }
       }
     ]
+  },
+  {
+    id: 'valor-arena-math-trap',
+    category: 'news',
+    title: 'tips.arena_trap_title',
+    content: 'tips.arena_trap_desc',
+    highlight: true,
+    hasDetails: true,
+    publishDate: '2026-09-23T18:00:00Z',
+    sections: [
+      {
+        text: 'tips.arena_trap_intro'
+      },
+      {
+        header: 'tips.arena_trap_asym_hdr',
+        text: 'tips.arena_trap_asym_txt1',
+        callout: 'tips.arena_trap_asym_formula',
+        textAfter: 'tips.arena_trap_asym_txt2'
+      },
+      {
+        header: 'tips.arena_trap_deficit_hdr',
+        text: 'tips.arena_trap_deficit_txt'
+      },
+      {
+        header: 'tips.arena_trap_paywall_hdr',
+        text: 'tips.arena_trap_paywall_txt'
+      },
+      {
+        header: 'tips.arena_trap_guild_hdr',
+        text: 'tips.arena_trap_guild_txt'
+      },
+      {
+        header: 'tips.arena_trap_fix_hdr',
+        text: 'tips.arena_trap_fix_txt',
+        grid: {
+          headers: [
+            'tips.arena_trap_tbl_hdr_segment',
+            'tips.arena_trap_tbl_hdr_changes',
+            'tips.arena_trap_tbl_hdr_value'
+          ],
+          rows: [
+            ['tips.arena_trap_tbl_r1_c1', 'tips.arena_trap_tbl_r1_c2', 'tips.arena_trap_tbl_r1_c3'],
+            ['tips.arena_trap_tbl_r2_c1', 'tips.arena_trap_tbl_r2_c2', 'tips.arena_trap_tbl_r2_c3'],
+            ['tips.arena_trap_tbl_r3_c1', 'tips.arena_trap_tbl_r3_c2', 'tips.arena_trap_tbl_r3_c3'],
+            ['tips.arena_trap_tbl_r4_c1', 'tips.arena_trap_tbl_r4_c2', 'tips.arena_trap_tbl_r4_c3']
+          ]
+        }
+      },
+      {
+        header: 'tips.arena_trap_conclusion_hdr',
+        text: 'tips.arena_trap_conclusion_txt'
+      }
+    ]
   }
 ];
 

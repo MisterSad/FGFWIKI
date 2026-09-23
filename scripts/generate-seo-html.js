@@ -32,6 +32,24 @@ function renderTipStaticContent(t, tip) {
             const text = s.text ? t(s.text, { defaultValue: '' }) : '';
             if (header) parts.push(`<h2>${escapeHtml(header)}</h2>`);
             if (text) parts.push(`<p>${escapeHtml(text)}</p>`);
+            if (s.callout) parts.push(`<blockquote><strong>${escapeHtml(t(s.callout, { defaultValue: '' }))}</strong></blockquote>`);
+            if (s.textAfter) parts.push(`<p>${escapeHtml(t(s.textAfter, { defaultValue: '' }))}</p>`);
+            if (s.grid) {
+                let tableHtml = '<table border="1" cellpadding="8" cellspacing="0"><thead><tr>';
+                s.grid.headers.forEach(h => {
+                    tableHtml += `<th>${escapeHtml(t(h, { defaultValue: '' }))}</th>`;
+                });
+                tableHtml += '</tr></thead><tbody>';
+                s.grid.rows.forEach(r => {
+                    tableHtml += '<tr>';
+                    r.forEach(c => {
+                        tableHtml += `<td>${escapeHtml(t(c, { defaultValue: '' }))}</td>`;
+                    });
+                    tableHtml += '</tr>';
+                });
+                tableHtml += '</tbody></table>';
+                parts.push(tableHtml);
+            }
             if (s.methods) {
                 s.methods.forEach(m => {
                     const mt = m.title ? t(m.title, { defaultValue: '' }) : '';
