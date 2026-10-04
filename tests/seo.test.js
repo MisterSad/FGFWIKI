@@ -64,7 +64,7 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
         const requiredKeys = Object.keys(enData.guild_tool || {});
 
         expect(langs.length).toBeGreaterThanOrEqual(23);
-        expect(requiredKeys.length).toBe(295);
+        expect(requiredKeys.length).toBe(157);
 
         langs.forEach(lang => {
             const file = path.join(localesDir, lang, 'translation.json');
@@ -73,7 +73,8 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
                 expect(data.guild_tool).toBeDefined();
                 const missing = requiredKeys.filter(k => !data.guild_tool[k]);
                 expect(missing).toEqual([]);
-                expect(Object.keys(data.guild_tool).length).toBe(295);
+                const orphans = Object.keys(data.guild_tool).filter(k => !requiredKeys.includes(k));
+                expect(orphans).toEqual([]);
             }
         });
     });
@@ -104,7 +105,7 @@ describe('SEO & GEO Verification Suite (2026 World-Class Standards)', () => {
         expect(llmsFull).toContain('Hero Tier List');
         expect(llmsFull).toContain('Flagship Archetypes');
         expect(llmsFull).toContain('Optimal Ground Team');
-        expect(llmsFull).toContain('16 AI Vision OCR Scanners');
+        expect(llmsFull).toContain('19 AI Scanners');
         expect(llmsFull.length).toBeGreaterThan(3000);
 
         // GEO deep index: every guide, news article and event is referenced

@@ -236,8 +236,8 @@ export function computePageMeta({ pathname, langCode, t, tip = null, event = nul
         description = t('seo.gift_codes.description', { defaultValue: 'Latest active and working promo codes for diamonds, speedups and hero shards in Foundation: Galactic Frontier.' });
         breadcrumbs.push({ name: t('navigation.gift_codes', { defaultValue: 'Gift Codes' }), url: canonicalUrl });
     } else if (pathname === '/guild-tool') {
-        pageTitle = t('guild_tool.hero_title', { defaultValue: 'AI Guild Management ERP & Roster OCR' }).replace('\n', ' - ');
-        description = t('guild_tool.hero_subtitle', { defaultValue: 'Next-gen ERP for Foundation: Galactic Frontier alliances. 16 AI Vision OCR scanners, 7D military matrix, 24/7 timezone coverage and player portal.' });
+        pageTitle = t('guild_tool.seo_title', { defaultValue: 'FGF Guild Management: Free Guild Tool for Foundation: Galactic Frontier' });
+        description = t('guild_tool.seo_description', { defaultValue: 'Free guild management for Foundation: Galactic Frontier. 19 AI scanners, SvS, GvG and Shadowfront tracking, 24/7 coverage and a Discord bot. Create your guild in minutes.' });
         breadcrumbs.push({ name: t('navigation.guild_tool', { defaultValue: 'Guild ERP Tool' }), url: canonicalUrl });
     } else if (pathname === '/creators' || creatorMatch) {
         pageTitle = t('seo.creators.title', { defaultValue: 'Creators Corner' });
@@ -442,18 +442,18 @@ export function buildPageJsonLd({ pathname, langCode, t, tip = null, event = nul
             "operatingSystem": "Web, iOS, Android, PC",
             "url": "https://guildmanagement.vercel.app/",
             "inLanguage": langCode,
-            "featureList": "16 AI Vision OCR Scanners, 7D Military Matrix, 24/7 Timezone Coverage, Automated Shadowfront 20+10, Member Portal",
+            "featureList": "19 AI Scanners, Military Matrix, 24/7 Coverage, SvS & GvG Tracking, Shadowfront Squads, Discord Bot, Player Portal",
             "offers": {
                 "@type": "Offer",
                 "price": "0",
                 "priceCurrency": "EUR",
-                "description": "100% Free - Voluntary Donations Supported"
+                "description": "100% Free, every feature, for every guild"
             }
         });
         graphEntities.push({
             "@type": "FAQPage",
             "@id": `${canonicalUrl}#faq`,
-            "mainEntity": [1, 2, 3, 4, 5, 6].map(num => ({
+            "mainEntity": [1, 2, 3, 4, 5, 6, 7, 8].map(num => ({
                 "@type": "Question",
                 "name": t(`guild_tool.q${num}`),
                 "acceptedAnswer": {

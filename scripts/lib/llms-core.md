@@ -87,9 +87,10 @@ FGF combat uses a triangular damage, resistance, and counter system:
 ---
 
 ## 6. Guild Management Tool & Alliance ERP
-- **AI Vision OCR Engine**: Features **16 AI Vision OCR Scanners** for automated roster scanning and battle report decoding.
-- **Military Matrix**: 7-Dimensional combat rating system for SvS and GvG alliance warfare.
-- **24/7 Coverage**: Timezone heatmaps and automated member activity tracking.
+- **Free, instant guild creation**: Continue with Discord, enter your TAG and server number, and the guild is created instantly. 100% free, every feature, for every guild.
+- **19 AI Scanners**: Screenshots or a scroll video (up to 5 min) for the roster, power (Total, Fleet, Tech, Flagship, Champions, Crew), weekly Glory, SvS & GvG, Shadowfront, Defend Trade Route and Arms Race.
+- **Military Matrix & 24/7 Coverage**: Per-member power breakdown, hourly activity coverage, attendance and reliability stats.
+- **Discord Bot**: 15 slash commands for players and officers, profile-screenshot verification, join requests and automatic event reminders.
 
 ---
 

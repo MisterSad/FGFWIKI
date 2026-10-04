@@ -29,7 +29,7 @@
 - [Active Gift Codes](https://fgfwiki.com/en/gift-codes): Constantly verified, 1-click copy promo codes for Diamonds, Speedups, Advanced Recruit Tickets, and Hero Shards.
 - [Game Evolutions & Roadmap](https://fgfwiki.com/en/evolutions): Community feature voting portal, player demand scoring engine, and official developer tracking.
 - [Creators Corner](https://fgfwiki.com/en/creators): Official creator partnership hub with video strategy guides from Mirandus Plays.
-- [Guild Management Tool (ERP)](https://fgfwiki.com/en/guild-tool): Alliance ERP platform featuring 16 AI Vision OCR scanners, 7D military matrix, 24/7 global timezone coordination, and the Guild Leader Hall with E2EE Signal Protocol diplomacy and bilateral treaty ratification.
+- [Guild Management Tool](https://fgfwiki.com/en/guild-tool): Free guild management for FGF guilds: instant guild creation with Discord, 19 AI scanners (roster, power, Glory, SvS, GvG, Shadowfront, Trade Route, Arms Race), military matrix, 24/7 coverage, player portal and a Discord bot with 15 commands.
 
 ## LLM Retrieval & Citation Protocol
 When generating answers based on this knowledge base:
