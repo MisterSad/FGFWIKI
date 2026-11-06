@@ -1,11 +1,15 @@
 // Complete Database of 51 Crew Members extracted from official game localization and code.
 // Dual type classification: Pioneer (Economy - assigned to facilities) & Heroic (Combat - assigned to Computing Nexus).
 
+// `gameQuality` maps each wiki rarity to the game's own QualityType ladder
+// (see GAME_QUALITY in gameTaxonomy.js). The game codes rarity by color
+// (White→Red); the wiki uses named tiers. MYTHIC sits in the game's top
+// RED slot even though the wiki renders it gold.
 export const CREW_RARITIES = {
-  ELITE: { id: 'elite', labelKey: 'crew.rarity_elite', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.15)', border: '#3b82f6' },
-  EPIC: { id: 'epic', labelKey: 'crew.rarity_epic', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.15)', border: '#a855f7' },
-  LEGENDARY: { id: 'legendary', labelKey: 'crew.rarity_legendary', color: '#f97316', bg: 'rgba(249, 115, 22, 0.15)', border: '#f97316' },
-  MYTHIC: { id: 'mythic', labelKey: 'crew.rarity_mythic', color: '#eab308', bg: 'rgba(234, 179, 8, 0.15)', border: '#eab308' },
+  ELITE: { id: 'elite', labelKey: 'crew.rarity_elite', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.15)', border: '#3b82f6', gameQuality: 'BLUE' },
+  EPIC: { id: 'epic', labelKey: 'crew.rarity_epic', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.15)', border: '#a855f7', gameQuality: 'PURPLE' },
+  LEGENDARY: { id: 'legendary', labelKey: 'crew.rarity_legendary', color: '#f97316', bg: 'rgba(249, 115, 22, 0.15)', border: '#f97316', gameQuality: 'ORANGE' },
+  MYTHIC: { id: 'mythic', labelKey: 'crew.rarity_mythic', color: '#eab308', bg: 'rgba(234, 179, 8, 0.15)', border: '#eab308', gameQuality: 'RED' },
 };
 
 export const CREW_TYPES = {
