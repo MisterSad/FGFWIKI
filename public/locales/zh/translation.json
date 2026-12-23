@@ -3156,5 +3156,15 @@
         "changes_desc": "如果我们新增以不同方式处理数据的功能，我们会更新本页并修改顶部日期。若变更涉及你已同意的内容，我们会再次征求你的同意。",
         "contact_title": "9. 联系方式",
         "contact_desc": "问题、更正、删除请求：fgfwiki@gmail.com。你也可以在社区 Discord 上联系我们。"
+    },
+    "closure_modal": {
+        "badge": "重要通知",
+        "title": "FGF WIKI 将于 2027 年 1 月 31 日关闭",
+        "date_label": "预计关闭日期",
+        "date_value": "2027 年 1 月 31 日",
+        "body_1": "FGF WIKI 将于 2027 年 1 月 31 日永久关闭。在此之前，所有攻略、强度榜和社区工具仍可正常访问。",
+        "body_2": "如果您在网站上保存了个人笔记、阵容配置或计算器数据，请在关闭日期前做好备份。",
+        "thanks": "衷心感谢所有 Foundation: Galactic Frontier 社区玩家一直以来的支持与信任。",
+        "acknowledge_btn": "继续访问 FGF WIKI"
     }
 }

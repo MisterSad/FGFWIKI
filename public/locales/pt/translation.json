@@ -3156,5 +3156,15 @@
         "changes_desc": "Se acrescentarmos uma funcionalidade que trate os dados de outra forma, atualizaremos esta página e mudaremos a data no topo. Se a alteração afetar aquilo que aceitaste, voltaremos a perguntar-te.",
         "contact_title": "9. Contacto",
         "contact_desc": "Questões, correções e pedidos de eliminação: fgfwiki@gmail.com. Também nos podes contactar no Discord da comunidade."
+    },
+    "closure_modal": {
+        "badge": "Aviso importante",
+        "title": "O FGF WIKI encerrará suas atividades em 31 de janeiro de 2027",
+        "date_label": "Data prevista de encerramento",
+        "date_value": "31 de janeiro de 2027",
+        "body_1": "O FGF WIKI será encerrado permanentemente em 31 de janeiro de 2027. Até essa data, todos os guias, tier lists e ferramentas da comunidade continuarão acessíveis normalmente.",
+        "body_2": "Se você salvou anotações pessoais, formações ou dados das calculadoras no site, certifique-se de fazer backup antes da data de encerramento.",
+        "thanks": "Obrigado a toda a comunidade de Foundation: Galactic Frontier pelo apoio e confiança.",
+        "acknowledge_btn": "Continuar para o FGF WIKI"
     }
 }

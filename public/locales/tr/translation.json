@@ -3156,5 +3156,15 @@
         "changes_desc": "Verileri farklı işleyen bir özellik eklersek bu sayfayı güncelleyip yukarıdaki tarihi değiştiririz. Değişiklik onay verdiğiniz konuyu etkiliyorsa size tekrar sorarız.",
         "contact_title": "9. İletişim",
         "contact_desc": "Sorular, düzeltmeler, silme talepleri: fgfwiki@gmail.com. Topluluk Discord'undan da ulaşabilirsiniz."
+    },
+    "closure_modal": {
+        "badge": "Önemli Duyuru",
+        "title": "FGF WIKI 31 Ocak 2027 tarihinde kapanacaktır",
+        "date_label": "Planlanan kapanış tarihi",
+        "date_value": "31 Ocak 2027",
+        "body_1": "FGF WIKI, 31 Ocak 2027 tarihinde kalıcı olarak kapanacaktır. Bu tarihe kadar tüm rehberler, seviye listeleri ve topluluk araçları her zamanki gibi erişilebilir olmaya devam edecektir.",
+        "body_2": "Sitede kayıtlı kişisel notlarınız, dizilimleriniz veya hesaplayıcı verileriniz varsa, lütfen kapanış tarihinden önce yedeklediğinizden emin olun.",
+        "thanks": "Desteğiniz ve güveniniz için tüm Foundation: Galactic Frontier topluluğuna teşekkür ederiz.",
+        "acknowledge_btn": "FGF WIKI'ye Devam Et"
     }
 }

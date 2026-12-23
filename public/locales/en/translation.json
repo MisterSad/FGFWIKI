@@ -3154,5 +3154,15 @@
         "changes_desc": "If we add a feature that handles data differently, we will update this page and change the date at the top. If the change affects what you consented to, we will ask you again.",
         "contact_title": "9. Contact",
         "contact_desc": "Questions, corrections, deletion requests: fgfwiki@gmail.com. You can also reach us on the community Discord."
+    },
+    "closure_modal": {
+        "badge": "Important Notice",
+        "title": "FGF WIKI will close on January 31, 2027",
+        "date_label": "Scheduled closure date",
+        "date_value": "January 31, 2027",
+        "body_1": "FGF WIKI will permanently shut down on January 31, 2027. Until that date, all guides, tier lists, and community tools remain accessible as usual.",
+        "body_2": "If you have saved personal notes, builds, or calculator data on the site, please make sure to back them up before the closing date.",
+        "thanks": "Thank you to the entire Foundation: Galactic Frontier community for your support and trust.",
+        "acknowledge_btn": "Continue to FGF WIKI"
     }
 }

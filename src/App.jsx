@@ -9,8 +9,11 @@ import Terms from './components/pages/Terms';
 import LoginModal from './components/modals/LoginModal';
 import SearchModal from './components/modals/SearchModal';
 import ProfileSetupModal from './components/modals/ProfileSetupModal';
+import ClosureNoticeModal from './components/modals/ClosureNoticeModal';
 import ConsentBanner from './components/common/ConsentBanner';
 import { readConsent, writeConsent, CONSENT_OPEN_EVENT } from './lib/consent.js';
+
+const CLOSURE_NOTICE_STORAGE_KEY = 'fgfwiki_closure_notice_20270131_dismissed';
 
 // Language-prefixed URLs (/fr/guides, /de/news/...) share a single SPA:
 // the prefix is detected at startup and used as the router basename.
@@ -56,6 +59,22 @@ function App() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isClosureNoticeOpen, setIsClosureNoticeOpen] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(CLOSURE_NOTICE_STORAGE_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleCloseClosureNotice = () => {
+    setIsClosureNoticeOpen(false);
+    try {
+      window.sessionStorage.setItem(CLOSURE_NOTICE_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+  };
 
   // Consent for non-essential processing. `null` means "not decided yet", which
   // is the only state that forces the banner open on load.
@@ -157,6 +176,10 @@ function App() {
             onClose={() => setIsProfileOpen(false)}
           />
         )}
+        <ClosureNoticeModal
+          isOpen={isClosureNoticeOpen}
+          onClose={handleCloseClosureNotice}
+        />
       </BrowserRouter>
     </AuthProvider>
   );

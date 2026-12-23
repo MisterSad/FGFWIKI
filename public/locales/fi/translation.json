@@ -3156,5 +3156,15 @@
         "changes_desc": "Jos lisäämme toiminnon, joka käsittelee tietoja eri tavalla, päivitämme tämän sivun ja muutamme ylhäällä olevan päivämäärän. Jos muutos koskee antamaasi suostumusta, kysymme sinulta uudelleen.",
         "contact_title": "9. Yhteystiedot",
         "contact_desc": "Kysymykset, korjaukset ja poistopyynnöt: fgfwiki@gmail.com. Tavoitat meidät myös yhteisön Discordista."
+    },
+    "closure_modal": {
+        "badge": "Tärkeä ilmoitus",
+        "title": "FGF WIKI suljetaan 31. tammikuuta 2027",
+        "date_label": "Suunniteltu sulkemispäivä",
+        "date_value": "31. tammikuuta 2027",
+        "body_1": "FGF WIKI suljetaan pysyvästi 31. tammikuuta 2027. Siihen asti kaikki oppaat, tier-listat ja yhteisötyökalut ovat käytettävissä tavalliseen tapaan.",
+        "body_2": "Jos olet tallentanut sivustolle omia muistiinpanoja, kokoonpanoja tai laskuritietoja, muista varmuuskopioida ne ennen sulkemispäivää.",
+        "thanks": "Kiitos koko Foundation: Galactic Frontier -yhteisölle tuestanne ja luottamuksestanne.",
+        "acknowledge_btn": "Jatka FGF WIKI -sivustolle"
     }
 }

@@ -3156,5 +3156,15 @@
         "changes_desc": "Om vi lägger till en funktion som hanterar data annorlunda uppdaterar vi sidan och ändrar datumet högst upp. Påverkar ändringen det du samtyckt till frågar vi dig igen.",
         "contact_title": "9. Kontakt",
         "contact_desc": "Frågor, rättelser, raderingsbegäranden: fgfwiki@gmail.com. Du når oss även på communityns Discord."
+    },
+    "closure_modal": {
+        "badge": "Viktigt meddelande",
+        "title": "FGF WIKI stänger den 31 januari 2027",
+        "date_label": "Planerat stängningsdatum",
+        "date_value": "31 januari 2027",
+        "body_1": "FGF WIKI kommer att stängas ned permanent den 31 januari 2027. Fram till dess förblir alla guider, tierlistor och communityverktyg tillgängliga som vanligt.",
+        "body_2": "Om du har sparat personliga anteckningar, uppställningar eller kalkylatordata på webbplatsen, kom ihåg att säkerhetskopiera dem före stängningsdatumet.",
+        "thanks": "Tack till hela Foundation: Galactic Frontier-communityn för ert stöd och förtroende.",
+        "acknowledge_btn": "Fortsätt till FGF WIKI"
     }
 }

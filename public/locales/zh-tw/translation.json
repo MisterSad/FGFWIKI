@@ -3156,5 +3156,15 @@
         "changes_desc": "若我們新增以不同方式處理資料的功能，會更新本頁並修改頂端日期。若變更涉及你已同意的內容，我們會再次徵詢你的同意。",
         "contact_title": "9. 聯絡方式",
         "contact_desc": "問題、更正、刪除請求：fgfwiki@gmail.com。你也可以在社群 Discord 上聯絡我們。"
+    },
+    "closure_modal": {
+        "badge": "重要通知",
+        "title": "FGF WIKI 將於 2027 年 1 月 31 日關閉",
+        "date_label": "預計關閉日期",
+        "date_value": "2027 年 1 月 31 日",
+        "body_1": "FGF WIKI 將於 2027 年 1 月 31 日永久關閉。在此之前，所有攻略、強度榜與社群工具仍可正常使用。",
+        "body_2": "如果您在網站上儲存了個人筆記、陣容配置或計算機資料，請務必於關閉日期前完成備份。",
+        "thanks": "誠摯感謝所有 Foundation: Galactic Frontier 社群玩家一直以來的支持與信任。",
+        "acknowledge_btn": "繼續前往 FGF WIKI"
     }
 }
